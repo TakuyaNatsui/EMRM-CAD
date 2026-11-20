@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>第 15 章 寸法と注記 - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li class="current"><a href="15_dimensions.html" aria-current="page"><span class="chno">第 15 章</span> 寸法と注記</a><ol class="toc-sections"><li><a href="15_dimensions.html#kinds"><span class="secno">15.1</span> 寸法の種類</a></li><li><a href="15_dimensions.html#chamfer"><span class="secno">15.2</span> 面取り寸法</a></li><li><a href="15_dimensions.html#rows"><span class="secno">15.3</span> 直列寸法・並列寸法</a></li><li><a href="15_dimensions.html#progressive"><span class="secno">15.4</span> 累進寸法・座標寸法</a></li><li><a href="15_dimensions.html#circles"><span class="secno">15.5</span> 円・円弧の測り方</a></li><li><a href="15_dimensions.html#format"><span class="secno">15.6</span> 精度・単位・角度の書き方</a></li><li><a href="15_dimensions.html#symbols"><span class="secno">15.7</span> 記号</a></li><li><a href="15_dimensions.html#tolerance"><span class="secno">15.8</span> 寸法公差</a></li><li><a href="15_dimensions.html#fit"><span class="secno">15.9</span> はめあい</a></li><li><a href="15_dimensions.html#general-tolerance"><span class="secno">15.10</span> 普通公差</a></li><li><a href="15_dimensions.html#text"><span class="secno">15.11</span> テキストと引出線</a></li><li><a href="15_dimensions.html#surface"><span class="secno">15.12</span> 表面性状記号</a></li><li><a href="15_dimensions.html#gdt"><span class="secno">15.13</span> 幾何公差とデータム</a></li><li><a href="15_dimensions.html#weld"><span class="secno">15.14</span> 溶接記号</a></li><li><a href="15_dimensions.html#notes-edit"><span class="secno">15.15</span> 編集・動かす・付き直し</a></li><li><a href="15_dimensions.html#notes-export"><span class="secno">15.16</span> 文字・記号の書き出し</a></li><li><a href="15_dimensions.html#features"><span class="secno">15.17</span> 穴・ねじの注記と穴テーブル</a></li><li><a href="15_dimensions.html#thread"><span class="secno">15.18</span> ねじの図示</a></li><li><a href="15_dimensions.html#pitch"><span class="secno">15.19</span> ピッチ円と並びの中心線</a></li><li><a href="15_dimensions.html#model-dims"><span class="secno">15.20</span> モデル寸法を取得</a></li><li><a href="15_dimensions.html#hole-table"><span class="secno">15.21</span> 穴テーブル</a></li><li><a href="15_dimensions.html#features-export"><span class="secno">15.22</span> 穴の注記・表の書き出し</a></li><li><a href="15_dimensions.html#export"><span class="secno">15.23</span> 書き出し</a></li><li><a href="15_dimensions.html#limits-m37"><span class="secno">15.24</span> この版でできないこと</a></li><li><a href="15_dimensions.html#features-limits"><span class="secno">15.25</span> この版の穴・ねじの注記と穴テーブルでできないこと</a></li><li><a href="15_dimensions.html#notes-limits"><span class="secno">15.26</span> この版の文字・記号でできないこと</a></li></ol></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter ">
+<p class="chapter-label">第 15 章</p>
+<h1>寸法と注記</h1>
+<nav class="pagetoc" aria-label="この章の内容">
+<p class="pagetoc-title">この章の内容</p>
+<ol>
+<li><a href="#kinds"><span class="secno">15.1</span> 寸法の種類</a></li>
+<li><a href="#chamfer"><span class="secno">15.2</span> 面取り寸法</a></li>
+<li><a href="#rows"><span class="secno">15.3</span> 直列寸法・並列寸法</a></li>
+<li class="sub"><a href="#chain">直列寸法</a></li>
+<li class="sub"><a href="#baseline">並列寸法</a></li>
+<li><a href="#progressive"><span class="secno">15.4</span> 累進寸法・座標寸法</a></li>
+<li><a href="#circles"><span class="secno">15.5</span> 円・円弧の測り方</a></li>
+<li><a href="#format"><span class="secno">15.6</span> 精度・単位・角度の書き方</a></li>
+<li><a href="#symbols"><span class="secno">15.7</span> 記号</a></li>
+<li><a href="#tolerance"><span class="secno">15.8</span> 寸法公差</a></li>
+<li><a href="#fit"><span class="secno">15.9</span> はめあい</a></li>
+<li><a href="#general-tolerance"><span class="secno">15.10</span> 普通公差</a></li>
+<li><a href="#text"><span class="secno">15.11</span> テキストと引出線</a></li>
+<li class="sub"><a href="#text-place">テキストを置く</a></li>
+<li class="sub"><a href="#leader">引出線テキスト</a></li>
+<li><a href="#surface"><span class="secno">15.12</span> 表面性状記号</a></li>
+<li><a href="#gdt"><span class="secno">15.13</span> 幾何公差とデータム</a></li>
+<li class="sub"><a href="#gdt-frame">幾何公差記号</a></li>
+<li class="sub"><a href="#datum">データム識別記号</a></li>
+<li><a href="#weld"><span class="secno">15.14</span> 溶接記号</a></li>
+<li><a href="#notes-edit"><span class="secno">15.15</span> 編集・動かす・付き直し</a></li>
+<li><a href="#notes-export"><span class="secno">15.16</span> 文字・記号の書き出し</a></li>
+<li><a href="#features"><span class="secno">15.17</span> 穴・ねじの注記と穴テーブル</a></li>
+<li class="sub"><a href="#hole-note">穴/ねじ注記</a></li>
+<li class="sub"><a href="#hole-note-edit">書式を直す</a></li>
+<li><a href="#thread"><span class="secno">15.18</span> ねじの図示</a></li>
+<li><a href="#pitch"><span class="secno">15.19</span> ピッチ円と並びの中心線</a></li>
+<li><a href="#model-dims"><span class="secno">15.20</span> モデル寸法を取得</a></li>
+<li><a href="#hole-table"><span class="secno">15.21</span> 穴テーブル</a></li>
+<li><a href="#features-export"><span class="secno">15.22</span> 穴の注記・表の書き出し</a></li>
+<li><a href="#export"><span class="secno">15.23</span> 書き出し</a></li>
+<li><a href="#limits-m37"><span class="secno">15.24</span> この版でできないこと</a></li>
+<li><a href="#features-limits"><span class="secno">15.25</span> この版の穴・ねじの注記と穴テーブルでできないこと</a></li>
+<li><a href="#notes-limits"><span class="secno">15.26</span> この版の文字・記号でできないこと</a></li>
+</ol>
+</nav>
+<p>この章では、<a href="14_drawing_basics.html#dimension">第 14 章</a>の寸法に足せる機能を説明します。面取り・直列・並列・累進・座標の寸法、円と円弧の測り方、記号、寸法の精度と単位、公差とはめあい（ISO 286・JIS B 0401）、シートの普通公差（JIS B 0405）を、図面に書けるようになります。また、テキスト・引出線、表面性状記号（JIS B 0031）、幾何公差とデータム（JIS B 0021）、溶接記号（JIS Z 3021）を書けるようになります。</p>
+
+<h2 id="kinds"><span class="secno">15.1</span> 寸法の種類</h2>
+<p>寸法のコマンドは、図面のタブの<span class="ui">［注釈］</span>タブにあります。<span class="ui">［寸法］</span>パネルに 6 つ並びます。部品のタブでは使えません。</p>
+<figure id="fig-15_dim_ribbon"><a class="zoom" href="images/15_dim_ribbon.png"><img src="images/15_dim_ribbon.png" alt="図面のタブの［注釈］タブ。［寸法］パネルに、寸法の種類ごとのコマンドが並びます。" width="772" height="122" loading="lazy"></a><figcaption><span class="figno">図 15-1</span> 図面のタブの<span class="ui">［注釈］</span>タブ。<span class="ui">［寸法］</span>パネルに、寸法の種類ごとのコマンドが並びます。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>寸法のコマンドと、付く寸法</caption>
+  <thead><tr><th>コマンド</th><th>選ぶもの</th><th>付く寸法</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［寸法］</span></th><td>線・円・円弧・点</td><td>長さ・直径・半径・角度・円弧の長さ（<a href="14_drawing_basics.html#dimension">第 14 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［面取り寸法］</span></th><td>面取りの斜めの線と、隣の線</td><td><code>C1</code>・<code>1×30°</code></td></tr>
+    <tr><th scope="row"><span class="ui">［直列寸法］</span></th><td>点を 2 つ以上</td><td>隣り合う点の間隔を、1 本の線の上に並べる</td></tr>
+    <tr><th scope="row"><span class="ui">［並列寸法］</span></th><td>点を 2 つ以上（最初が基準）</td><td>基準からの距離を、段にして積む</td></tr>
+    <tr><th scope="row"><span class="ui">［累進寸法］</span></th><td>点を 2 つ以上（最初が起点）</td><td>起点からの距離を、1 本の寸法線に並べる</td></tr>
+    <tr><th scope="row"><span class="ui">［座標寸法］</span></th><td>点を 2 つ以上（最初が起点）</td><td>起点からの距離を、点ごとの線の先に書く</td></tr>
+  </tbody>
+</table></div>
+<p>選べる点は、部品の頂点（線の端）と円の中心です。寸法の値は、第 14 章と同じく部品から測るので、ビューの尺度に関係なく同じ値です。部品を直すと値と位置がついてきて、付いた辺が無くなると<span class="ui">［見つかりません］</span>になるのも同じです。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>等角図には、寸法を付けられません（長さが縮んで見えるため）。どのコマンドも、正面図・平面図・右側面図・断面図（切断線が斜めでも）などの図で使います。どの図でも、測る線や点が投影面に平行でない（縮んで見える）ときは、平行寸法・直径・半径・角度・面取りの寸法を付けられず、知らせが出ます（水平・垂直の寸法は付けられます）。部品を直して平行でなくなった寸法は、赤い<span class="ui">［見つかりません］</span>になります（縮んだ値は書きません）。</p></aside>
+
+<h2 id="chamfer"><span class="secno">15.2</span> 面取り寸法</h2>
+<p>面取りの大きさを、規格（JIS B 0001）の書き方で引出線に書きます。45° の面取りは <code>C</code> と距離（<code>C1</code>）、それ以外は距離と角度（<code>2×30°</code>）です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［面取り寸法］</span></span>をクリックします。</p></li>
+  <li><p>面取りの斜めの線をクリックします。続けて、その角を作っている隣の線（基準の線）をクリックします。</p></li>
+  <li><p>カーソルを動かすと、引出線のプレビューが付いてきます。文字を置きたい位置でクリックします。</p>
+    <figure id="fig-15_chamfer_pick"><a class="zoom" href="images/15_chamfer_pick.png"><img src="images/15_chamfer_pick.png" alt="正面図の左上の角。斜めの線と縦の線を選び、引出線のプレビュー（橙色）を出したところ。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-2</span> 正面図の左上の角。斜めの線と縦の線を選び、引出線のプレビュー（橙色）を出したところ。</figcaption></figure></li>
+  <li><p>続けて、次の面取りに付けられます。終えるときは <kbd>Esc</kbd> を押します。</p>
+    <figure id="fig-15_chamfer_done"><a class="zoom" href="images/15_chamfer_done.png"><img src="images/15_chamfer_done.png" alt="置いたあとの C1。引出線の先端の矢印が、斜めの線の中点を指します。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-3</span> 置いたあとの <code>C1</code>。引出線の先端の矢印が、斜めの線の中点を指します。</figcaption></figure></li>
+</ol>
+<p>距離は、基準の線の向きに測った脚の長さです。角度は、斜めの線と基準の線がなす鋭角です。2 本が平行か直角のときは、面取りの寸法になりません。個数を書くときは、<span class="ui">［寸法を編集］</span>の<span class="ui">［前の文字］</span>に <code>2-</code> のように入れます。</p>
+
+<h2 id="rows"><span class="secno">15.3</span> 直列寸法・並列寸法</h2>
+<p>穴の間隔のように、複数の点の間の寸法を、1 回の操作でまとめて付けます。どちらも、1 つ 1 つが独立した寸法です。選んだり、編集したり、消したりは、1 つずつできます。まとめて元に戻すときは、<kbd>Ctrl</kbd>+<kbd>Z</kbd> を 1 回押します。</p>
+
+<h3 id="chain">直列寸法</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［直列寸法］</span></span>をクリックします。</p></li>
+  <li><p>寸法を付けたい点（線の端・円の中心）か円、または<strong>線に見える円のエッジ</strong>（横から見た軸の段の肩・端面の縁）を、2 つ以上クリックします。順番は問いません。並んだ向きに、隣り合う点どうしが測られます。ほかの線は選べません（選べないものを押すと、ステータスバーに何を選ぶかが出ます）。</p></li>
+  <li><p>寸法線を置く位置（点や線の無い所）をクリックします。<strong>向きは、カーソルの位置で決まります</strong>。選んだ点の上か下にカーソルを動かすと水平、点の左か右（点の並びの外側）に動かすと垂直の寸法になり、置く前のプレビューとステータスバーの案内に今の向きが出ます。置いた位置に、寸法が 1 本の線の上に並びます。</p></li>
+  <li><p>続けて、次の寸法を付けられます。終えるときは <kbd>Esc</kbd> を押すか、右クリックのメニューの<span class="ui">［終了］</span>を選びます。</p></li>
+</ol>
+<figure id="fig-15_chain"><a class="zoom" href="images/15_chain.png"><img src="images/15_chain.png" alt="平面図の下に付けた直列寸法。下の辺の左端から穴（10）、穴の間隔（70）、穴から右端（10）が、1 本の線の上に並びます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-4</span> 平面図の下に付けた直列寸法。下の辺の左端から穴（<code>10</code>）、穴の間隔（<code>70</code>）、穴から右端（<code>10</code>）が、1 本の線の上に並びます。</figcaption></figure>
+<p>カーソルの位置にかかわらず向きを決めたいときは、置く前に右クリックして、<span class="ui">［水平］</span>か<span class="ui">［垂直］</span>を選びます。次に変えるまで、その向きに固定されます。<span class="ui">［自動］</span>を選ぶと、またカーソルの位置で決まります。点の並びの内側にカーソルがあるときは、直前の向きのままです。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>垂直の直列寸法は、点の並びの横（図の左右）にカーソルを動かすだけで付けられます。高さの違う 3 つの穴なら、穴どうしの縦の距離が、1 本の縦の寸法線に並びます。</p></aside>
+
+<h3 id="baseline">並列寸法</h3>
+<p>手順は直列寸法と同じです。違いは、<strong>最初にクリックした点が基準</strong>になることです。基準から各点までの距離が、基準に近い順に、段にして積まれます。</p>
+<figure id="fig-15_baseline"><a class="zoom" href="images/15_baseline.png"><img src="images/15_baseline.png" alt="平面図の下に付けた並列寸法。下の辺の左端を基準に、10・80・90 が 3 段に並びます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-5</span> 平面図の下に付けた並列寸法。下の辺の左端を基準に、<code>10</code>・<code>80</code>・<code>90</code> が 3 段に並びます。</figcaption></figure>
+<p>段の間隔は、規格の既定（8 mm）です。点より下に置けば下へ、上に置けば上へ積みます。向きは直列寸法と同じくカーソルの位置で決まり、点の右に置けば右へ、左に置けば左へ積みます（垂直のとき）。</p>
+
+<h2 id="progressive"><span class="secno">15.4</span> 累進寸法・座標寸法</h2>
+<p>基準の点（起点）から、各点までの距離を書きます。起点には小さな円の記号が付き、その値は書きません。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［累進寸法］</span></span>か<span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［座標寸法］</span></span>をクリックします。</p></li>
+  <li><p>最初に起点の点をクリックします。続けて、測る点を順にクリックします。線に見える円のエッジ（軸の段の肩など）は、その円の中心の点として選べます。</p></li>
+  <li><p>寸法を置く位置をクリックします。向きは、直列寸法と同じく、カーソルが点の上下にあれば水平、点の左右にあれば垂直です（右クリックのメニューの<span class="ui">［自動］</span>・<span class="ui">［水平］</span>・<span class="ui">［垂直］</span>で決め打ちもできます）。垂直のときは、起点から上が正の値です。</p></li>
+  <li><p>続けて、次の寸法を付けられます。終えるときは <kbd>Esc</kbd> を押します。</p></li>
+</ol>
+<div class="figrow">
+  <figure id="fig-15_progressive"><a class="zoom" href="images/15_progressive.png"><img src="images/15_progressive.png" alt="累進寸法。軸の左端を起点に、30 と 60 が 1 本の寸法線の上に並びます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-6</span> 累進寸法。軸の左端を起点に、<code>30</code> と <code>60</code> が 1 本の寸法線の上に並びます。</figcaption></figure>
+  <figure id="fig-15_ordinate"><a class="zoom" href="images/15_ordinate.png"><img src="images/15_ordinate.png" alt="座標寸法。同じ点を、点ごとの線の先に書きます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-7</span> 座標寸法。同じ点を、点ごとの線の先に書きます。</figcaption></figure>
+</div>
+<p>累進寸法は、1 本の寸法線に矢印を付けて距離を並べます。座標寸法は、点から引いた補助線の先に、距離だけを書きます。起点より左・下の点は、負の値になります。</p>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>直列・並列・座標の寸法は、Inventor の連続・ベースライン・座標の寸法セットに近い機能です。Inventor はまとめて 1 つのセットにしますが、EMRM-CAD は 1 つずつ独立した寸法を作ります（累進寸法も 1 つの寸法です）。</p></aside>
+
+<h2 id="circles"><span class="secno">15.5</span> 円・円弧の測り方</h2>
+<p><span class="ui">［寸法］</span>で円を含む長さを測るとき、円のどこを測るかを選べます。2 つ目を選んだあと、置く前に右クリックします。</p>
+<figure id="fig-15_circle_menu"><a class="zoom" href="images/15_circle_menu.png"><img src="images/15_circle_menu.png" alt="手前の 2 つの穴を選んだあとの右クリックのメニュー。円のどこを測るかを、［中心］・［最小の接線］・［最大の接線］から選びます。" width="120" height="168" loading="lazy"></a><figcaption><span class="figno">図 15-8</span> 手前の 2 つの穴を選んだあとの右クリックのメニュー。円のどこを測るかを、<span class="ui">［中心］</span>・<span class="ui">［最小の接線］</span>・<span class="ui">［最大の接線］</span>から選びます。</figcaption></figure>
+<ul>
+  <li><p><span class="ui">［中心］</span>: 円の中心を測ります（初めの設定）。穴の中心の間隔です。</p></li>
+  <li><p><span class="ui">［最小の接線］</span>: 近い側の接線どうしを測ります。穴の縁の間のすきまです。</p></li>
+  <li><p><span class="ui">［最大の接線］</span>: 遠い側の接線どうしを測ります。穴の外側の端から端までです。</p></li>
+</ul>
+<figure id="fig-15_circle_tangent"><a class="zoom" href="images/15_circle_tangent.png"><img src="images/15_circle_tangent.png" alt="［最大の接線］を選んで置いたところ。2 つの穴の外側の端の間で 80 です。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-9</span> <span class="ui">［最大の接線］</span>を選んで置いたところ。2 つの穴の外側の端の間で <code>80</code> です。</figcaption></figure>
+<p>円弧を選ぶと、メニューに<span class="ui">［円弧の長さ］</span>が出ます。弧にそった長さを、寸法の文字の上に円弧の記号（⌒）を付けて書きます。</p>
+
+<h2 id="format"><span class="secno">15.6</span> 精度・単位・角度の書き方</h2>
+<p>寸法のダイアログを開くと、<span class="ui">［テキスト］</span>と<span class="ui">［精度と公差］</span>のタブがあります。書き方は、<span class="ui">［精度と公差］</span>のタブで決めます。変えた欄だけが、1 つの Undo の項目になります。</p>
+<div class="table-wrap"><table>
+  <caption>［精度と公差］のタブの、書き方の欄</caption>
+  <thead><tr><th>欄</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">小数の桁数</th><td>小数点以下の最大の桁数です。四捨五入（JIS Z 8401 の規則 B）です。規格の既定は 2 桁で、末尾の 0 は書きません。先頭の<span class="ui">［（規格どおり）］</span>を選ぶと、寸法ごとの桁を持たず、規格の桁に従います（規格の桁を変えると、この寸法もついてきます）。桁を選ぶと、その寸法の桁として固定されます。</td></tr>
+    <tr><th scope="row">単位</th><td><span class="ui">［（規格どおり）］</span>はミリメートルです。<span class="ui">［インチ］</span>にすると、値を 25.4 で割って書きます。ミリメートルとの併記はできません。</td></tr>
+    <tr><th scope="row">角度の表示</th><td><span class="ui">［度（小数）］</span>は <code>30.5°</code>、<span class="ui">［度分秒］</span>は <code>30°30'</code> です。角度寸法と面取り寸法に出ます。度分秒のときの桁数は、0 が度まで、1 が分まで、2 が秒まで、3 以上は秒の小数の桁です。</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="symbols"><span class="secno">15.7</span> 記号</h2>
+<p><span class="ui">［テキスト］</span>のタブの<span class="ui">［記号］</span>で、寸法の値の前に付ける記号を選べます。<span class="ui">［（なし）］</span>のとき、直径寸法は <code>φ</code>、半径寸法は <code>R</code> が自動で付きます。</p>
+<div class="table-wrap"><table>
+  <caption>記号と、寸法 25 の書き方</caption>
+  <thead><tr><th>記号</th><th>書き方</th><th>使える寸法</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［正方形］</span></th><td><code>□25</code></td><td>長さ寸法</td></tr>
+    <tr><th scope="row"><span class="ui">［厚さ］</span></th><td><code>t=25</code></td><td>長さ寸法</td></tr>
+    <tr><th scope="row"><span class="ui">［直径］</span></th><td><code>φ25</code></td><td>長さ寸法（円筒の側面などに）</td></tr>
+    <tr><th scope="row"><span class="ui">［球］</span></th><td><code>Sφ25</code>・<code>SR25</code></td><td>長さ寸法・直径・半径寸法</td></tr>
+  </tbody>
+</table></div>
+<p>参考寸法は括弧で囲まれます（<code>(25)</code>）。参考寸法には、公差を付けられません。</p>
+
+<h2 id="tolerance"><span class="secno">15.8</span> 寸法公差</h2>
+<p>長さ寸法・直径・半径寸法・角度寸法に、公差を書けます。寸法をダブルクリックして<span class="ui">［寸法を編集］</span>を開き、<span class="ui">［精度と公差］</span>のタブの<span class="ui">［寸法公差］</span>で方法を選びます。</p>
+<ol class="steps">
+  <li><p>寸法をダブルクリックします。<span class="ui">［寸法を編集］</span>が開きます。</p></li>
+  <li><p><span class="ui">［精度と公差］</span>のタブで、<span class="ui">［寸法公差］</span>を選びます。選んだ方法に合う欄が出ます。</p></li>
+  <li><p>値を入れます。<span class="ui">［プレビュー］</span>に、図面に書かれる文字が出ます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<figure id="fig-15_tolerance_dialog"><a class="zoom" href="images/15_tolerance_dialog.png"><img src="images/15_tolerance_dialog.png" alt="穴の直径に、はめあい H7 を入れているところ。［プレビュー］が、図面に書かれる文字を見せます。" width="288" height="317" loading="lazy"></a><figcaption><span class="figno">図 15-10</span> 穴の直径に、はめあい H7 を入れているところ。<span class="ui">［プレビュー］</span>が、図面に書かれる文字を見せます。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>寸法公差の方法と、寸法 25 の書き方</caption>
+  <thead><tr><th>方法</th><th>入れる値</th><th>書き方</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［対称］</span></th><td>±の値 <code>0.05</code>（<span class="ui">［上の寸法許容差］</span>の欄）</td><td><code>25±0.05</code></td></tr>
+    <tr><th scope="row"><span class="ui">［上下の寸法許容差］</span></th><td>上 <code>0.1</code>・下 <code>-0.05</code></td><td>25 の右に、上 <code>+0.10</code>・下 <code>-0.05</code> を積んで書く</td></tr>
+    <tr><th scope="row"><span class="ui">［限界寸法］</span></th><td>上 <code>0.1</code>・下 <code>-0.05</code></td><td>上 <code>25.10</code>・下 <code>24.95</code> を積んで書く</td></tr>
+    <tr><th scope="row"><span class="ui">［理論的に正確な寸法］</span></th><td>なし</td><td><code>25</code> を枠で囲む</td></tr>
+    <tr><th scope="row"><span class="ui">［はめあい］</span></th><td>公差域クラス <code>H7</code></td><td>次の節</td></tr>
+  </tbody>
+</table></div>
+<p>許容差の書き方は、規格に合わせています。0 は <code>0</code> とだけ書き、符号は付けません。上下が逆の同じ値なら、<code>±</code> にまとめます。上下の桁数はそろえます。桁数は、<span class="ui">［許容差の小数の桁数］</span>で決められます（<span class="ui">［自動］</span>は必要な桁。限界寸法は、寸法の値より粗い桁にはしません。<code>20.25</code> に ±0.1 なら <code>20.35</code>・<code>20.15</code>）。角度の許容差には <code>°</code> が付きます（<code>30.5°±0.25°</code>）。許容差は、単位をインチにしてもミリメートル（角度は度）で入れます。</p>
+<p>入力が合わないときは、ダイアログに理由が出て、<span class="ui">［OK］</span>が押せません。上の許容差が下より小さい・対称の値が 0 以下・数でない文字・<span class="ui">［度分秒］</span>の角度に公差を付けたときなどです。<span class="ui">［参考寸法］</span>にチェックを入れると、<span class="ui">［寸法公差］</span>は<span class="ui">［なし］</span>になり、選べません。円弧の長さ・面取り・累進・座標の寸法には、公差の欄が出ません。</p>
+<figure id="fig-15_tolerance_dims"><a class="zoom" href="images/15_tolerance_dims.png"><img src="images/15_tolerance_dims.png" alt="公差の入った寸法。幅は 100±0.1、奥行きは 60 に上 +0.2・下 0、穴は φ10H7(+0.015/0)、穴の間隔 70 は枠で囲んだ理論的に正確な寸法です。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-11</span> 公差の入った寸法。幅は <code>100±0.1</code>、奥行きは <code>60</code> に上 <code>+0.2</code>・下 <code>0</code>、穴は <code>φ10H7(+0.015/0)</code>、穴の間隔 <code>70</code> は枠で囲んだ理論的に正確な寸法です。</figcaption></figure>
+
+<h2 id="fit"><span class="secno">15.9</span> はめあい</h2>
+<p>公差域クラス（<code>H7</code>・<code>g6</code> など）を書くと、基準寸法に合う許容差を、規格の表から求めます。長さ寸法と直径寸法に使えます。穴は大文字（<code>H7</code>）、軸は小文字（<code>g6</code>）です。</p>
+<ol class="steps">
+  <li><p>寸法の<span class="ui">［精度と公差］</span>のタブで、<span class="ui">［寸法公差］</span>に<span class="ui">［はめあい］</span>を選びます。</p></li>
+  <li><p><span class="ui">［公差域クラス］</span>に <code>H7</code> のように入れます。一覧から選ぶことも、直接打つこともできます。</p></li>
+  <li><p><span class="ui">［はめあいの表示］</span>で書き方を選びます。</p></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>はめあいの表示と、直径 25 の穴 H7 の書き方</caption>
+  <thead><tr><th>表示</th><th>書き方</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［クラスだけ］</span></th><td><code>φ25H7</code></td></tr>
+    <tr><th scope="row"><span class="ui">［クラスと寸法許容差］</span></th><td><code>φ25H7(+0.021/0)</code></td></tr>
+    <tr><th scope="row"><span class="ui">［寸法許容差］</span></th><td><code>φ25</code> の右に、上 <code>+0.021</code>・下 <code>0</code> を積んで書く</td></tr>
+    <tr><th scope="row"><span class="ui">［限界寸法］</span></th><td>上 <code>φ25.021</code>・下 <code>φ25.000</code> を積んで書く</td></tr>
+  </tbody>
+</table></div>
+<p>はめあいの許容差は、マイクロメートルの桁を書くため、小数 3 桁以上で書きます（<code>+0.021</code>。<code>JS7</code> の 25 mm は <code>±0.0105</code>）。表は、図面に書く基準寸法（寸法の桁に丸めた値）で引きます。軸 g6 なら、<code>φ25g6(-0.007/-0.020)</code> です。</p>
+<p>表は ISO 286-1・-2（JIS B 0401-1・-2 と同じ内容）の公表値です。基準寸法は 0 mm を超え 500 mm 以下、公差等級は IT01〜IT18 まで扱います。<code>cd</code>・<code>ef</code>・<code>fg</code> の文字と、規格に値の無いクラス（<code>j8</code>、24 mm 以下の <code>t</code> など）は扱えません。書き方の違うクラスと、その大きさに値の無いクラス（<code>φ10</code> に <code>t6</code> など。<span class="ui">［クラスだけ］</span>の表示は表を引かないので除きます）は、理由が出て<span class="ui">［OK］</span>が押せません。マクロやスクリプトでは付けられ、そのときの寸法は<span class="ui">［見つかりません］</span>になります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>部品を直して基準寸法が変わり、そのクラスが表に無い大きさになったときは（<span class="ui">［クラスだけ］</span>の表示を除く）、寸法が<span class="ui">［見つかりません］</span>になります。理由は「この寸法の公差域クラスは、はめあいの表に定義がありません」です。重要な図面では、規格書の表と照らしてから使ってください。文書に書かれた上下の許容差やクラスが読めない寸法も、公差を黙って外して描かずに<span class="ui">［見つかりません］</span>になります（理由は「この寸法の公差は表示できません」です）。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/plate_with_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、図面を作って平面図を置きます。<span class="ui">［寸法］</span>で穴の線をクリックし、外側でクリックして <code>φ10</code> を付けます。<kbd>Esc</kbd> を押してから、寸法をダブルクリックし、<span class="ui">［精度と公差］</span>のタブで<span class="ui">［はめあい］</span>・<code>H7</code>・<span class="ui">［クラスと寸法許容差］</span>を選びます。<code>φ10H7(+0.015/0)</code> になります。続けて、<span class="ui">［直列寸法］</span>で、下の辺の左端（角の丸みが終わる点）・手前の穴の中心 2 つ・下の辺の右端を順にクリックし、平面図の下でクリックします。<code>10</code>・<code>70</code>・<code>10</code> が並びます。</p>
+</aside>
+
+<h2 id="general-tolerance"><span class="secno">15.10</span> 普通公差</h2>
+<p>寸法に公差を書かない部分の普通公差を、シートの注記に書けます。等級は JIS B 0405 の f（精級）・m（中級）・c（粗級）・v（極粗級）です。</p>
+<ol class="steps">
+  <li><p>図面のタブの<span class="ui">［シートを編集］</span>を開きます（<a href="14_drawing_basics.html#edit-sheet">シートを編集する</a>）。</p></li>
+  <li><p><span class="ui">［普通公差］</span>で等級を選び、<span class="ui">［OK］</span>を押します。</p>
+    <figure id="fig-15_sheet_general"><a class="zoom" href="images/15_sheet_general.png"><img src="images/15_sheet_general.png" alt="［シートを編集］のダイアログ。［普通公差］に m（中級）を選んでいます。" width="209" height="337" loading="lazy"></a><figcaption><span class="figno">図 15-12</span> <span class="ui">［シートを編集］</span>のダイアログ。<span class="ui">［普通公差］</span>に <code>m（中級）</code>を選んでいます。</figcaption></figure></li>
+</ol>
+<figure id="fig-15_general_note"><a class="zoom" href="images/15_general_note.png"><img src="images/15_general_note.png" alt="表題欄の上に、右寄せで 普通公差 JIS B 0405-m が出ます。" width="700" height="330" loading="lazy"></a><figcaption><span class="figno">図 15-13</span> 表題欄の上に、右寄せで <code>普通公差 JIS B 0405-m</code> が出ます。</figcaption></figure>
+<p>注記に書くのは規格の名前と等級の記号だけです。等級ごとの許容差の表は、図面に載せません。<span class="ui">［（なし）］</span>にすると、注記は消えます。</p>
+
+<h2 id="text"><span class="secno">15.11</span> テキストと引出線</h2>
+<p>図面に注意書きや部品の仕様を書きます。コマンドは、<span class="ui">［注釈］</span>タブの<span class="ui">［テキスト］</span>パネルにあります。</p>
+<figure id="fig-15_notes_ribbon"><a class="zoom" href="images/15_notes_ribbon.png"><img src="images/15_notes_ribbon.png" alt="［注釈］タブ。［テキスト］パネルに［テキスト］と［引出線テキスト］、［記号］パネルに表面性状・溶接・幾何公差・データムの記号が並びます。" width="772" height="122" loading="lazy"></a><figcaption><span class="figno">図 15-14</span> <span class="ui">［注釈］</span>タブ。<span class="ui">［テキスト］</span>パネルに<span class="ui">［テキスト］</span>と<span class="ui">［引出線テキスト］</span>、<span class="ui">［記号］</span>パネルに表面性状・溶接・幾何公差・データムの記号が並びます。</figcaption></figure>
+
+<h3 id="text-place">テキストを置く</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［テキスト］</span>パネル → <span class="ui">［テキスト］</span></span>をクリックし、文字を置く位置をクリックします。ビューの枠の中をクリックすると、そのビューに付き、ビューを動かすと文字もついてきます。枠の外ならシートに付きます。</p></li>
+  <li><p>ダイアログに文字を入れます。何行でも書けます。日本語も入力できます。</p>
+    <figure id="fig-15_text_dialog"><a class="zoom" href="images/15_text_dialog.png"><img src="images/15_text_dialog.png" alt="［テキスト］のダイアログ。下のボタンは記号の挿入です。" width="382" height="420" loading="lazy"></a><figcaption><span class="figno">図 15-15</span> <span class="ui">［テキスト］</span>のダイアログ。下のボタンは記号の挿入です。</figcaption></figure></li>
+  <li><p><span class="ui">［OK］</span>を押すと、図面に文字が出ます。</p>
+    <figure id="fig-15_text_done"><a class="zoom" href="images/15_text_done.png"><img src="images/15_text_done.png" alt="板の右に置いたテキスト。{material} は部品の材料（鋼）に置き換わっています。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-16</span> 板の右に置いたテキスト。<code>{material}</code> は部品の材料（鋼）に置き換わっています。</figcaption></figure></li>
+</ol>
+<ul>
+  <li><p><b>記号</b>: ダイアログの下のボタンで、カーソルのある欄に <code>φ</code>・<code>°</code>・<code>±</code>・<code>□</code>・<code>∠</code>・<code>⊥</code>・<code>∥</code>・<code>×</code> と、丸で囲んだ <code>Ⓜ</code>・<code>Ⓛ</code>・<code>Ⓟ</code>・<code>Ⓔ</code> を入れられます。丸で囲んだ文字は、フォントの字ではなく円と英字の図形で描くので、PDF・DXF・SVG のどれでも同じ形で出ます。</p></li>
+  <li><p><b>プロパティのフィールド</b>: <span class="ui">［プロパティのフィールド］</span>で選んで<span class="ui">［フィールドを挿入］</span>を押すと、<code>{part_number}</code> のような印が入ります。部品番号・部品名・説明・材料・尺度・日付・シート・改訂・設計者が使えます。表題欄と同じ値で、部品のプロパティを変えると図面の文字も変わります。部品のそのほかのプロパティ（質量など）は、名前を付けて <code>{prop.mass}</code> のように手で打ちます。知らない <code>{…}</code> は、そのまま文字として出ます。</p></li>
+  <li><p><b>文字の高さ・寄せ・回転</b>: 高さを<span class="ui">［（規格どおり）］</span>にすると、規格の文字の高さ（3.5 mm）です。</p></li>
+  <li><p><b>確定</b>: 複数行の欄の <kbd>Enter</kbd> は改行です。<kbd>Ctrl</kbd>+<kbd>Enter</kbd> で<span class="ui">［OK］</span>と同じに確定します（文字が空のときは確定できません。赤い「文字が空です」は、最初に入力したあとから出ます）。</p></li>
+</ul>
+
+<h3 id="leader">引出線テキスト</h3>
+<p>辺や穴を指す引出線の先に、文字を書きます。穴の注記（<code>4-φ10 キリ</code>）などに使います。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［テキスト］</span>パネル → <span class="ui">［引出線テキスト］</span></span>をクリックします。</p></li>
+  <li><p>引出線が指す辺・円・点をクリックします。クリックした位置が辺の上に記録されます（部品を直しても辺の同じ位置を指します）。何もない所をクリックすると、辺に付かない自由な点です。</p></li>
+  <li><p>文字を置く位置をクリックします。途中で曲げたいときは、曲げたい位置を <kbd>Shift</kbd> を押しながらクリックします（折れ点）。最後の点をクリックするか、<kbd>Enter</kbd> を押すと、ダイアログが開きます。</p>
+    <figure id="fig-15_leader_pick"><a class="zoom" href="images/15_leader_pick.png"><img src="images/15_leader_pick.png" alt="穴の円周をクリックして、文字を置く位置へカーソルを動かしたところ。引出線のプレビューが付いてきます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-17</span> 穴の円周をクリックして、文字を置く位置へカーソルを動かしたところ。引出線のプレビューが付いてきます。</figcaption></figure></li>
+  <li><p>文字と、引出線の端（矢印・黒丸・なし）を選んで<span class="ui">［OK］</span>を押します。</p>
+    <figure id="fig-15_leader_done"><a class="zoom" href="images/15_leader_done.png"><img src="images/15_leader_done.png" alt="置いたあと。引出線の先は穴を指し、最後の線は水平な肩になって文字につながります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-18</span> 置いたあと。引出線の先は穴を指し、最後の線は水平な肩になって文字につながります。</figcaption></figure></li>
+</ol>
+<p>置いたテキスト・引出線は、ダブルクリックで編集（右クリックの<span class="ui">［テキスト・記号を編集］</span>でも開けます）、ドラッグで動かせます。付く先がある引出線は、ドラッグすると文字の側が動き、付く点は動きません。<kbd>Delete</kbd> で消せます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>辺に付けた引出線は、部品を直すと付いていきます。辺が無くなると、赤い<span class="ui">［見つかりません］</span>になり、作ったときの位置に赤く出ます。別の辺には自動では付きません。右クリックの<span class="ui">［付く先を付け直し］</span>で、付ける辺を選び直します。</p></aside>
+
+<h2 id="surface"><span class="secno">15.12</span> 表面性状記号</h2>
+<p>面の粗さ・加工方法などを、JIS B 0031 の記号で書きます。記号は、頂点（先端）で面に接する V の形で、水平線の上下に文字を書きます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［表面性状記号］</span></span>をクリックします。</p></li>
+  <li><p>記号を立てる辺をクリックします。続けて、記号を立てたい側（辺の上か下、左か右）へカーソルを動かし、もう一度クリックします。何もない所をクリックしたときは、その場に立ちます。</p></li>
+  <li><p>ダイアログに値を入れます。</p>
+    <figure id="fig-15_surface_dialog"><a class="zoom" href="images/15_surface_dialog.png"><img src="images/15_surface_dialog.png" alt="［表面性状記号］のダイアログ。" width="263" height="419" loading="lazy"></a><figcaption><span class="figno">図 15-19</span> <span class="ui">［表面性状記号］</span>のダイアログ。</figcaption></figure></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>表面性状記号のダイアログの欄</caption>
+  <thead><tr><th>欄</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［種類］</span></th><td><span class="ui">［基本図示記号］</span>（V だけ）・<span class="ui">［除去加工をする］</span>（V の脚を水平線で結ぶ）・<span class="ui">［除去加工をしない］</span>（V の中に円）</td></tr>
+    <tr><th scope="row"><span class="ui">［粗さ］</span>・<span class="ui">［2 つ目の要求］</span></th><td>水平線の下に書く文字（<code>Ra 3.2</code>・<code>Rz 12</code>）。粗さが上、2 つ目の要求がその下（JIS B 0031 の位置 a・b）</td></tr>
+    <tr><th scope="row"><span class="ui">［加工方法］</span>・<span class="ui">［筋目の方向］</span></th><td>加工方法は水平線の上（位置 c。<code>研削</code>）、筋目の方向は V の右下（位置 d）。筋目の方向は <code>=</code>（平行）・<code>⊥</code>・<code>X</code>・<code>M</code>・<code>C</code>・<code>R</code>・<code>P</code>（粒子状・突起状で方向なし。ISO 1302:2002・JIS B 0031:2003 で加わった記号）</td></tr>
+    <tr><th scope="row"><span class="ui">［削り代］</span></th><td>短い脚の外側（左）に書く</td></tr>
+    <tr><th scope="row"><span class="ui">［全周］</span></th><td>長い脚と水平線の継ぎ目に円を付ける（周囲の全部の面に同じ指示）</td></tr>
+    <tr><th scope="row"><span class="ui">［引出線でつなぐ］</span></th><td>辺に立てず、辺から引出線でつないだ先に置く</td></tr>
+    <tr><th scope="row"><span class="ui">［辺の反対側に立てる］</span></th><td>記号が立つ側を反対にする（辺に付くとき）</td></tr>
+    <tr><th scope="row"><span class="ui">［一括指示］</span></th><td>「大部分が同じ面」の指示（下の説明）</td></tr>
+  </tbody>
+</table></div>
+<figure id="fig-15_surface_done"><a class="zoom" href="images/15_surface_done.png"><img src="images/15_surface_done.png" alt="正面図の上の辺に立てた Ra 3.2。文字は、記号がどの向きに立っても下か右から読める向きで書きます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-20</span> 正面図の上の辺に立てた <code>Ra 3.2</code>。文字は、記号がどの向きに立っても下か右から読める向きで書きます。</figcaption></figure>
+<p>記号が立つ向きは、辺の外側（材料のない側）です。辺の向きがモデルで入れ替わっても、同じ側に立ちます。置いたあとは、ドラッグすると辺の上をすべり、辺の反対側へ動かすと立つ側が替わります（ダイアログの<span class="ui">［辺の反対側に立てる］</span>でも替えられます）。</p>
+<p><b>一括指示</b>は、表題欄の近くに書く「ほかの面は全部この表面性状」の指示です。<span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［表面性状記号］</span></span>を使っているとき、右クリックのメニューの<span class="ui">［一括指示を表題欄の近くに置く］</span>を選ぶと、表題欄の上に、主の記号と、括弧の中の基本図示記号が出ます。</p>
+
+<h2 id="gdt"><span class="secno">15.13</span> 幾何公差とデータム</h2>
+<h3 id="gdt-frame">幾何公差記号</h3>
+<p>JIS B 0021 の記入枠を書きます。左から、特性の記号・公差・データムの文字（3 つまで）が枠に入ります。特性は、真直度・平面度・真円度・円筒度・線の輪郭度・面の輪郭度・平行度・直角度・傾斜度・位置度・同心度・対称度・円周振れ・全振れの 14 種です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［幾何公差記号］</span></span>をクリックします。</p></li>
+  <li><p>枠が付く辺・点・寸法をクリックします。寸法の線や文字をクリックすると、その寸法に付きます。枠は寸法の文字の上ではなく、<b>寸法線の延長上</b>（クリックに近い側の端の先）に付きます（JIS B 0021・B 0022）。寸法を動かすと枠もついてきます。</p></li>
+  <li><p>枠を置く位置をクリックします（<kbd>Shift</kbd> + クリックで折れ点。付く点と同じ位置をクリックすると、引出線のない枠になります）。</p></li>
+  <li><p>ダイアログで特性・公差域（<code>φ</code>・<code>Sφ</code>）・公差値・修飾記号（<code>Ⓜ</code> など）・データムを入れます。</p>
+    <figure id="fig-15_gdt_dialog"><a class="zoom" href="images/15_gdt_dialog.png"><img src="images/15_gdt_dialog.png" alt="［幾何公差記号］のダイアログ。形状公差（真直度・平面度・真円度・円筒度）は、データムの欄が使えなくなります。" width="359" height="431" loading="lazy"></a><figcaption><span class="figno">図 15-21</span> <span class="ui">［幾何公差記号］</span>のダイアログ。形状公差（真直度・平面度・真円度・円筒度）は、データムの欄が使えなくなります。</figcaption></figure></li>
+</ol>
+<figure id="fig-15_gdt_done"><a class="zoom" href="images/15_gdt_done.png"><img src="images/15_gdt_done.png" alt="上の辺に付けた平行度 // 0.05 A。枠の左から引出線が出ます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-22</span> 上の辺に付けた平行度 <code>// 0.05 A</code>。枠の左から引出線が出ます。</figcaption></figure>
+<p>形状公差にデータムを入れたり、公差値を空にしたり、データムを 4 つ以上にしたりすると、<span class="ui">［OK］</span>が押せず、理由が出ます。</p>
+<h3 id="datum">データム識別記号</h3>
+<p>データムにする辺（や寸法）に、文字の入った枠と三角形を付けます。<span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［データム識別記号］</span></span>をクリックし、辺をクリックし、立てたい側へカーソルを動かしてクリックします。文字は、まだ使っていない次の文字（<code>A</code>・<code>B</code>・…。<code>I</code>・<code>O</code>・<code>Q</code> は飛ばします）が入ります。三角形は塗りつぶしでも白抜きでも選べます。寸法をクリックすると、三角形は<b>寸法線の延長上</b>（クリックに近い側の端の先）に、寸法線と同じ向きに立ちます。寸法の文字には重なりません。寸法を消しても、付けたときの位置に赤い<span class="ui">［見つかりません］</span>で残ります（右クリックの<span class="ui">［付く先を付け直し］</span>で別の寸法に付け直します）。</p>
+<figure id="fig-15_gdt_datum"><a class="zoom" href="images/15_gdt_datum.png"><img src="images/15_gdt_datum.png" alt="正面図の下の辺に付けたデータム A。三角形の底辺が辺の上にあります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-23</span> 正面図の下の辺に付けたデータム <code>A</code>。三角形の底辺が辺の上にあります。</figcaption></figure>
+
+<h2 id="weld"><span class="secno">15.14</span> 溶接記号</h2>
+<p>JIS Z 3021 の基本の溶接記号を書きます。矢が溶接する所を指し、基線の<b>下が矢の側</b>、<b>上が反対側</b>です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［溶接記号］</span></span>をクリックし、矢が指す辺をクリックします。</p></li>
+  <li><p>基線を置く位置をクリックします（<kbd>Shift</kbd> + クリックで矢の折れ点）。</p></li>
+  <li><p>ダイアログで、矢の側と反対側の基本記号（すみ肉・I 形・V 形・レ形・U 形・J 形・プラグ・スポット・シーム。U 形・J 形は、基線から立つ根元の垂直線つきの JIS Z 3021 の形です）・断面の大きさ（記号の左）・長さとピッチ（記号の右。<code>50-100</code>）を入れます。<span class="ui">［全周溶接］</span>・<span class="ui">［現場溶接］</span>・尾（<code>TIG</code> などの指示）・矢をつなぐ基線の端（左・右）も選べます。</p>
+    <figure id="fig-15_weld_dialog"><a class="zoom" href="images/15_weld_dialog.png"><img src="images/15_weld_dialog.png" alt="［溶接記号］のダイアログ。" width="202" height="559" loading="lazy"></a><figcaption><span class="figno">図 15-24</span> <span class="ui">［溶接記号］</span>のダイアログ。</figcaption></figure></li>
+</ol>
+<figure id="fig-15_weld_done"><a class="zoom" href="images/15_weld_done.png"><img src="images/15_weld_done.png" alt="右側面図の下の辺を指す溶接記号。矢の側（下）にすみ肉 6、全周の円、尾に TIG。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-25</span> 右側面図の下の辺を指す溶接記号。矢の側（下）にすみ肉 6、全周の円、尾に <code>TIG</code>。</figcaption></figure>
+
+<h2 id="notes-edit"><span class="secno">15.15</span> 編集・動かす・付き直し</h2>
+<ul>
+  <li><p><b>編集</b>: 図面の上でダブルクリックするか、ブラウザの行をダブルクリックします（右クリックの<span class="ui">［テキスト・記号を編集］</span>でも開けます）。ダイアログの値を変えると、図面の上でその場に下書きが出て、<span class="ui">［OK］</span>で変えた欄だけが 1 つの Undo の項目になります。</p></li>
+  <li><p><b>動かす</b>: つかんでドラッグします。付く先がある記号・枠・文字は置き場所（付く点からのずれ）が動き、辺に付かないものはその位置が動きます。ビューに付くものはビューの座標で動くので、ビューの尺度を変えても付いた位置を保ちます。</p></li>
+  <li><p><b>付き直し</b>: 付く辺・寸法が無くなると、<span class="ui">［見つかりません］</span>と赤く出ます（作ったときの位置の写し）。右クリックの<span class="ui">［付く先を付け直し］</span>で、付ける辺（寸法に付く枠は寸法）を選び直します。自動では付き直しません。Undo で部品の変更を戻しても直ります。</p></li>
+  <li><p><b>消す</b>: 選んで <kbd>Delete</kbd>、または右クリックの<span class="ui">［注記を削除］</span>。ビューを消すと、そのビューに付く文字・記号も消えます。</p></li>
+</ul>
+
+<h2 id="notes-export"><span class="secno">15.16</span> 文字・記号の書き出し</h2>
+<p>PDF・SVG・PNG・印刷には、画面と同じ形で出ます。記号の線・円・塗りつぶしは図形で、文字はフォントの文字（PDF では文字として選べます）です。丸で囲んだ <code>Ⓜ</code> などは円と英字で描くので、フォントに丸囲みの字がなくても形は変わりません。DXF では、記号の線・円・円弧・三角形（塗りつぶし）が <code>LINE</code>・<code>CIRCLE</code>・<code>ARC</code>・<code>SOLID</code> などの図形で、層 <code>NOTE</code>（引出線は <code>DIMENSION</code>、文字は <code>TEXT</code> に <code>MTEXT</code>）に出ます。プロパティのフィールドは、そのときの値の文字で書かれます（DXF の中では、あとから変わりません）。</p>
+
+<h2 id="features"><span class="secno">15.17</span> 穴・ねじの注記と穴テーブル</h2>
+<p>穴・ねじの注記は、部品の<b>穴フィーチャ</b>の値（穴の数・径・深さ・ザグリ・ねじ）から文字を作ります。図面に値を打つのではなく、部品から読むので、穴を直すと注記も変わります。コマンドは、<span class="ui">［注釈］</span>タブの<span class="ui">［フィーチャ注釈］</span>（穴/ねじ注記）・<span class="ui">［表］</span>（穴テーブル）・<span class="ui">［取得］</span>（モデル寸法を取得）の各パネルと、<span class="ui">［記号］</span>パネルの<span class="ui">［中心線パターン］</span>にあります。</p>
+<figure id="fig-15_features_ribbon"><a class="zoom" href="images/15_features_ribbon.png"><img src="images/15_features_ribbon.png" alt="［注釈］タブ。［フィーチャ注釈］に［穴/ねじ注記］、［表］に［穴テーブル］、［取得］に［モデル寸法を取得］が並びます。パートのタブでは使えません。" width="772" height="122" loading="lazy"></a><figcaption><span class="figno">図 15-26</span> <span class="ui">［注釈］</span>タブ。<span class="ui">［フィーチャ注釈］</span>に<span class="ui">［穴/ねじ注記］</span>、<span class="ui">［表］</span>に<span class="ui">［穴テーブル］</span>、<span class="ui">［取得］</span>に<span class="ui">［モデル寸法を取得］</span>が並びます。パートのタブでは使えません。</figcaption></figure>
+<p>この章の例は、フランジの見本 <code>drawing_flange.mcad</code>（円板 φ100・厚さ 12 に、中心穴 φ20・ザグリ付きのボルト穴 M6 を 6 個・タップ穴 M5 を 4 個）の図面です。</p>
+<figure id="fig-15_flange_sheet"><a class="zoom" href="images/15_flange_sheet.png"><img src="images/15_flange_sheet.png" alt="見本のフランジの図面。ピッチ円・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-27</span> 見本のフランジの図面。ピッチ円・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。</figcaption></figure>
+<figure id="fig-15_flange_view"><a class="zoom" href="images/15_flange_view.png"><img src="images/15_flange_view.png" alt="平面図の拡大。ボルト穴（A）・タップ穴（B）・中心穴（C）の隣の記号は、穴テーブルの行に対応します。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 15-28</span> 平面図の拡大。ボルト穴（A）・タップ穴（B）・中心穴（C）の隣の記号は、穴テーブルの行に対応します。</figcaption></figure>
+
+<h3 id="hole-note">穴/ねじ注記</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［フィーチャ注釈］</span>パネル → <span class="ui">［穴/ねじ注記］</span></span>をクリックします。</p></li>
+  <li><p>注記を付ける穴の円（穴の縁）をクリックします。穴でない辺（板の外形など）は選べません。</p></li>
+  <li><p>引出線の先の文字を置く位置へカーソルを動かし、クリックします。</p>
+    <figure id="fig-15_hole_note_pick"><a class="zoom" href="images/15_hole_note_pick.png"><img src="images/15_hole_note_pick.png" alt="穴の円周をクリックして、文字を置く位置へカーソルを動かしたところ。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-29</span> 穴の円周をクリックして、文字を置く位置へカーソルを動かしたところ。</figcaption></figure></li>
+</ol>
+<figure id="fig-15_hole_note_done"><a class="zoom" href="images/15_hole_note_done.png"><img src="images/15_hole_note_done.png" alt="置いたあと。同じ φ10 の穴が 4 つあるので、4-φ10 キリ と数が付きます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-30</span> 置いたあと。同じ φ10 の穴が 4 つあるので、<code>4-φ10 キリ</code> と数が付きます。</figcaption></figure>
+<p>文字は、穴フィーチャの値と<b>書式</b>から作ります。例は次のとおりです。</p>
+<ul>
+  <li><p>貫通の穴: <code>4-φ10 キリ</code>、止まり穴: <code>φ8 キリ 深さ 12</code></p></li>
+  <li><p>ザグリ付き（JIS B 1001）: <code>6-φ6.6 キリ</code> に続けて、2 行目に <code>ザグリ φ15 深さ 6</code></p></li>
+  <li><p>タップ穴: <code>4-M5 貫通</code>、止まりのタップ穴: <code>M6 深さ 12</code> に続けて <code>下穴 φ5 深さ 15</code></p></li>
+</ul>
+<p>数は、穴フィーチャの配置点の数に<b>パターン</b>（直線・円形状・ミラー）の個数を掛けたものです。パターンの個数や、穴の径・深さ・呼びを直すと、注記の文字も変わります。穴の呼び（<code>M6</code> → <code>M8</code>）を直しても、注記は同じ穴に付いたままです。パターンの個数を減らして、その穴が無くなったときは、注記は赤い<span class="ui">［見つかりません］</span>になります。別の穴には自動では付きません。右クリックの<span class="ui">［参照の修復］</span>で、付ける穴を選び直します。</p>
+
+<h3 id="hole-note-edit">書式を直す</h3>
+<p>置いた注記をダブルクリックするか、右クリックの<span class="ui">［穴注記を編集］</span>で、書式のダイアログが開きます（寸法の<span class="ui">［寸法を編集］</span>は、穴注記のメニューには出ません）。</p>
+<figure id="fig-15_hole_note_dialog"><a class="zoom" href="images/15_hole_note_dialog.png"><img src="images/15_hole_note_dialog.png" alt="［穴注記を編集］のダイアログ。［注記］は今の文字（確認用）です。" width="428" height="253" loading="lazy"></a><figcaption><span class="figno">図 15-31</span> <span class="ui">［穴注記を編集］</span>のダイアログ。<span class="ui">［注記］</span>は今の文字（確認用）です。</figcaption></figure>
+<ul>
+  <li><p><b>形式</b>: 注記ごとの書式です。<code>{count}</code>（<code>4-</code>）・<code>{n}</code>（個数）・<code>{dia}</code>（径）・<code>{depth}</code>（深さ）・<code>{thread}</code>（ねじの呼び）・<code>{thread_depth}</code>（ねじの深さ）・<code>{drill}</code>（下穴径）・<code>{cb_dia}</code> <code>{cb_depth}</code>（ザグリ）・<code>{cs_dia}</code> <code>{cs_angle}</code>（皿穴）・<code>{sf_dia}</code> <code>{sf_depth}</code>（スポットフェース）などを、<span class="ui">［欄を挿入］</span>で入れられます。<span class="ui">［規格の形式に戻す］</span>で、図面の規格（製図規格のプロファイル）の書式に戻ります。</p></li>
+  <li><p><b>文字（形式の代わりに使う）</b>: 書くと、形式を使わず、その文字をそのまま出します（穴の値には従わなくなります）。空にすると、形式に戻ります。</p></li>
+  <li><p><b>小数の桁数</b>: 径・深さの桁数です。<span class="ui">［（規格どおり）］</span>は、寸法と同じ書き方（余分な 0 を落とす）です。</p></li>
+</ul>
+<p>規格の書式は、図面の製図規格のプロファイル（同梱の JIS B 0001 のファイル）の <code>feature_notes.hole_note.formats</code> にあります（この版では画面から変えられません）。知らない <code>{…}</code> の欄は、ダイアログが赤く知らせ、<span class="ui">［OK］</span>を押せません。</p>
+
+<h2 id="thread"><span class="secno">15.18</span> ねじの図示</h2>
+<p>タップ穴のねじと、軸のおねじ（コスメティックねじ）は、ビューに自動で図示します（製図規格のプロファイルの <code>feature_notes.thread.show</code> で、図示するかどうかを切り替えます。この版では画面から変えられません）。</p>
+<ul>
+  <li><p><b>軸の向きから見たビュー</b>（平面図の穴）: 谷径の<b>細い線の 3/4 円</b>です。右上の 1/4 を空けます。</p></li>
+  <li><p><b>軸に直交するビュー</b>（正面図）: ねじの長さの、<b>かくれた谷径の細い線</b>です。</p></li>
+</ul>
+<figure id="fig-15_flange_thread"><a class="zoom" href="images/15_flange_thread.png"><img src="images/15_flange_thread.png" alt="タップ穴 M5（平面図）。太い円が下穴の径、そのすぐ外の細い線が谷径（ねじの呼び径）の 3/4 円です。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-32</span> タップ穴 M5（平面図）。太い円が下穴の径、そのすぐ外の細い線が谷径（ねじの呼び径）の 3/4 円です。</figcaption></figure>
+<p>谷径は、めねじ（タップ穴）では呼び径、おねじでは谷径の表の値です。細い線は、図面の規格の線の種類 <code>thread</code>（0.25 mm の細い実線。DXF の層は <code>VISIBLE</code>）です。ねじの面（タップ穴・おねじ）が見えないビューには何も出ません。詳細図・クロップでは境界の内側だけ、破断図では破断の帯で切って描きます。</p>
+
+<h2 id="pitch"><span class="secno">15.19</span> ピッチ円と並びの中心線</h2>
+<p>円形状のパターンの穴の中心を通る円（ピッチ円）と、穴ごとの放射状の中心マークを描きます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［中心線パターン］</span></span>をクリックします。</p></li>
+  <li><p>中心の円（中心穴の縁）か点をクリックし、続けてピッチ円に乗る穴の円を 2 つ以上クリックします。</p></li>
+  <li><p>右クリックの<span class="ui">［作成］</span>（または <kbd>Enter</kbd>）を押します。</p></li>
+</ol>
+<figure id="fig-15_pitch_done"><a class="zoom" href="images/15_pitch_done.png"><img src="images/15_pitch_done.png" alt="ボルト穴の円（半径 35）のピッチ円。穴の中心から放射状に中心マークが出ます。パターンの穴が円周に乗らないとき（形が作れないとき）は作りません。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-33</span> ボルト穴の円（半径 35）のピッチ円。穴の中心から放射状に中心マークが出ます。パターンの穴が円周に乗らないとき（形が作れないとき）は作りません。</figcaption></figure>
+<p>直線状（矩形状）のパターンには、並びの中心線（行・列の穴の中心を通る線）を<span class="ui">［中心線］</span>で付けます。<span class="ui">［ツール］</span> → <span class="ui">［オプション］</span>の<span class="ui">［図面］</span>で<span class="ui">［パターンにもピッチ円と並びの中心線を付ける］</span>を入れると、<span class="ui">［自動中心線］</span>がパターンの穴にも付けます（既定は付けません）。</p>
+
+<h2 id="model-dims"><span class="secno">15.20</span> モデル寸法を取得</h2>
+<p>部品のスケッチに付けた寸法（拘束の寸法）を、図面の寸法として取り出します。値は部品のものそのままなので、図面で測り直しません。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［取得］</span>パネル → <span class="ui">［モデル寸法を取得］</span></span>をクリックします。ビューを選んでいないときは、取り出せる寸法のある最初のビューが対象です（ビューの右クリックからは、そのビュー）。</p></li>
+  <li><p>一覧から、図面に出すスケッチの寸法を選びます。</p>
+    <figure id="fig-15_model_dims_dialog"><a class="zoom" href="images/15_model_dims_dialog.png"><img src="images/15_model_dims_dialog.png" alt="［モデル寸法を取得］。名前（d0 など）と値の一覧です。" width="278" height="296" loading="lazy"></a><figcaption><span class="figno">図 15-34</span> <span class="ui">［モデル寸法を取得］</span>。名前（<code>d0</code> など）と値の一覧です。</figcaption></figure></li>
+  <li><p><span class="ui">［OK］</span>を押すと、選んだ寸法が 1 つの Undo の項目で図面に付きます。</p>
+    <figure id="fig-15_model_dims_done"><a class="zoom" href="images/15_model_dims_done.png"><img src="images/15_model_dims_done.png" alt="板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-35</span> 板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。</figcaption></figure></li>
+</ol>
+<ul>
+  <li><p>取り出せるのは、スケッチが図面のビューの向きと同じ平面（平行）にある、長さ（水平・鉛直・2 点間）・半径・直径・角度の寸法です。向きが違うスケッチ、参照用（従動）の寸法、長さ 0 の寸法は取り出しません。</p></li>
+  <li><p>取り出した寸法は、ふつうの寸法と同じように、ドラッグで位置を動かせ、精度・公差を付けられます。<b>値は部品の寸法から読むだけ</b>です（図面で値を打ち直すことはできません）。部品の寸法を直すと、図面の寸法も変わります。元の寸法が無くなると、赤い<span class="ui">［見つかりません］</span>になります。</p></li>
+  <li><p>同じ寸法は、図面の中で 1 回だけ取り出します。平面図で取り出した寸法は、同じスケッチに平行な底面図（正面図と背面図も同じ）の一覧には出ず、2 度取り出しても 2 つ目は作りません（二重寸法を避けるため。JIS Z 8317-1）。取り出した寸法を消すと、またどのビューにも取り出せます。別の構成のビュー・別の図面は別に取り出せます。</p></li>
+</ul>
+
+<h2 id="hole-table"><span class="secno">15.21</span> 穴テーブル</h2>
+<p>ビューの穴の位置を、<b>原点からの座標</b>で表にします。座標は、穴の中心の解析的な位置（モデルの値）です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［表］</span>パネル → <span class="ui">［穴テーブル］</span></span>をクリックします。</p></li>
+  <li><p>原点にする点（板の角の頂点）か円（その円の中心が原点になります）をクリックします。</p></li>
+  <li><p>表に載せる穴の円を順にクリックします（もう一度クリックすると外れます）。ビューの穴を全部載せるときは、右クリックの<span class="ui">［すべての穴］</span>です。<span class="ui">［配置］</span>（または <kbd>Enter</kbd>）で、置く段になります。</p>
+    <figure id="fig-15_hole_table_pick"><a class="zoom" href="images/15_hole_table_pick.png"><img src="images/15_hole_table_pick.png" alt="左下の穴を原点に選び、［すべての穴］にしたところ。表の下書きがカーソルに付いてきます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-36</span> 左下の穴を原点に選び、<span class="ui">［すべての穴］</span>にしたところ。表の下書きがカーソルに付いてきます。</figcaption></figure></li>
+  <li><p>表を置く位置をクリックします。</p>
+    <figure id="fig-15_hole_table_done"><a class="zoom" href="images/15_hole_table_done.png"><img src="images/15_hole_table_done.png" alt="置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-37</span> 置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。</figcaption></figure></li>
+</ol>
+<figure id="fig-15_flange_table"><a class="zoom" href="images/15_flange_table.png"><img src="images/15_flange_table.png" alt="フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 15-38</span> フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。</figcaption></figure>
+<ul>
+  <li><p><b>列</b>は、記号・X・Y・説明です。説明は穴注記と同じ書き方（<code>φ6.6 キリ ザグリ φ15 深さ 6</code>）の、数を除いた文字です。</p></li>
+  <li><p><b>行の並び</b>は、サイズ（説明）ごとにまとめ、まとまりの中は X → Y の順です。記号は A1、A2、…、B1、…です。</p></li>
+  <li><p><b>置き場所</b>は、用紙の上の位置（左上の角）です。ドラッグで動かせます。ビューを動かしても、表は動きません。</p></li>
+  <li><p><b>ダブルクリック</b>（または右クリックの<span class="ui">［穴テーブルを編集］</span>）で、<span class="ui">［列］</span>・<span class="ui">［ビューの穴をすべて］</span>・<span class="ui">［ビューの穴の隣にタグを書く］</span>を直せます。</p></li>
+  <li><p><b>部品に追従</b>します。穴の数・位置・サイズを直すと、行が増減し、座標が変わります。穴が無くなった行は、説明が<span class="ui">［（参照なし）］</span>の行になり、最後に並びます（別の穴を代わりに載せません）。原点が無くなると、表全体が赤い<span class="ui">［見つかりません］</span>です。</p></li>
+</ul>
+
+<h2 id="features-export"><span class="secno">15.22</span> 穴の注記・表の書き出し</h2>
+<p>PDF・SVG・PNG・印刷には、画面と同じ形で出ます。DXF では、穴注記は引出線（<code>DIMENSION</code> 層）と文字（<code>MTEXT</code>）、ねじの細い線は <code>VISIBLE</code> 層の線と円弧、ピッチ円は <code>CENTER</code> 層、穴テーブルは <code>TABLE</code> 層の<b>線と文字</b>（<code>MTEXT</code>。セルの文字は左・右・中央の寄せのまま）で出ます。DXF の表は、受け取る CAD の表の図形ではなく、線と文字の集まりです。</p>
+
+<h2 id="export"><span class="secno">15.23</span> 書き出し</h2>
+<p>PDF・SVG・PNG・印刷には、画面と同じ形で出ます。DXF では、長さ・直径・半径・角度の寸法が DXF の寸法として出て、公差は寸法の公差の設定（上下の許容差・限界寸法・桁数）で書かれます。はめあいのクラスは、寸法の文字（<code>H7</code> や <code>H7(+0.021/0)</code>）で書かれます。面取り・円弧の長さ・累進・座標の寸法は、線と文字で書かれます。</p>
+<p>受け取る CAD によって、積んだ許容差や枠の形が、EMRM-CAD の画面と少し違うことがあります。</p>
+
+<h2 id="limits-m37"><span class="secno">15.24</span> この版でできないこと</h2>
+<ul>
+  <li><p>寸法の単位の併記（ミリメートルとインチを同じ寸法に並べる）はできません。単位は寸法ごとにどちらかです。</p></li>
+  <li><p>はめあいの表は、基準寸法 500 mm までです。許容差から、すきま・しめしろを計算する機能はありません。</p></li>
+  <li><p>公差を付けられる寸法は、長さ・直径・半径・角度の寸法です。面取り・円弧の長さ・累進・座標の寸法、参考寸法には付けられません。</p></li>
+  <li><p>普通公差は、等級の記号を注記に書くだけです。許容差の値は書きません。</p></li>
+  <li><p>テキスト・記号の限りは<a href="#notes-limits">この版の文字・記号でできないこと</a>にまとめました。</p></li>
+</ul>
+
+<h2 id="features-limits"><span class="secno">15.25</span> この版の穴・ねじの注記と穴テーブルでできないこと</h2>
+<ul>
+  <li><p>穴注記の書式は、規格のプロファイルと注記ごとの書式・文字です。注記の中の文字の大きさ・太さを部分的に変えることはできません。</p></li>
+  <li><p>穴の注記に付けられるのは、穴フィーチャの穴です。スケッチの円を押し出して切った穴など、穴フィーチャでない形には付けません。穴注記の数は、穴フィーチャの配置点とフィーチャのパターン・ミラーから数えます。ソリッド（ボディ全体）のパターン・ミラーで増やした穴は数に入りません（穴テーブルには行が出ます）。</p></li>
+  <li><p>ねじの図示は、穴フィーチャのタップ穴（めねじ）とコスメティックねじ（おねじ）の、谷径の細い線だけです。完全ねじ部の境界の線（太い線）は描きません。軸が斜めのビュー（等角図など）には描きません。ねじの表の値（谷径・ピッチ）は、規格の本文では確かめていません（規格の表と照らして使ってください）。</p></li>
+  <li><p>穴テーブルは、1 つのビューの穴だけです。複数のビューをまたぐ表、座標の列の並べ替え・列の見出しの書き換え・列の幅の指定はありません。表は、受け取る CAD の表の図形ではなく、線と文字で書き出します。</p></li>
+  <li><p>モデル寸法の取得は読み取りだけです。取り出した寸法の値を図面から直して部品に返すことはできません。取り出せるのはスケッチの寸法で、フィーチャの値（押し出しの長さなど）は取り出しません。</p></li>
+</ul>
+
+<h2 id="notes-limits"><span class="secno">15.26</span> この版の文字・記号でできないこと</h2>
+<ul>
+  <li><p>テキストの書式（太字・斜体・下線・文字の大きさの途中での変更）はありません。フォントは規格の 1 つです。</p></li>
+  <li><p>表面性状記号の文字は、JIS B 0031 の図の位置 a〜e（粗さは水平線の下・加工方法は上・筋目は V の右下・削り代は左）に書きます。複数の要求を重ねる書き方（上下限・フィルタ・サンプリング長の記号）は、文字として書きます。</p></li>
+  <li><p>幾何公差の記入枠は 1 段だけです（複合の記入枠・2 段の枠はありません）。公差域の修飾（<code>Ⓟ</code> の後ろの突出の長さなど）は、枠の上下の文字に書きます。データムのターゲット（点・線・面の指示）はありません。</p></li>
+  <li><p>溶接記号は基本の記号だけです。フレア V・フレアレ・裏波・裏当て・肉盛り・表面形状の補助記号（平ら・凸・凹）・複数の基線・個数と配置の書き方はありません。矢の側は基線の下で、破線の識別線は使いません（ISO 2553 の B 方式。JIS Z 3021 の書き方）。</p></li>
+  <li><p>DXF では、記号は図形に分けて出ます。ほかの CAD で開いて 1 つの記号として編集することはできません。プロパティのフィールドは、DXF では文字に置き換わります。</p></li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="14_drawing_basics.html"><span class="dir">前の章</span>第 14 章 図面の基本</a><a class="next" rel="next" href="16_em_solver.html"><span class="dir">次の章</span>第 16 章 電磁場解析で使うとき</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>

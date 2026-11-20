@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>第 19 章 アセンブリの基本 - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li class="current"><a href="19_assembly.html" aria-current="page"><span class="chno">第 19 章</span> アセンブリの基本</a><ol class="toc-sections"><li><a href="19_assembly.html#overview"><span class="secno">19.1</span> アセンブリの概要</a></li><li><a href="19_assembly.html#place"><span class="secno">19.2</span> 新しいアセンブリと部品の配置</a></li><li><a href="19_assembly.html#ground-move"><span class="secno">19.3</span> 固定・選択・移動</a></li><li><a href="19_assembly.html#free-move-numbers"><span class="secno">19.4</span> 数値を打って動かす</a></li><li><a href="19_assembly.html#constrain"><span class="secno">19.5</span> 拘束で位置を決める</a></li><li><a href="19_assembly.html#tangent"><span class="secno">19.6</span> 正接で面を接する</a></li><li><a href="19_assembly.html#angle"><span class="secno">19.7</span> 角度を 0°・90° にする</a></li><li><a href="19_assembly.html#expression"><span class="secno">19.8</span> オフセットを式にする</a></li><li><a href="19_assembly.html#driven"><span class="secno">19.9</span> 従動の拘束</a></li><li><a href="19_assembly.html#limit"><span class="secno">19.10</span> 拘束の限界</a></li><li><a href="19_assembly.html#connector"><span class="secno">19.11</span> コネクタ</a></li><li><a href="19_assembly.html#joint"><span class="secno">19.12</span> ジョイントで動きを決める</a></li><li><a href="19_assembly.html#diagnose"><span class="secno">19.13</span> 拘束の診断</a></li><li><a href="19_assembly.html#repair"><span class="secno">19.14</span> 参照の修復</a></li><li><a href="19_assembly.html#dof"><span class="secno">19.15</span> 残りの自由度とドラッグ</a></li><li><a href="19_assembly.html#mechanism"><span class="secno">19.16</span> 機構をドラッグで動かす</a></li><li><a href="19_assembly.html#large"><span class="secno">19.17</span> 大きなアセンブリ</a></li><li><a href="19_assembly.html#manage"><span class="secno">19.18</span> 拘束の編集・抑制・削除</a></li><li><a href="19_assembly.html#follow"><span class="secno">19.19</span> 部品の変更への追従</a></li><li><a href="19_assembly.html#subassembly"><span class="secno">19.20</span> サブアセンブリ</a></li><li><a href="19_assembly.html#pattern"><span class="secno">19.21</span> コンポーネントのパターン</a></li><li><a href="19_assembly.html#copy"><span class="secno">19.22</span> コピーと貼り付け</a></li><li><a href="19_assembly.html#save"><span class="secno">19.23</span> 保存と開き直し</a></li><li><a href="19_assembly.html#limits"><span class="secno">19.24</span> まだできないこと</a></li></ol></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter ">
+<p class="chapter-label">第 19 章</p>
+<h1>アセンブリの基本</h1>
+<nav class="pagetoc" aria-label="この章の内容">
+<p class="pagetoc-title">この章の内容</p>
+<ol>
+<li><a href="#overview"><span class="secno">19.1</span> アセンブリの概要</a></li>
+<li><a href="#place"><span class="secno">19.2</span> 新しいアセンブリと部品の配置</a></li>
+<li><a href="#ground-move"><span class="secno">19.3</span> 固定・選択・移動</a></li>
+<li><a href="#free-move-numbers"><span class="secno">19.4</span> 数値を打って動かす</a></li>
+<li><a href="#constrain"><span class="secno">19.5</span> 拘束で位置を決める</a></li>
+<li><a href="#tangent"><span class="secno">19.6</span> 正接で面を接する</a></li>
+<li><a href="#angle"><span class="secno">19.7</span> 角度を 0°・90° にする</a></li>
+<li><a href="#expression"><span class="secno">19.8</span> オフセットを式にする</a></li>
+<li><a href="#driven"><span class="secno">19.9</span> 従動の拘束</a></li>
+<li><a href="#limit"><span class="secno">19.10</span> 拘束の限界</a></li>
+<li><a href="#connector"><span class="secno">19.11</span> コネクタ</a></li>
+<li><a href="#joint"><span class="secno">19.12</span> ジョイントで動きを決める</a></li>
+<li class="sub"><a href="#joint-limits">ジョイントの制限</a></li>
+<li class="sub"><a href="#joint-angle">積算の角</a></li>
+<li class="sub"><a href="#joint-rigid">リジッドと、まとまって動くコンポーネント</a></li>
+<li class="sub"><a href="#joint-wait">ドラッグを断られるとき</a></li>
+<li class="sub"><a href="#joint-browser">ブラウザと右クリック</a></li>
+<li><a href="#diagnose"><span class="secno">19.13</span> 拘束の診断</a></li>
+<li><a href="#repair"><span class="secno">19.14</span> 参照の修復</a></li>
+<li><a href="#dof"><span class="secno">19.15</span> 残りの自由度とドラッグ</a></li>
+<li><a href="#mechanism"><span class="secno">19.16</span> 機構をドラッグで動かす</a></li>
+<li><a href="#large"><span class="secno">19.17</span> 大きなアセンブリ</a></li>
+<li><a href="#manage"><span class="secno">19.18</span> 拘束の編集・抑制・削除</a></li>
+<li><a href="#follow"><span class="secno">19.19</span> 部品の変更への追従</a></li>
+<li><a href="#subassembly"><span class="secno">19.20</span> サブアセンブリ</a></li>
+<li class="sub"><a href="#sub-place">サブアセンブリを置く</a></li>
+<li class="sub"><a href="#sub-create">空のサブアセンブリを作る</a></li>
+<li class="sub"><a href="#sub-tab">子のタブ</a></li>
+<li class="sub"><a href="#sub-browser">ブラウザの階層</a></li>
+<li class="sub"><a href="#sub-solve">親と子の解</a></li>
+<li class="sub"><a href="#sub-delete">削除と Undo</a></li>
+<li><a href="#pattern"><span class="secno">19.21</span> コンポーネントのパターン</a></li>
+<li class="sub"><a href="#pattern-elements">要素を外す・戻す・独立にする</a></li>
+<li class="sub"><a href="#pattern-follow">シードと方向への追従</a></li>
+<li class="sub"><a href="#pattern-edit">編集と削除</a></li>
+<li><a href="#copy"><span class="secno">19.22</span> コピーと貼り付け</a></li>
+<li><a href="#save"><span class="secno">19.23</span> 保存と開き直し</a></li>
+<li><a href="#limits"><span class="secno">19.24</span> まだできないこと</a></li>
+</ol>
+</nav>
+<p>この章では、部品を組み合わせるアセンブリの基本を説明します。新しいアセンブリを作り、部品を配置して固定し、拘束で位置を決め、残りの自由度を見ながら動かし、保存して開き直すところまでを試せます。後半では、数値を打って動かす操作、閉じた輪の機構のドラッグ、大きなアセンブリ、面どうしを接する正接、コンポーネントに名前付きの座標系を作るコネクタ、動ける範囲を決める限界、動き方の種類を決めるジョイントと制限、拘束の診断と参照の修復も説明します。さらに、アセンブリの中にアセンブリを入れるサブアセンブリ、コンポーネントを列や円に並べるパターン、コピーと貼り付けも説明します。</p>
+
+<h2 id="overview"><span class="secno">19.1</span> アセンブリの概要</h2>
+<p>アセンブリは、部品（パーツ）を<strong>コンポーネント</strong>として配置し、コンポーネントどうしを<strong>拘束</strong>で結んで位置を決めるドキュメントです。同じ部品を何度でも配置でき、部品の寸法を変えると、拘束を保ったまま全部のコンポーネントが追従します。</p>
+<p>この章の題材は 9 つです。ヒンジは、同じ板を 2 枚重ね、穴の軸のまわりに片方を開いたもの（残りの自由度は 1）です。スライダは、固定したレールの上にブロックを載せ、レールに沿って動くもの（残りの自由度は 1）です。正接の題材は、板の穴の壁にピンを接し、ブロックはコネクタで板に合わせたものです。診断の題材は、同じ拘束が重なっていて、拘束の参照が 1 つ切れているものです。ジョイントの題材は、板にレバー（回転）とピン（スライダ）を付け、レバーにつまみ（リジッド）を付けたもので、回転と滑りには制限を入れてあります。スライダクランクと 4 節リンクは、ジョイントが閉じた輪になった機構です（残りの自由度は 1）。サブアセンブリの題材は、板・レバー組・ピン組の 3 階層で、レバー組を 2 つ置いてあります。パターンの題材は、板の穴の上のピンを列 3 × 行 2 のパターンにして、1 つの要素を外したものです。</p>
+<figure id="fig-19_hinge_window"><a class="zoom" href="images/19_hinge_window.png"><img src="images/19_hinge_window.png" alt="ヒンジの題材を開いたところ。リボンに［アセンブリ］タブが出て、ブラウザにアセンブリ・原点・関係・コンポーネントが並びます。コンポーネントの行の後ろに、残りの自由度が出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-1</span> ヒンジの題材を開いたところ。リボンに<span class="ui">［アセンブリ］</span>タブが出て、ブラウザにアセンブリ・原点・関係・コンポーネントが並びます。コンポーネントの行の後ろに、残りの自由度が出ます。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>アセンブリで使う言葉</caption>
+  <thead><tr><th>言葉</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">コンポーネント</th><td>アセンブリの中に置いた部品 1 つ分。ブラウザの行に出ます。同じ部品から何個でも作れます</td></tr>
+    <tr><th scope="row">固定</th><td>その位置に止めたコンポーネント。拘束の基準になり、ドラッグしても動きません</td></tr>
+    <tr><th scope="row">拘束</th><td>2 つのコンポーネントの面・エッジ・頂点などの関係。この章では<span class="ui">［メイト］</span>・<span class="ui">［角度］</span>・<span class="ui">［正接］</span>・<span class="ui">［挿入］</span>の 4 種類を使います</td></tr>
+    <tr><th scope="row">ジョイント</th><td>2 つのコンポーネントの原点を結んで、動き方の種類（<span class="ui">［リジッド］</span>・<span class="ui">［回転］</span>・<span class="ui">［スライダ］</span>・<span class="ui">［円柱状］</span>・<span class="ui">［平面］</span>・<span class="ui">［玉］</span>）を決める関係。拘束と同じ<span class="ui">［関係］</span>フォルダに並びます</td></tr>
+    <tr><th scope="row">限界・制限</th><td>動ける範囲の端。拘束のオフセットや角度に付けるものを<strong>限界</strong>、ジョイントの角度や距離に付けるものを<strong>制限</strong>と呼びます。端に当たるとドラッグで止まります</td></tr>
+    <tr><th scope="row">コネクタ</th><td>コンポーネントの面・エッジ・頂点に作る、名前付きの座標系。拘束の選択に使えます（後の節）</td></tr>
+    <tr><th scope="row">自由度</th><td>拘束したあとにコンポーネントが動ける向きの数（並進と回転。最大 6）</td></tr>
+    <tr><th scope="row">サブアセンブリ</th><td>アセンブリの中に置いた、別のアセンブリ。親から見ると 1 つの剛体で、中は子のタブで扱います（<a href="#subassembly">サブアセンブリ</a>）</td></tr>
+    <tr><th scope="row">パターン・シード・要素</th><td>コンポーネントの写しを並べるもの。元のコンポーネントを<strong>シード</strong>、並んだ写しを<strong>要素</strong>と呼びます（<a href="#pattern">コンポーネントのパターン</a>）</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="place"><span class="secno">19.2</span> 新しいアセンブリと部品の配置</h2>
+<p>アセンブリは、部品とは別のドキュメントとして作ります。部品のファイルを配置すると、部品はアセンブリのドキュメントの中に写されます（元のファイルは変わりません）。アセンブリのファイルを配置すると、サブアセンブリとして入ります（<a href="#sub-place">サブアセンブリを置く</a>）。</p>
+<ol class="steps">
+  <li><p>リボンの<span class="ui">［ファイル］</span>から<span class="ui">［新規アセンブリ］</span>を選びます。<span class="ui">［アセンブリ］</span>タブが開き、ブラウザには<span class="ui">［原点］</span>と<span class="ui">［関係］</span>だけが出ます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［コンポーネント］</span>パネル → <span class="ui">［配置］</span></span>をクリックします。ダイアログで部品のファイルを選び、<span class="ui">［OK］</span>で確定します。最初のコンポーネントは<strong>原点に固定</strong>されて置かれます。</p></li>
+  <li><p>続けて、ビューの置きたい位置をクリックします。クリックするたびに、同じ部品のコンポーネントが増えます。配置の間にコンポーネントをドラッグすると、配置を終えて、そのコンポーネントを動かします（クリックは次のコンポーネントを置き、ドラッグは置きません）。固定したコンポーネントと、残りの自由度が 0 のコンポーネントは動かせないので、理由がステータスバーに出て、配置は続きます。右クリックのメニューの<span class="ui">［完了］</span>か<kbd>Esc</kbd>で終わります。</p></li>
+</ol>
+<figure id="fig-19_slider_ribbon"><a class="zoom" href="images/19_slider_ribbon.png"><img src="images/19_slider_ribbon.png" alt="リボンの［アセンブリ］タブ。［コンポーネント］・［位置］・［関係］・［管理］の各パネルにコマンドが並びます。" width="699" height="122" loading="lazy"></a><figcaption><span class="figno">図 19-2</span> リボンの<span class="ui">［アセンブリ］</span>タブ。<span class="ui">［コンポーネント］</span>・<span class="ui">［位置］</span>・<span class="ui">［関係］</span>・<span class="ui">［管理］</span>の各パネルにコマンドが並びます。</figcaption></figure>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>配置しても部品のタブは開きません。部品の寸法を直すときは、ブラウザのコンポーネントを右クリックして<span class="ui">［開く］</span>を選ぶか、行をダブルクリックして部品のタブを開きます。同じ部品から置いたコンポーネントは、同じ定義を共有します。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor では最初に置いた部品が自動で固定されます。EMRM-CAD も同じです。クリックで続けて置く操作も同じです。</p></aside>
+
+<h2 id="ground-move"><span class="secno">19.3</span> 固定・選択・移動</h2>
+<p>ビューでは、コンポーネントをクリックして選びます（<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［コンポーネント優先］</span></span>が入っているときの既定の動きです）。切ると、面・エッジ・頂点を選べます。</p>
+<ul>
+  <li><p><strong>固定</strong>: コンポーネントを選んで右クリックし、<span class="ui">［固定］</span>を選びます。固定したコンポーネントは残りの自由度が 0 になります。<span class="ui">［固定を解除］</span>で戻ります。<kbd>Ctrl</kbd>+<kbd>Z</kbd>でも戻せます。</p></li>
+  <li><p><strong>移動</strong>: <span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［自由移動］</span></span>は、拘束を見ずにコンポーネントを動かします。<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［回転］</span></span>は回転します。どちらも、コンポーネントそのものか、矢印・弧をドラッグします。矢印は軸の向きだけ、コンポーネントそのもののドラッグは視線に垂直な面の上で動かします（向きは変わりません）。<span class="ui">［回転］</span>でコンポーネントそのものをドラッグすると、トラックボールのように自由に回ります（回る量は、押した点からカーソルまでの距離に比例します）。クリックだけなら選択です。固定したコンポーネントは動かず、理由がステータスバーに出ます。数値を打って動かすこともできます（<a href="#free-move-numbers">数値を打って動かす</a>）。<span class="ui">［自由移動］</span>にはキー <kbd>M</kbd>があります。</p></li>
+  <li><p><strong>ドラッグ</strong>: ツールを選ばなくても、固定でないコンポーネントの上から左ボタンを押して動かすと、拘束を守って動きます（次の節）。何もない所から押すと、範囲選択です。複数のコンポーネントを選んでいても、動くのは押したコンポーネントだけです。選択に入っていないコンポーネントを動かすと、そのコンポーネントが選び直されます。<kbd>Ctrl</kbd>を押しながらドラッグすると、移動でなく写しを置きます（<a href="#copy">コピーと貼り付け</a>）。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>拘束の付いたコンポーネントを<span class="ui">［自由移動］</span>で動かすと、拘束から外れた位置が残ります。ステータスバーに案内が出て、<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>が押せるようになります。押すと、拘束の位置へ戻ります。拘束のないコンポーネントは、動かした位置のままです。</p></aside>
+
+<h2 id="free-move-numbers"><span class="secno">19.4</span> 数値を打って動かす</h2>
+<p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［自由移動］</span></span>と<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［回転］</span></span>は、ドラッグのほかに、動かす量を数値で打てます。矢印・弧のそばに、数値の欄が出ます。</p>
+<figure id="fig-19_free_move"><a class="zoom" href="images/19_free_move.png"><img src="images/19_free_move.png" alt="ヒンジの葉に［自由移動］を使っているところ。3 本の矢印のそばに数値の欄が出て、［X 方向に移動］に 20 を打ちかけています。ビューには、打った量だけ動いた位置が出ます。" width="700" height="480" loading="lazy"></a><figcaption><span class="figno">図 19-3</span> ヒンジの葉に<span class="ui">［自由移動］</span>を使っているところ。3 本の矢印のそばに数値の欄が出て、<span class="ui">［X 方向に移動］</span>に 20 を打ちかけています。ビューには、打った量だけ動いた位置が出ます。</figcaption></figure>
+<ol class="steps">
+  <li><p>動かすコンポーネントを選びます（ビューでもブラウザでもかまいません）。<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［自由移動］</span></span>（キー <kbd>M</kbd>）か<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［位置］</span>パネル → <span class="ui">［回転］</span></span>を押します。先にツールを始めて、ビューでコンポーネントをクリックして選んでもかまいません。</p></li>
+  <li><p>ブラウザで選んでからツールを始めたときも、ビューで数字のキーを押すだけで、最初の欄に入ります（欄を先にクリックする必要はありません）。<kbd>-</kbd>から始めると、負の数になります。<kbd>Tab</kbd>で次の欄へ進みます。ビューで<kbd>Tab</kbd>を押すと最初の欄、<kbd>Shift</kbd>+<kbd>Tab</kbd>を押すと最後の欄に入ります。</p></li>
+  <li><p><kbd>Enter</kbd>で確定します。確定は 1 回で 1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。確定したあとも欄は 0 に戻るだけで、ツールは続きます。続けて、また打てます。</p></li>
+  <li><p>終えるときは、ビューで右クリックして<span class="ui">［完了］</span>を選びます。打ちかけの値があれば、確定してから終わります（<kbd>Enter</kbd>と同じです）。誤りの欄があるときは、終わらずに欄の印が残ります。</p></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>数値の欄</caption>
+  <thead><tr><th>ツール</th><th>欄</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［自由移動］</span></th><td><span class="ui">［X 方向に移動］</span>・<span class="ui">［Y 方向に移動］</span>・<span class="ui">［Z 方向に移動］</span></td><td>今の位置から動かす距離。向きは世界の X・Y・Z の軸です（コンポーネントの軸ではありません）</td></tr>
+    <tr><th scope="row"><span class="ui">［回転］</span></th><td><span class="ui">［X まわりに回転］</span>・<span class="ui">［Y まわりに回転］</span>・<span class="ui">［Z まわりに回転］</span></td><td>今の向きから回す角度。コンポーネントの外接箱の中心を通る、世界の軸のまわりに、X・Y・Z の順に回します</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><p>欄の値は、今の位置からの差です。絶対の座標ではありません。+5 mm と −5 mm を続けて確定すると、元の位置に戻ります。</p></li>
+  <li><p>単位と式も書けます（<code>5 mm + 2</code>、<code>90 deg</code> など）。パラメータの名前も使えます。単位が合わない欄や読めない欄は誤りの印が付き、<kbd>Enter</kbd>を押しても何も動きません。直すと動きます。</p></li>
+  <li><p>誤りの印の付いた欄を残したまま矢印・弧をドラッグして放すと、その誤りの欄は 0 として確定します（<kbd>Enter</kbd>と<span class="ui">［完了］</span>は、誤りがあれば断ります。ドラッグの確定は止めません）。</p></li>
+  <li><p>打っている間は、ビューに動いた位置が出ます（確定するまで文書は変わりません）。</p></li>
+  <li><p>欄が出るのは、固定でないコンポーネントを選んだときです。複数のコンポーネントを選んでいても、動くのは矢印・弧が付いた 1 つだけです。</p></li>
+  <li><p>打ちかけのまま、別のコンポーネントをクリックすると、欄はそのコンポーネントの所へ移ります。打ちかけの値は捨てます（前のコンポーネントは動きません）。コンポーネントそのものをドラッグしたときも、打ちかけの値は捨てて、ドラッグした量だけ動きます。</p></li>
+  <li><p>欄の中で<kbd>Esc</kbd>を押すと、打った値を捨ててツールが終わります。打ちかけが無いときは、ビューで<kbd>Enter</kbd>か<kbd>Esc</kbd>を押してもツールが終わります（<span class="ui">［完了］</span>は、打ちかけがあれば確定してから終わります）。</p></li>
+  <li><p>欄は、矢印の先・弧のつかめる所をよけた位置に出ます。視点を変えても、画面の端に動かしても、値を打って矢印・弧が動いても、欄は置き直されて、つかめる所は隠れません（打っている間も、キーボードは欄に残ります）。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>拘束の付いたコンポーネントを数値で動かすと、ドラッグと同じく、拘束から外れた位置が残ります。<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>で拘束の位置に戻ります。拘束で決まらない位置は、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻します（位置だけを戻す専用のコマンドはありません）。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の［自由移動］・［自由回転］のトライアドの数値入力に当たります。EMRM-CAD は、動かす量を今の位置からの差で打ちます（絶対の座標は打てません）。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_hinge.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザで動く葉を選んで、キー <kbd>M</kbd>を押します。ビューで<kbd>2</kbd>、<kbd>0</kbd>、<kbd>Enter</kbd>の順に押すと、葉が X の向きに 20 mm 動きます。<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>を押すと、ヒンジの位置に戻ります。右クリックの<span class="ui">［完了］</span>で終わります。</p>
+</aside>
+
+<h2 id="constrain"><span class="secno">19.5</span> 拘束で位置を決める</h2>
+<p>拘束は、<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>（キー <kbd>C</kbd>）のパネルで作ります。タブは<span class="ui">［メイト］</span>・<span class="ui">［角度］</span>・<span class="ui">［正接］</span>・<span class="ui">［挿入］</span>の 4 つで、ビューでコンポーネントの面・エッジ・点を 2 つ選ぶと、ビューにプレビューが出ます。</p>
+<figure id="fig-19_constrain_panel"><a class="zoom" href="images/19_constrain_panel.png"><img src="images/19_constrain_panel.png" alt="［拘束］のパネル。上の 4 つのタブで拘束の種類を選び、［選択 1］・［選択 2］に選んだ形が入ります。下に［解］と［オフセット］の欄が出ます。その下の［限界］は、畳んであります。［拘束を受け入れ］は、矛盾するときだけ押せます。" width="360" height="392" loading="lazy"></a><figcaption><span class="figno">図 19-4</span> ［拘束］のパネル。上の 4 つのタブで拘束の種類を選び、<span class="ui">［選択 1］</span>・<span class="ui">［選択 2］</span>に選んだ形が入ります。下に<span class="ui">［解］</span>と<span class="ui">［オフセット］</span>の欄が出ます。その下の<span class="ui">［限界］</span>は、畳んであります。<span class="ui">［拘束を受け入れ］</span>は、矛盾するときだけ押せます。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>拘束の種類と、2 つの形の組ごとの残りの自由度</caption>
+  <thead><tr><th>種類</th><th>選ぶ形</th><th>2 つ目のコンポーネントの残り</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［メイト］</span></th><td>面と面（平面どうし）</td><td>3（面の中の移動 2 と、面の法線のまわりの回転 1）</td></tr>
+    <tr><th scope="row"><span class="ui">［角度］</span></th><td>面と面、またはエッジとエッジ</td><td>メイトの後に足すと 1 つ減る（3 から 2）</td></tr>
+    <tr><th scope="row"><span class="ui">［正接］</span></th><td>面と面（平面・円柱・球・円錐）。どちらかは丸い面</td><td>面の組で 1〜5（次の節の表）</td></tr>
+    <tr><th scope="row"><span class="ui">［挿入］</span></th><td>円のエッジと円のエッジ（穴とボスなど）</td><td>1（軸のまわりの回転）</td></tr>
+  </tbody>
+</table></div>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>をクリックします。</p></li>
+  <li><p>ビューで、1 つ目のコンポーネントの面をクリックし、続けて 2 つ目のコンポーネントの面をクリックします。2 つ目を選ぶと、動く側のコンポーネントがプレビューの位置へ移ります。この間、ドキュメントは変わりません。</p></li>
+  <li><p><span class="ui">［解］</span>の欄を選ぶか、<span class="ui">［解の切替］</span>を押して、もう一方の配置に替えます。メイトは<span class="ui">［メイト］</span>（面が向かい合う）と<span class="ui">［フラッシュ］</span>（面が同じ向き）、挿入は<span class="ui">［反対］</span>と<span class="ui">［位置揃え］</span>、正接は<span class="ui">［外側］</span>と<span class="ui">［内側］</span>です。角度の解は<span class="ui">［有向角］</span>・<span class="ui">［非有向角］</span>・<span class="ui">［直接参照ベクトル］</span>で、<span class="ui">［解の切替］</span>は、3 つ目の選択（参照ベクトル）があれば解を順に替え、無ければ角の向きを反対にします（30° は −30° に、もう一度で 30° に戻ります。非有向角は、今の側の反対の有向角になります）。0°・180° と、非有向角の 90° は、反対にしても同じ形なので押せません。メイトと挿入の既定は<span class="ui">［今の姿勢に近い解］</span>で、今の位置に近いほうを選びます。角度の既定は<span class="ui">［直接参照ベクトル］</span>、正接の既定は<span class="ui">［外側］</span>です。</p></li>
+  <li><p>必要なら<span class="ui">［オフセット］</span>（メイト・正接・挿入）または<span class="ui">［角度］</span>に値を入れます。値は式でも書けます（後の「オフセットを式にする」）。入れるとプレビューが動きます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。<span class="ui">［適用］</span>は、確定して続けて次の拘束を指定します。<span class="ui">［キャンセル］</span>（<kbd>Esc</kbd>）でやめます。2 つ選び終えると、ステータスバーの案内が「OK で確定します。［適用］なら確定して次を始めます」に替わります。矛盾する・組めない選択のときは、直し方の案内が出ます。</p></li>
+</ol>
+<p>確定すると、動く側のコンポーネントが拘束の位置へ移り、残りの自由度が減ります。拘束を足す操作は、位置の移動も含めて 1 つの操作として履歴に入るので、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で拘束と位置が一緒に戻ります。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>「原点」の面（XY・YZ・XZ 平面）にも拘束できます。ブラウザの<span class="ui">［原点］</span>フォルダの行をクリックして選びます。</p></aside>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>タブを替えると、新しいタブで使える選択は残り、使えない選択は外れます。円のエッジを選んでから<span class="ui">［正接］</span>に替えると、エッジは外れて、次のクリックが<span class="ui">［選択 1］</span>に入ります。面を 2 つ選んでから<span class="ui">［角度］</span>に替えると、2 つの面は残ります。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>組めない形の組（同じコンポーネントの 2 つの面、挿入に平面と平面など）は、パネルに理由が出て、<span class="ui">［OK］</span>が断られます。<span class="ui">［選択 1］</span>・<span class="ui">［選択 2］</span>の行を選んで<span class="ui">［外す］</span>を押すと、その欄を選び直せます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>すでにある拘束と矛盾する拘束（たとえば同じ 2 面に向かい合いと同じ向きの両方）は、パネルに「この拘束は…と矛盾します」と相手の拘束の名前が出て、相手の面が赤く光ります。<span class="ui">［OK］</span>は断られます。矛盾したまま残したいときは、<span class="ui">［拘束を受け入れ］</span>を押します。拘束は足され、誤りの印が付いて、<a href="#diagnose">拘束の診断</a>に出ます。受け入れた拘束は、矛盾している間は解に使いません（その拘束のためにコンポーネントは動きません）。ほかの拘束は解かれ、式や部品の寸法を変えるとついていきます。同じ所にもう 1 本受け入れても同じです。矛盾に関わらない拘束は、今までどおり編集・<span class="ui">［解の切替］</span>・追加ができ、プレビューも出ます。受け入れの印は、<span class="ui">［拘束］</span>で矛盾の無い形に直して<span class="ui">［OK］</span>・<span class="ui">［適用］</span>を押すか、右クリックの<span class="ui">［解の切替］</span>で矛盾の無い解に替えると消えます。パラメータの表やスクリプトで値を直したときは、印は残ります（後で別の矛盾ができると、その拘束は解から除かれます）。消すには、その拘束をダブルクリックして<span class="ui">［拘束］</span>で開き、プレビューが出てから<span class="ui">［OK］</span>を押します（プレビューが出る前に押した<span class="ui">［OK］</span>・<span class="ui">［適用］</span>は、印を変えません）。相手の拘束を消すなどして矛盾がなくなると、受け入れた拘束も解に使います（消しただけでは動かないので、<span class="ui">［更新］</span>を押します）。ブラウザでは、矛盾の相手の拘束に警告の印が付き、矛盾に関わらない拘束には印が付きません。ほかの理由で解けない組は、受け入れられません。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>受け入れた拘束の無い矛盾（部品の寸法の変更や修復、スクリプトでできた矛盾）と、受け入れた拘束を外しても解けない矛盾があるコンポーネントでは、矛盾に関わらない拘束を編集・追加しても、矛盾とは言われません（部品は動かず、確定はできます）。パネルに「このコンポーネントには前からの矛盾があるので動きません（［拘束の診断］で直せます）」と出て、<span class="ui">［OK］</span>・<span class="ui">［適用］</span>で確定できますが、コンポーネントは動きません（パラメータの表やスクリプトで値を変えたときと同じです）。<span class="ui">［拘束を受け入れ］</span>は押せず、受け入れの印も変わりません。右クリックの<span class="ui">［解の切替］</span>も同じで、切り替わった後に同じ文の知らせが出ます。足しても、右下の矛盾の知らせは出ません（前からの矛盾は、ブラウザの誤りの印と拘束の診断のドックで分かります）。前からの矛盾の原因の拘束（外すとほかの拘束が解ける拘束）を編集したときは、ほかの拘束のときと同じで、新しい値も矛盾すれば矛盾と言われ（<span class="ui">［拘束を受け入れ］</span>で受け入れ直せます）、矛盾を直す値なら解かれて動きます。前からの矛盾があるので、関わらないとして足した・直した拘束がそれ自体でも矛盾しているかは確かめられません。<a href="#diagnose">拘束の診断</a>で前からの矛盾を直しても動かないときは、足した拘束そのものが矛盾しています（一緒に足したほかの拘束も効きません）。ブラウザの誤りの印と拘束の診断に出ます。右下の知らせは出ません。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>前の版（CP4-A まで）の文書で<span class="ui">［拘束を受け入れ］</span>した拘束には、受け入れの印がありません。開くと、その矛盾は受け入れた拘束の無い矛盾として扱われ、コンポーネントは動きません（ほかの拘束を直しても、上の「前からの矛盾」の文が出ます）。受け入れた拘束をダブルクリックして<span class="ui">［拘束］</span>で開き、値を変えずに<span class="ui">［拘束を受け入れ］</span>を押し直すと印が付き、その拘束を除いてほかの拘束が解かれるようになります。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_slider.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui">［関係］</span>の下の拘束をダブルクリックして、拘束のパネルを開きます。<span class="ui">［オフセット］</span>に <code>5</code> と入れると、ブロックがレールから浮きます。<span class="ui">［キャンセル］</span>でやめます。</p>
+</aside>
+
+<h2 id="tangent"><span class="secno">19.6</span> 正接で面を接する</h2>
+<p><span class="ui">［正接］</span>は、2 つの面を接します。穴の壁にピンを接する、板に球を載せる、円柱どうしを接する、といった拘束です。<span class="ui">［外側］</span>は面の外どうしで接し、<span class="ui">［内側］</span>は一方の面の中にもう一方が入って接します。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>をクリックし、<span class="ui">［正接］</span>タブを選びます。</p></li>
+  <li><p>ビューで、1 つ目のコンポーネントの面（穴の壁など）をクリックし、続けて 2 つ目のコンポーネントの面（ピンの側面など）をクリックします。プレビューで、2 つ目のコンポーネントが接する位置へ移ります。</p></li>
+  <li><p><span class="ui">［解］</span>の欄か<span class="ui">［解の切替］</span>で、<span class="ui">［外側］</span>と<span class="ui">［内側］</span>を替えます。</p></li>
+  <li><p>必要なら<span class="ui">［オフセット］</span>に値を入れ、<span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<figure id="fig-19_tangent"><a class="zoom" href="images/19_tangent.png"><img src="images/19_tangent.png" alt="正接の題材（assembly_tangent.mcad）の［正接1］を編集しているところ。板の穴の壁（［選択 1］）とピンの側面（［選択 2］）を、［外側］で接しています。ピンの軸は、穴の軸から 5 + 3 = 8 mm 離れています。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-5</span> 正接の題材（<code>assembly_tangent.mcad</code>）の<span class="ui doc">［正接1］</span>を編集しているところ。板の穴の壁（<span class="ui">［選択 1］</span>）とピンの側面（<span class="ui">［選択 2］</span>）を、<span class="ui">［外側］</span>で接しています。ピンの軸は、穴の軸から 5 + 3 = 8 mm 離れています。</figcaption></figure>
+<ul>
+  <li><p><strong>オフセット</strong>は、2 つの面の隙間です。正の値で離れ、負の値で重なります。外側も内側も同じ向きです。</p></li>
+  <li><p>半径 5 mm の穴の壁と、半径 3 mm のピンの側面なら、外側は軸の距離が 5 + 3 = 8 mm、内側（ピンが穴の中）は 5 − 3 = 2 mm です。穴の凹凸は読みません。外側・内側は、半径の和・差で決まります。</p></li>
+  <li><p>選べるのは、平面・円柱・球・円錐の面と、作業平面です。平面どうし・トーラス・自由曲面・エッジ・コネクタは、理由を付けて断られます。</p></li>
+  <li><p>円柱と球で、オフセットのために軸と中心の距離が負になる値は、断られます。</p></li>
+</ul>
+<div class="table-wrap"><table>
+  <caption>正接の面の組と、2 つ目のコンポーネントの残りの自由度</caption>
+  <thead><tr><th>組</th><th>残り</th><th>決まるもの</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">平面と球</th><td>5</td><td>球の中心から平面までの距離</td></tr>
+    <tr><th scope="row">平面と円柱</th><td>4</td><td>円柱の軸が平面と平行で、軸から平面までの距離</td></tr>
+    <tr><th scope="row">円柱と円柱</th><td>3</td><td>2 本の軸が平行で、軸どうしの距離（穴とピンはこの組です）</td></tr>
+    <tr><th scope="row">円柱と球</th><td>5</td><td>球の中心から円柱の軸までの距離</td></tr>
+    <tr><th scope="row">球と球</th><td>5</td><td>2 つの中心の距離</td></tr>
+    <tr><th scope="row">円錐と、平面・円柱・球・円錐</th><td>4・3・5・3</td><td>円錐の母線で接する関係</td></tr>
+  </tbody>
+</table></div>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>円錐と球の正接は、位置を 1 つしか決めません。球は円錐の面のどこかに接します。円錐の座に球を載せるときは、球の中心と円錐の軸にメイト（点と軸）を足します。座の真上（円錐の頂点の側）から始めると、軸の上に着きます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>正接は、同じ面の組から複数の位置があります。EMRM-CAD は、今の位置に近い位置を選びます。ほかの拘束で、位置を決めてください。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_tangent.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui">［関係］</span>の下の<span class="ui">［正接1］</span>をダブルクリックします。<span class="ui">［解の切替］</span>を押すと、ピンが穴の中へ入って軸の距離が 2 mm になります。<span class="ui">［キャンセル］</span>でやめます。ピンをドラッグすると、穴のまわりと軸の方向に動きます（残りの自由度は 3）。</p>
+</aside>
+
+<h2 id="angle"><span class="secno">19.7</span> 角度を 0°・90° にする</h2>
+<p>平行や直交にしたいだけのときは、<span class="ui">［角度］</span>タブの<span class="ui">［選択 1］</span>の欄の下にあるボタンを使います。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>をクリックし、<span class="ui">［角度］</span>タブを選びます。</p></li>
+  <li><p>ビューで、2 つのコンポーネントの面を 1 つずつクリックします。</p></li>
+  <li><p><span class="ui">［選択 1］</span>の下の<span class="ui">［0°（平行）］</span>か<span class="ui">［90°（直交）］</span>を押します。<span class="ui">［角度］</span>の欄が 0° か 90° になり、プレビューが動きます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<ul>
+  <li><p><span class="ui">［0°（平行）］</span>は、2 つの向きを平行にします。面どうしなら、2 つ目のコンポーネントの残りは 4（並進 3 と、面の法線のまわりの回転 1）です。位置と、法線のまわりの回転は決めません。</p></li>
+  <li><p><span class="ui">［90°（直交）］</span>は、2 つの向きを直交にします。面どうしなら、残りは 5 です。直交は、+90° でも −90° でも構いません（<span class="ui">［非有向角］</span>になります）。</p></li>
+  <li><p>3 つ目の選択（<span class="ui">［直接参照ベクトル］</span>）が入っているときは、ボタンを押すと外れます。</p></li>
+  <li><p><span class="ui">［0°（平行）］</span>は、<span class="ui">［解］</span>の欄を変えません。角度の既定の解は<span class="ui">［直接参照ベクトル］</span>で、3 つ目の選択の<span class="ui">［参照ベクトル（省略可）］</span>は空のままでかまいません。空のときは<span class="ui">［有向角］</span>と同じです（限界は付けられません）。参照ベクトルを選ぶと、そのエッジ・軸のまわりの角を測ります。</p></li>
+</ul>
+
+<h2 id="expression"><span class="secno">19.8</span> オフセットを式にする</h2>
+<p><span class="ui">［オフセット］</span>と<span class="ui">［角度］</span>の欄には、数値だけでなく式を書けます。パラメータを変えると、拘束が解き直されて、コンポーネントが追従します。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［パラメータ］</span>パネル → <span class="ui">［パラメータ］</span></span>をクリックし、<span class="ui">［数値を追加］</span>で<span class="ui">［ユーザー パラメータ］</span>を作ります。たとえば名前を <code>gap</code>、式を <code>2 mm</code> にします。</p></li>
+  <li><p>拘束のパネルの<span class="ui">［オフセット］</span>に <code>gap</code> と入力して、<span class="ui">［OK］</span>で確定します。</p></li>
+  <li><p>表で <code>gap</code> を <code>5 mm</code> に変えると、拘束が解き直されます。1 回の変更は 1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。</p></li>
+</ol>
+<ul>
+  <li><p>式で読める名前は、ユーザー パラメータ、部品のパラメータ・寸法の名前を <code>${部品名.名前}</code> と書いたもの、ほかの拘束の欄を <code>${拘束名.欄名}</code> と書いたもの（例 <code>${正接1.offset}</code>）です。</p></li>
+  <li><p><code>${部品名.名前}</code> の部品名は、部品（定義）の名前です。部品のタブに出る名前で、ブラウザのコンポーネントの名前（<code>:1</code> などが付いた名前や、<kbd>F2</kbd> で変えた名前）ではありません。部品の名前が英字・数字・<code>_</code>・漢字・ひらがな・カタカナでできていれば、この書き方で読めます（例 <code>${板.t}</code>・<code>${部品1.t}</code>）。半角のピリオド（<code>.</code>）は、その間にはさまっていれば使えます（例 <code>${Plate.A.t}</code>）。ピリオドの直後が数字の名前（<code>板.1</code>）と、ピリオドで始まる・終わる・2 つ続く名前は読めません。空白やほかの記号（<code>-</code>・<code>(</code>・<code>#</code>・中黒の <code>・</code> など）が入った名前と、数字で始まる名前は読めません。式は全角の英数字を半角に、半角のカタカナを全角に直して読むので、全角の英数字（<code>Ｐａｒｔ１</code>）や半角のカタカナが入った部品の名前も読めません。</p></li>
+  <li><p>拘束とコネクタの式から読めるのは、先に作った拘束とコネクタの欄だけです。後から作った拘束・コネクタの欄を読む式は、理由が出て受け付けられません。</p></li>
+  <li><p>部品の式から、アセンブリのパラメータや別の部品の値は読めません。読めるのは、アセンブリの拘束とコネクタの欄の式です。</p></li>
+  <li><p>拘束とコネクタの欄は、拘束とコネクタの式からだけ読めます。パラメータの表の<span class="ui">［ユーザー パラメータ］</span>の式に <code>${拘束名.欄名}</code> を書くと、「パラメータの式からは、拘束・コネクタの欄 … を読めません」と出て、変更は受け付けられません。</p></li>
+  <li><p>部品の名前と拘束の名前が同じで、<code>${名前.欄名}</code> が部品のパラメータと拘束の欄の両方を指すときは、どちらも読めません（理由が出ます）。拘束の名前を変えます。</p></li>
+  <li><p>表には、拘束の式の欄が<span class="ui">［モデル パラメータ］</span>として出ます（<a href="10_parameters.html#assembly-table">第 10 章</a>）。表は今のタブのアセンブリのものです。子のタブでは、子の中の拘束の欄と従動の値が出ます（ルートの拘束は出ません）。タブを切り替えると読み直します。</p></li>
+</ul>
+
+<h2 id="driven"><span class="secno">19.9</span> 従動の拘束</h2>
+<p><span class="ui">［従動］</span>にした拘束は、解かず、自由度にも数えません。2 つの形の距離や角度を測るだけです。測った値を、ほかの寸法の目安にします。</p>
+<ol class="steps">
+  <li><p>拘束のパネルで、<span class="ui">［従動］</span>にチェックを入れます（メイト・角度・挿入で使えます。正接にはありません）。<span class="ui">［オフセット］</span>や<span class="ui">［角度］</span>の欄は隠れ、案内に「計測値: …」と測った値が出ます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。コンポーネントは動きません。</p></li>
+</ol>
+<ul>
+  <li><p>ブラウザの拘束の行は「（従動: 5.00 mm）」のように、測った値が出ます。値は、部品やほかの拘束で動くたびに測り直されます。</p></li>
+  <li><p>パラメータの表では、<span class="ui">［参照パラメータ］</span>に斜体で出ます。値は測った値で、編集できません。</p></li>
+  <li><p>従動の値を式から読むことはできません。読む式を書くと、理由が出て、変更は受け付けません。</p></li>
+  <li><p>編集で<span class="ui">［従動］</span>を外すと、測った値が欄に入ります。コンポーネントは動かず、そこから値を変えて駆動の拘束にできます。</p></li>
+</ul>
+
+<h2 id="limit"><span class="secno">19.10</span> 拘束の限界</h2>
+<p><span class="ui">［メイト］</span>（平面と平面、平面と軸、平面と点）・<span class="ui">［挿入］</span>・<span class="ui">［角度］</span>の拘束には、動ける範囲の<strong>限界</strong>を付けられます。ふだんは、オフセット（角度なら角度）の値に保ちます。限界を付けると、その値は範囲の中を動けるようになり、ドラッグで限界に当たると止まります。拘束のパネルの<span class="ui">［限界］</span>を開いて入れます（作るときは畳んであります。限界の入った拘束を編集で開くと、開いて出ます）。</p>
+<ul>
+  <li><p><span class="ui">［最小］</span>・<span class="ui">［最大］</span>にチェックを入れると、<span class="ui">［最小値］</span>・<span class="ui">［最大値］</span>の欄が出ます。チェックを入れたときは、見えている姿勢の値が入ります（すでに値が入っているときは変えません。プレビューが出る前にチェックを入れたときは、プレビューが出たときに入ります）。<span class="ui">［最小］</span>は<span class="ui">［最大］</span>より小さくします。片側だけでも構いません。</p></li>
+  <li><p><span class="ui">［オフセットを静止位置として使用］</span>は、<span class="ui">［最小］</span>か<span class="ui">［最大］</span>が入っているときだけ出ます。入れると、<span class="ui">［オフセット］</span>（<span class="ui">［角度］</span>）の値が静止位置になり、ふだんはその値に保ちます。ドラッグの間は<span class="ui">［最小］</span>から<span class="ui">［最大］</span>の中を動き、離すと静止位置へ戻ります。静止位置は、範囲の中にします。入れないときは、限界が入っていると<span class="ui">［オフセット］</span>の欄が灰色になります（値は残りますが、使いません）。</p></li>
+  <li><p>角度の限界は、−180° から 180° の間にします（<span class="ui">［非有向角］</span>は 0° から 180°）。角度に限界を付けられるのは、参照ベクトルを選んだ<span class="ui">［直接参照ベクトル］</span>と、<span class="ui">［非有向角］</span>です。<span class="ui">［有向角］</span>と、参照ベクトルが空の<span class="ui">［直接参照ベクトル］</span>（有向角と同じ）には限界を付けられず、<span class="ui">［限界］</span>は隠れています（向きを測る軸が、拘束を作ったときの 2 つの向きで決まるので、別の軸のまわりに回すと本当の角を守れません）。2 つの面の角を本当の角で抑えたいときは<span class="ui">［非有向角］</span>、ヒンジの開きのように軸のまわりの向きで抑えたいときは、そのヒンジの軸（穴の縁など）を参照ベクトルに選びます。限界を入れたまま<span class="ui">［有向角］</span>に替えたり参照ベクトルを外したりすると、<span class="ui">［限界］</span>は隠れずに残り、パネルに理由が出て<span class="ui">［OK］</span>が断られます。<span class="ui">［最小］</span>と<span class="ui">［最大］</span>のチェックを外すと<span class="ui">［限界］</span>は隠れ、<span class="ui">［角度］</span>の欄を使えます。</p></li>
+  <li><p><span class="ui">［非有向角］</span>の<span class="ui">［最小］</span> 0° と<span class="ui">［最大］</span> 180° は、角の端そのものなので、止まる所になりません（平行な面に<span class="ui">［最小］</span>のチェックを入れて 0° が入っても、どちらの向きにも開けます）。</p></li>
+  <li><p>軸と軸、軸と点、点と点、コネクタとコネクタのメイトと、<span class="ui">［正接］</span>には、限界を付けられません（理由が出ます）。</p></li>
+  <li><p>限界は、残りの自由度に数えません。ドラッグで限界に当たると、ステータスバーに「限界で止まっています: …」と出ます。ブラウザの行には（±）が付き、ツールチップに範囲が出ます。</p></li>
+</ul>
+<figure id="fig-19_limits_panel"><a class="zoom" href="images/19_limits_panel.png"><img src="images/19_limits_panel.png" alt="［拘束］のパネルの［限界］。［最大］を入れると、［最大値］の欄が出ます。［オフセットを静止位置として使用］を入れると、オフセットの値が静止位置になります。" width="360" height="460" loading="lazy"></a><figcaption><span class="figno">図 19-6</span> ［拘束］のパネルの<span class="ui">［限界］</span>。<span class="ui">［最大］</span>を入れると、<span class="ui">［最大値］</span>の欄が出ます。<span class="ui">［オフセットを静止位置として使用］</span>を入れると、オフセットの値が静止位置になります。</figcaption></figure>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_slider.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui">［関係］</span>の下の最初の拘束（ブロックの底をレールの上面に合わせたもの）をダブルクリックします。<span class="ui">［限界］</span>を開いて、<span class="ui">［最小］</span>にチェックを入れて値を <code>0</code>、<span class="ui">［最大］</span>にチェックを入れて値を <code>40</code> にし、<span class="ui">［OK］</span>を押します。ブロックをドラッグして持ち上げると、レールから 40 mm 浮いたところで止まります。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。</p>
+</aside>
+
+<h2 id="connector"><span class="secno">19.11</span> コネクタ</h2>
+<p><strong>コネクタ</strong>は、コンポーネントの面・エッジ・頂点に作る、名前付きの座標系です。原点と、X・Y・Z の向きを持ちます。面なら面積重心が原点で、Z が外向きの法線です。円のエッジは円の中心、頂点はその点が原点です。拘束の選択として使うと、面の形に関係なく、座標系どうしを合わせられます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［コネクタ］</span></span>をクリックします。</p></li>
+  <li><p>ビューで、コンポーネントの面・エッジ・頂点をクリックします。<span class="ui">［原点］</span>に選んだ形が入り、ビューに X・Y・Z の 3 本の線が出ます。</p></li>
+  <li><p>向きと位置を整えます。<span class="ui">［Z を反転］</span>にチェックを入れると、Z と Y が反対を向きます。<span class="ui">［90° 回転］</span>（または<span class="ui">［Z 軸まわりの回転］</span>）は、X と Y を Z のまわりに回します。<span class="ui">［原点をオフセット］</span>の<span class="ui">［X のオフセット］</span>・<span class="ui">［Y のオフセット］</span>・<span class="ui">［Z のオフセット］</span>は、整えた後の軸に沿って原点をずらします。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。<span class="ui">［適用］</span>は、確定して続けて次のコネクタを作ります。</p></li>
+</ol>
+<figure id="fig-19_connector"><a class="zoom" href="images/19_connector.png"><img src="images/19_connector.png" alt="コネクタの編集。板の上面（［原点］）に、X へ 30 mm ずらしたコネクタ［コネクタ1］があります。ビューの 3 本の線が、コネクタの X・Y・Z です。ブラウザの［コネクタ］フォルダに 2 つのコネクタが並びます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-7</span> コネクタの編集。板の上面（<span class="ui">［原点］</span>）に、X へ 30 mm ずらしたコネクタ<span class="ui doc">［コネクタ1］</span>があります。ビューの 3 本の線が、コネクタの X・Y・Z です。ブラウザの<span class="ui">［コネクタ］</span>フォルダに 2 つのコネクタが並びます。</figcaption></figure>
+<p>作ったコネクタは、ブラウザの<span class="ui">［コネクタ］</span>フォルダと、コネクタのあるコンポーネントの下に出ます。</p>
+<ul>
+  <li><p><strong>拘束に使う</strong>: <span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>を開くと、コネクタの原点に印が出ます。印をクリックするか、ブラウザのコネクタの行をクリックすると、<span class="ui">［選択 1］</span>・<span class="ui">［選択 2］</span>に入ります。2 つのコネクタに<span class="ui">［メイト］</span>（Z が反対）か<span class="ui">［フラッシュ］</span>（Z が同じ向き）の拘束を付けると、X も合って、2 つの座標系が重なります（残りは 0）。印のすぐ外をクリックすると、その場所の面を選べます。</p></li>
+  <li><p><strong>編集</strong>: コネクタの行をダブルクリックするか、右クリックして<span class="ui">［コネクタを編集］</span>を選びます。</p></li>
+  <li><p><strong>削除</strong>: 行を右クリックして<span class="ui">［コネクタを削除］</span>を選びます。そのコネクタを使う拘束は、参照が切れた状態で残ります（<a href="#repair">参照の修復</a>）。</p></li>
+  <li><p><strong>名前</strong>: 行を右クリックして<span class="ui">［名前の変更］</span>を選ぶか、<kbd>F2</kbd>を押します。</p></li>
+  <li><p>コネクタを拘束が使っているときは、コネクタを別のコンポーネントの形へ付け替えられません（理由が出ます）。</p></li>
+  <li><p>オフセットの欄は式を書けます（<code>${コネクタ1.offset_z}</code> のように読めます）。</p></li>
+</ul>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_tangent.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui">［コネクタ］</span>を開いて<span class="ui">［コネクタ1］</span>をダブルクリックします。<span class="ui">［X のオフセット］</span>を <code>10</code> に変えて<span class="ui">［OK］</span>を押すと、ブロックが −X の向きへ 20 mm 動きます（メイトが、コネクタに付いてブロックを動かします）。</p>
+</aside>
+
+<h2 id="joint"><span class="secno">19.12</span> ジョイントで動きを決める</h2>
+<p><strong>ジョイント</strong>は、2 つのコンポーネントの<strong>原点</strong>（座標系）を結び、動き方の種類を決める関係です。拘束が面やエッジの関係を 1 つずつ決めるのに対して、ジョイントは「回る」「滑る」「動かない」といった動きを、原点を 2 つ選ぶだけで決めます。ジョイントは拘束と同じく、ブラウザの<span class="ui">［関係］</span>フォルダに並びます。診断・参照の修復・抑制・削除も、拘束と同じです。</p>
+<div class="table-wrap"><table>
+  <caption>ジョイントの種類と、動く側のコンポーネントの残りの自由度</caption>
+  <thead><tr><th>種類</th><th>動き</th><th>残り</th><th>制限</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［リジッド］</span></th><td>動きません。2 つの原点が重なったまま、一体で動きます</td><td>0</td><td>なし</td></tr>
+    <tr><th scope="row"><span class="ui">［回転］</span></th><td>Z 軸のまわりに回ります</td><td>1</td><td>角度</td></tr>
+    <tr><th scope="row"><span class="ui">［スライダ］</span></th><td>Z 軸の方向に滑ります</td><td>1</td><td>線形</td></tr>
+    <tr><th scope="row"><span class="ui">［円柱状］</span></th><td>Z 軸のまわりに回り、Z 軸の方向にも滑ります</td><td>2</td><td>角度と線形</td></tr>
+    <tr><th scope="row"><span class="ui">［平面］</span></th><td>XY 平面の上で滑り（2）、Z 軸のまわりに回ります（1）</td><td>3</td><td>なし</td></tr>
+    <tr><th scope="row"><span class="ui">［玉］</span></th><td>原点を中心に、あらゆる向きに回ります</td><td>3</td><td>なし</td></tr>
+  </tbody>
+</table></div>
+<p>種類は、パネルの上のアイコンで選びます。先頭の<span class="ui">［自動］</span>は、選んだ 2 つの原点から種類を決めます。</p>
+<div class="table-wrap"><table>
+  <caption>自動の判定</caption>
+  <thead><tr><th>1 番目の原点</th><th>2 番目の原点</th><th>種類</th></tr></thead>
+  <tbody>
+    <tr><td>円・円弧のエッジ</td><td>円・円弧のエッジ</td><td><span class="ui">［回転］</span></td></tr>
+    <tr><td>円筒の面</td><td>円筒の面</td><td><span class="ui">［円柱状］</span></td></tr>
+    <tr><td>球の面</td><td>球の面</td><td><span class="ui">［玉］</span></td></tr>
+    <tr><td>上のどれでもない組（平面・頂点、円と円筒の面のように種類が混ざる組など）</td><td></td><td><span class="ui">［リジッド］</span></td></tr>
+  </tbody>
+</table></div>
+<p>判定は、選ぶ順に関係なく同じです。コネクタを選んだときは、コネクタが付いている形で判定します（円のエッジに付いたコネクタなら<span class="ui">［回転］</span>）。<span class="ui">［スライダ］</span>と<span class="ui">［平面］</span>は自動では選ばれません。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［ジョイント］</span></span>（キー <kbd>J</kbd>）をクリックします。</p></li>
+  <li><p>ビューで、動かすコンポーネントの原点（円のエッジ・円筒の面・球の面・コネクタなど）をクリックし、続けて結ぶ先のコンポーネントの原点をクリックします。<span class="ui">［1 番目の原点］</span>・<span class="ui">［2 番目の原点］</span>の欄に入ります。2 つ目を選ぶと種類が決まり、ステータスバーに「2 つの原点から自動で … にしました」と出ます。動く側のコンポーネントは、プレビューの位置へ移ります。</p></li>
+  <li><p>種類を替えたいときは、パネルの上のアイコンを押します。選んだ原点と、打った値は、新しい種類にも引き継がれます。</p></li>
+  <li><p>必要なら<span class="ui">［接続を反転］</span>・<span class="ui">［ギャップ］</span>・<span class="ui">［現在の位置のまま］</span>を設定し、<span class="ui">［角度の制限］</span>・<span class="ui">［線形の制限］</span>を開いて制限を入れます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。<span class="ui">［適用］</span>は、確定して続けて次のジョイントを作ります。<span class="ui">［キャンセル］</span>（<kbd>Esc</kbd>）でやめます。</p></li>
+</ol>
+<figure id="fig-19_joint_create"><a class="zoom" href="images/19_joint_create.png"><img src="images/19_joint_create.png" alt="［ジョイント］のパネル。上のアイコンが、左から［自動］・［リジッド］・［回転］・［スライダ］・［円柱状］・［平面］・［玉］です。［1 番目の原点］と［2 番目の原点］を選ぶと、［自動］が種類を決めます。" width="360" height="360" loading="lazy"></a><figcaption><span class="figno">図 19-8</span> ［ジョイント］のパネル。上のアイコンが、左から<span class="ui">［自動］</span>・<span class="ui">［リジッド］</span>・<span class="ui">［回転］</span>・<span class="ui">［スライダ］</span>・<span class="ui">［円柱状］</span>・<span class="ui">［平面］</span>・<span class="ui">［玉］</span>です。<span class="ui">［1 番目の原点］</span>と<span class="ui">［2 番目の原点］</span>を選ぶと、<span class="ui">［自動］</span>が種類を決めます。</figcaption></figure>
+<ul>
+  <li><p><strong>向き</strong>: 2 つの原点の Z 軸は、向かい合う向きに合わせます（面どうしを当てる向きです）。<span class="ui">［接続を反転］</span>にチェックを入れると、同じ向きになります。X 軸の向きは、原点の定義で決まります。向きを変えたいときは、コネクタの<span class="ui">［Z 軸まわりの回転］</span>で決めます（ジョイントに、位置合わせの欄はありません）。</p></li>
+  <li><p><strong>ギャップ</strong>: 2 つの原点の間の距離を、Z 軸の方向に付けます。式も書けます。</p></li>
+  <li><p><strong>現在の位置のまま</strong>: チェックを入れると、コンポーネントを動かさずに、今の位置からジョイントを始めます（<span class="ui">［接続を反転］</span>と<span class="ui">［ギャップ］</span>は隠れます）。今の 2 つのコンポーネントの相対位置が、ジョイントの原点の差として記録されます。<span class="ui">［2 番目の原点］</span>は、相手のコンポーネントを示すだけです。部品を動かしたくない組み立てに使います。</p></li>
+  <li><p><strong>矛盾</strong>: すでにある関係と矛盾するジョイントは、パネルに「このジョイントは … と矛盾します」と出て、<span class="ui">［OK］</span>は断られます。矛盾したまま残したいときは<span class="ui">［関係を受け入れ］</span>を押します。誤りの印が付いて残り、解には使いません（拘束の<span class="ui">［拘束を受け入れ］</span>と同じです）。</p></li>
+  <li><p><strong>種類の変更</strong>: できた後で、種類は変えられません。消して作り直します。編集（行のダブルクリック。タブなし）では、原点・ギャップ・制限を変えられます。</p></li>
+  <li><p>同じコンポーネントの 2 つの原点や、抑制したコンポーネントは結べません（理由が出ます）。</p></li>
+</ul>
+
+<h3 id="joint-limits">ジョイントの制限</h3>
+<p><span class="ui">［回転］</span>には<span class="ui">［角度の制限］</span>、<span class="ui">［スライダ］</span>には<span class="ui">［線形の制限］</span>、<span class="ui">［円柱状］</span>には両方があります。<span class="ui">［リジッド］</span>・<span class="ui">［平面］</span>・<span class="ui">［玉］</span>には制限がありません。制限のセクションは、既定では畳んであります。編集では、チェックの入ったセクションが開きます。</p>
+<figure id="fig-19_joint"><a class="zoom" href="images/19_joint.png"><img src="images/19_joint.png" alt="ジョイントの編集。［角度の制限］で、［開始］が −30°、［終了］が 60° です。レバーは、この範囲の中で穴のまわりを回ります。ブラウザの［回転1］には、制限があることを示す（±）が付きます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-9</span> ジョイントの編集。<span class="ui">［角度の制限］</span>で、<span class="ui">［開始］</span>が −30°、<span class="ui">［終了］</span>が 60° です。レバーは、この範囲の中で穴のまわりを回ります。ブラウザの<span class="ui doc">［回転1］</span>には、制限があることを示す（±）が付きます。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>制限の欄（角度は<span class="ui">［開始の角度］</span>、線形は<span class="ui">［開始の距離］</span>のように、欄の名前が替わります）</caption>
+  <thead><tr><th>チェック</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［開始］</span></th><td>動ける範囲の小さいほうの端。ここより小さい側へは動けません</td></tr>
+    <tr><th scope="row"><span class="ui">［終了］</span></th><td>動ける範囲の大きいほうの端。<span class="ui">［開始］</span>は<span class="ui">［終了］</span>より小さくします</td></tr>
+    <tr><th scope="row"><span class="ui">［現在］</span></th><td>静止位置。ふだんは、この値に保ちます。ドラッグの間は<span class="ui">［開始］</span>から<span class="ui">［終了］</span>の中を動き、離すとこの値へ戻ります。<span class="ui">［開始］</span>と<span class="ui">［終了］</span>の間にします。<span class="ui">［開始］</span>か<span class="ui">［終了］</span>と一緒に使うので、どちらかにチェックを入れると出ます（拘束の<span class="ui">［オフセットを静止位置として使用］</span>と同じです）</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><p>チェックを入れると、今の値が欄に入ります（見えている姿勢の角度・距離です。プレビューが出る前にチェックを入れたときは、プレビューが出たときに入ります）。値は、入れたあとで直せます。チェックを外すと値の欄は隠れますが、値は残ります。</p></li>
+  <li><p>角度は、ジョイントの Z 軸のまわりに、2 つの X 軸の間の角を測ります。距離は、Z 軸の方向に、1 番目の原点から 2 番目の原点までを測ります。符号が分かりにくいときは、チェックを入れたときに入る値と、ドラッグで確かめてください。</p></li>
+  <li><p>ドラッグで制限の端に当たると、コンポーネントはそこで止まり、ステータスバーに「制限で止まっています: <span class="ui doc">［回転1］</span>」と出ます（拘束の限界で止まったときは「限界で止まっています: …」です）。端から離れる向きには動かせます。放すと、止まった位置で確定します（<span class="ui">［現在］</span>があれば、その値へ戻ります）。</p></li>
+  <li><p>ブラウザの<span class="ui">［関係］</span>の行に付く<span class="ui">［（±）］</span>は、開始か終了のどちらかが入っていることを示します。行にマウスを置くと、ツールチップに制限の範囲と、「ジョイントの値: …」（今の角度・距離）が出ます。端に達しているときは、「制限に達しています」が出ます。</p></li>
+  <li><p>制限は残りの自由度に数えません。<span class="ui">［回転］</span>に制限を付けても、残りは 1 のままです。</p></li>
+  <li><p>制限の値が合わないとき（<span class="ui">［開始］</span>が<span class="ui">［終了］</span>以上、<span class="ui">［現在］</span>が範囲の外）は、パネルに理由が出て、<span class="ui">［OK］</span>が断られます。ステータスバーには「この制限は使えません。［開始］［現在］［終了］の値を直してください」と出ます。</p></li>
+</ul>
+
+<h3 id="joint-angle">積算の角</h3>
+<p><span class="ui">［回転］</span>・<span class="ui">［円柱状］</span>・<span class="ui">［平面］</span>のジョイントは、回った角度を<strong>積算</strong>して覚えます。部品の向きだけでは、0° と 360°、720° が区別できないからです。720° 回した状態を保存して開き直すと、720° のままです。</p>
+<ul>
+  <li><p>ドラッグを放すと、位置と積算の角が 1 つの操作として履歴に入ります。ちょうど 1 周回して同じ位置に戻っても、積算が変わるので 1 つの操作になります（0° のまま往復しただけなら、履歴は作りません）。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で、位置と積算の角が一緒に戻ります。</p></li>
+  <li><p><span class="ui">［現在］</span>を入れたジョイントの積算の角は、その値です。たとえば<span class="ui">［開始］</span> 0°・<span class="ui">［終了］</span> 720°・<span class="ui">［現在］</span> 400° のジョイントは、コンポーネントが 40° の向きで、積算の角は 400° です（作ったときも同じです）。</p></li>
+  <li><p>積算の角は、ツールチップの「ジョイントの値」に出ます。パラメータの表や式には出ません（式で読むことはできません）。</p></li>
+  <li><p><span class="ui">［自由移動］</span>・<span class="ui">［回転］</span>は、積算の角を変えません。</p></li>
+</ul>
+<div class="table-wrap"><table>
+  <caption>角度の制限と積算の角の関係</caption>
+  <thead><tr><th>範囲</th><th>読み方</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">開始と終了の両方があり、1 周より狭い</th><td>部品の向きだけで読みます（積算の角には左右されません）。作ったばかりのジョイントも、範囲の中の角で始まります</td></tr>
+    <tr><th scope="row">1 周以上、または片側だけ</th><td>積算の角に最も近い周回で読みます。積算の角が範囲の外のときは、近い端まで回します</td></tr>
+  </tbody>
+</table></div>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>次の点に注意してください。(1) 1 周以上の範囲を後から付けたり、範囲を狭めたりして、積算の角が範囲の外になると、コンポーネントが近い端まで回ります。(2) <span class="ui">［自由移動］</span>で軸のまわりに半周（180°）を越えて回すと、次に解いたときに積算の角が 1 周ずれることがあります。どちらも、範囲が 360° を越えるジョイントだけで起きます。</p></aside>
+
+<h3 id="joint-rigid">リジッドと、まとまって動くコンポーネント</h3>
+<p><span class="ui">［リジッド］</span>で結んだコンポーネントは、1 つの塊として解きます。リジッドが多いアセンブリでも、解く量が減るので速くなります。</p>
+<ul>
+  <li><p>塊の中のコンポーネントは、ドラッグで一緒に動きます。固定したコンポーネントにリジッドで結ばれたものは、固定と同じ（残りの自由度 0）で、ドラッグできません。</p></li>
+  <li><p>矛盾や冗長の診断で名指しされる拘束・ジョイントは、リジッドを使わないときと同じです。</p></li>
+  <li><p>リジッドには制限がありません。</p></li>
+</ul>
+
+<h3 id="joint-wait">ドラッグを断られるとき</h3>
+<p>ジョイントや拘束を作った直後と、<span class="ui">［配置］</span>でコンポーネントを置いた直後は、解がまだ届いていません。この間にドラッグすると、ステータスバーに「アセンブリの更新を待っています。少し待ってからもう一度ドラッグしてください」と出て、ドラッグは始まりません。少し待って、押し直します（ふだんは 1 秒もかかりません）。</p>
+
+<h3 id="joint-browser">ブラウザと右クリック</h3>
+<figure id="fig-19_joint_browser"><a class="zoom" href="images/19_joint_browser.png"><img src="images/19_joint_browser.png" alt="ブラウザ。［関係］フォルダに、3 つのジョイント（［回転1］・［スライダ1］・［リジッド1］）が並びます。制限のある［回転1］・［スライダ1］の行には（±）が付きます。" width="360" height="150" loading="lazy"></a><figcaption><span class="figno">図 19-10</span> ブラウザ。<span class="ui">［関係］</span>フォルダに、3 つのジョイント（<span class="ui doc">［回転1］</span>・<span class="ui doc">［スライダ1］</span>・<span class="ui doc">［リジッド1］</span>）が並びます。制限のある<span class="ui doc">［回転1］</span>・<span class="ui doc">［スライダ1］</span>の行には（±）が付きます。</figcaption></figure>
+<ul>
+  <li><p>ジョイントは、拘束と同じ<span class="ui">［関係］</span>フォルダと、結んだ 2 つのコンポーネントの下に出ます。名前は種類ごとの連番です（<span class="ui doc">［回転1］</span>・<span class="ui doc">［スライダ1］</span>）。拘束とジョイントを一緒に選ぶこともできます。</p></li>
+  <li><p>ジョイントの行を右クリックすると、<span class="ui">［ジョイントを編集］</span>・<span class="ui">［ジョイントを抑制］</span>・<span class="ui">［ジョイントの抑制を解除］</span>・<span class="ui">［ジョイントを削除］</span>が出ます。名前の変更は<kbd>F2</kbd>です。ジョイントに<span class="ui">［解の切替］</span>はありません（反転は<span class="ui">［接続を反転］</span>です）。</p></li>
+  <li><p>ジョイントの指す形が消えたときの参照の修復は、拘束と同じです（<a href="#repair">参照の修復</a>）。</p></li>
+</ul>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor では、ジョイントの制限は、ダイアログの「制限」タブにあります。EMRM-CAD は、種類のアイコンでタブを使うので、制限を<span class="ui">［角度の制限］</span>・<span class="ui">［線形の制限］</span>の折りたたみにしました。次の点は、Inventor の実機で確かめていません（記憶とヘルプによる）。<span class="ui">［現在］</span>は、Inventor のヘルプでは「一時静止位置」ですが、ここでは拘束の<span class="ui">［オフセットを静止位置として使用］</span>と同じ意味にしました。2 つの原点の Z 軸が向かい合う向きを既定にしたこと、円と円筒の面のような種類が混ざる組を<span class="ui">［リジッド］</span>にしたこと、フォルダ名を<span class="ui">［関係］</span>にしたこと、キー <kbd>J</kbd>。<span class="ui">［現在の位置のまま］</span>は、Fusion の As-built ジョイントに当たります。Inventor にある、位置合わせ（最初の位置合わせ・2 番目の位置合わせ）、ロック、保護、アニメーションとジョイントの駆動は、まだありません。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_joints.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材のレバーとピンは、縁どうしを既定の向かい合わせで結んだので、逆さ（上下が逆）に載っています（どちらも上下対称の形です）。題材を開き、レバーをドラッグします。穴 a のまわりに回り、60° で止まります（左下に「制限で止まっています」が出ます）。反対の向きは −30° で止まります。ピンは、板の穴 b の軸の方向に滑り、0 mm と 15 mm で止まります。つまみは、<span class="ui">［リジッド］</span>でレバーに付いていて、一緒に回ります。ブラウザの<span class="ui">［回転1］</span>をダブルクリックして<span class="ui">［角度の制限］</span>を開くと、制限の値が見えます。<kbd>Ctrl</kbd>+<kbd>Z</kbd>でドラッグを戻せます。</p>
+</aside>
+
+<h2 id="diagnose"><span class="secno">19.13</span> 拘束の診断</h2>
+<p>拘束が多くなると、「どの拘束が矛盾しているのか」が分からなくなります。診断は、問題のある拘束を一覧にして、原因を示し、抑制して解けるようにします。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［拘束を診断］</span></span>をクリックします。右に<span class="ui">［拘束の診断］</span>のドックが開きます（行の文字が切れない幅で開きます）。もう一度押すか、ドックの ✕ で閉じます。部品のタブにいる間はドックが隠れ、アセンブリのタブへ戻ると出ます。ドックが診断するのは、<strong>今のタブのアセンブリ</strong>です。文書のタブではルートのアセンブリ、子のタブではその子の中の拘束で、タブを切り替えると読み直します。</p></li>
+  <li><p>一覧の行をクリックします。ブラウザの拘束の行が選ばれ、ビューでその拘束が指す面が強調されます。上の見出しの 2 行目に、その拘束の問題の理由が出ます。</p></li>
+  <li><p><span class="ui">［抑制して解く］</span>を押すと、選んだ行の拘束を抑制して、解き直します。</p></li>
+</ol>
+<figure id="fig-19_diagnosis_panel"><a class="zoom" href="images/19_diagnosis_panel.png"><img src="images/19_diagnosis_panel.png" alt="診断の題材（assembly_diagnosis.mcad）。［正接2］と［正接3］が同じ拘束なので、［正接3］が「冗長（原因）」、［正接2］が「冗長（候補）」です。穴を消した［正接1］は「参照切れ」です。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-11</span> 診断の題材（<code>assembly_diagnosis.mcad</code>）。<span class="ui doc">［正接2］</span>と<span class="ui doc">［正接3］</span>が同じ拘束なので、<span class="ui">［正接3］</span>が「冗長（原因）」、<span class="ui">［正接2］</span>が「冗長（候補）」です。穴を消した<span class="ui">［正接1］</span>は「参照切れ」です。</figcaption></figure>
+<div class="table-wrap"><table>
+  <caption>一覧の行</caption>
+  <thead><tr><th>行の題</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">矛盾（原因）・矛盾（候補）・矛盾</th><td>拘束どうしが両立しません。原因の拘束は誤りの印が付きます。<span class="ui">［拘束を受け入れ］</span>で足した拘束が矛盾に入っているときは、受け入れた拘束を全部原因として解から外し、ほかの拘束を解きます（式や部品の寸法の変更にもついていきます）。受け入れた拘束が無い矛盾（部品の寸法の変更や修復、スクリプトでできた矛盾）と、受け入れた拘束を外しても解けない矛盾では、そのコンポーネントは動かず、満たされていない拘束には警告の印が付きます。候補と、矛盾に関わる拘束には、ブラウザで警告の印が付きます。<strong>原因</strong>は、受け入れた拘束を外すと残りが解けるときはその拘束（何本でも。行の名前が出るのは後に足した拘束）、それ以外（受け入れた拘束が無い、外しても解けない）は抑制すると残りを解ける拘束のうち、後に足した拘束です。1 本の抑制では矛盾が消えないとき（3 本以上が食い違うときなど）は、抑制すると矛盾が最も減る拘束を原因と呼びます。このときの原因は、前からある拘束のこともあり、抑制しても矛盾は残ります（理由の文に出ます）。<strong>候補</strong>は、抑制すると残りを解ける拘束、印のない行は、矛盾に関わっている拘束です</td></tr>
+    <tr><th scope="row">冗長（原因）・冗長（候補）・冗長</th><td>同じことを 2 度決めています。解は出ますが、自由度は減りません。警告の印が付きます。抑制しても、位置も自由度も変わりません。原因と候補の見方は矛盾と同じです</td></tr>
+    <tr><th scope="row">解けない</th><td>拘束の組が解けません（誤りの印）</td></tr>
+    <tr><th scope="row">参照切れ</th><td>拘束の指す面が消えています。解には入らず、コンポーネントは動きません（<a href="#repair">参照の修復</a>）</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><p>見出しの 1 行目は、矛盾の組数・冗長の組数・解けない拘束（参照切れを含む）の本数・残りの自由度です。問題がなければ「矛盾・冗長の拘束はありません。残りの自由度 …」が出ます。</p></li>
+  <li><p>行には、拘束がつなぐ 2 つのコンポーネントの名前が出ます。残差（満たせていない量）があれば、それも出ます。</p></li>
+  <li><p>一覧の下のボタンは、<span class="ui">［抑制して解く］</span>・<span class="ui">［拘束を編集］</span>・<span class="ui">［参照を修復］</span>です。行をダブルクリックしても、拘束を編集できます。<span class="ui">［参照を修復］</span>は、参照切れの行があるときだけ押せます。</p></li>
+  <li><p><span class="ui">［抑制して解く］</span>は、1 つの操作として履歴に入ります。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で、拘束が戻ります。行を選んでいなければ、最初の原因を抑制します。</p></li>
+  <li><p>候補が多い大きなアセンブリでは、「候補の一部だけを調べました」と出ます。結果が出るまでは「結果を待っています...」が出ます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>などのツールを開いたままでも、診断の行を選んで<span class="ui">［抑制して解く］</span>を押せます。ツールの欄と、ドキュメントの選択は変わりません。</p></li>
+  <li><p>操作で新しく矛盾ができると、右下に「…はほかの拘束と矛盾します。誤りの印の拘束は解から除きます」と知らせが出ます。受け入れた拘束が無い矛盾（部品の寸法の変更などでできた矛盾）では、「…はほかの拘束と矛盾するため、コンポーネントは動きません」と出ます。名前が出るのは、新しく矛盾に入った拘束（たいていは今足した拘束）です。前からの矛盾のあるコンポーネントに拘束を足したときと、受け入れた拘束のあるコンポーネントに矛盾に関わらない拘束を足したときは、知らせは出ません（前からの矛盾は、ブラウザの誤りの印と拘束の診断のドックで分かります）。文書を開いたときからある矛盾、ドックを開いているときにできた矛盾、<span class="ui">［元に戻す］</span>・<span class="ui">［やり直し］</span>で戻った矛盾も、知らせは出ません。どれを抑制するかは、ドックの原因と候補で確かめます。<span class="ui">［診断］</span>を押すと、<strong>矛盾のあるアセンブリのタブ</strong>でドックが開きます（矛盾が今のタブと別のアセンブリにあるときは、そのタブへ移ります。子のサブアセンブリの中の矛盾なら、子のタブが開きます）。知らせはビューの右下に出て、ドックのボタンには重なりません。</p></li>
+</ul>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の Design Doctor は、診断と修復を 1 つの一覧で行います（記憶による。未確認）。EMRM-CAD は、拘束の診断（ドック）と参照の修復（ダイアログ）の 2 つに分けています。2 つの窓は、行のボタンで行き来できます。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_diagnosis.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、リボンの<span class="ui">［拘束を診断］</span>を押します。「冗長（原因）」の行を選んで<span class="ui">［抑制して解く］</span>を押すと、その行が消えます。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻ります。</p>
+</aside>
+
+<h2 id="repair"><span class="secno">19.14</span> 参照の修復</h2>
+<p>拘束が指していた面が消えたり、見つけ直した面が別の面かもしれないとき、拘束の行（とそのコンポーネント）に印が付きます。<span class="ui">［参照の修復］</span>のダイアログで、まとめて直せます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［参照を修復］</span></span>をクリックします（拘束かコンポーネントの行を右クリックして<span class="ui">［参照を修復］</span>を選んでも、診断のドックの<span class="ui">［参照を修復］</span>を押しても開きます）。</p></li>
+  <li><p>行をクリックします。<span class="ui">［参照］</span>の列に切れた参照、<span class="ui">［状態］</span>に<span class="ui">［見つからない］</span>・<span class="ui">［形状から見つけ直した］</span>・<span class="ui">［候補が複数あります］</span>、<span class="ui">［候補］</span>に面の候補が出ます。</p></li>
+  <li><p><span class="ui">［こちらにする］</span>で、選んだ候補へ付け替えます。候補にない面にするときは、<span class="ui">［選び直す］</span>を押します。拘束の編集が開き、切れた参照の欄が「代わりを選んでください」の状態になります。ビューで新しい面をクリックし、プロパティ パネルの<span class="ui">［OK］</span>を押します。欄の下の<span class="ui">［再選択］</span>は、押さなくてかまいません。</p></li>
+</ol>
+<figure id="fig-19_repair_dialog"><a class="zoom" href="images/19_repair_dialog.png"><img src="images/19_repair_dialog.png" alt="参照の修復のダイアログ。［正接1］の［参照］が見つからず、候補に穴の壁が出ています。［拘束を診断］は、ほかに問題のある拘束があるときの案内です。" width="900" height="300" loading="lazy"></a><figcaption><span class="figno">図 19-12</span> 参照の修復のダイアログ。<span class="ui doc">［正接1］</span>の<span class="ui">［参照］</span>が見つからず、候補に穴の壁が出ています。<span class="ui">［拘束を診断］</span>は、ほかに問題のある拘束があるときの案内です。</figcaption></figure>
+<ul>
+  <li><p>候補は、同じ種類の形（平面なら平面、円柱なら円柱）だけです。</p></li>
+  <li><p><span class="ui">［参照を更新］</span>は、形状から見つけ直した参照を、今の面で保存します。<span class="ui">［すべて更新］</span>は、全部を 1 つの操作で保存します。<span class="ui">［拘束を編集］</span>は、拘束の編集を開きます。</p></li>
+  <li><p>付け替えは 1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で、参照が切れた状態へ戻ります。</p></li>
+  <li><p>行は、上から順に直します。上の行を直すと、下の行が一緒に直ることがあります。部品のフィーチャの行は「部品名: フィーチャ名」の形で出て、部品のタブで直します。</p></li>
+  <li><p>配置・自由移動などのツールを開いたままでも使えます。ツールは終わらず、部品は増えません。スケッチの編集中は、先にスケッチを終えるよう理由が出ます。</p></li>
+  <li><p>編集のツールで開いている拘束は、<span class="ui">［こちらにする］</span>で直しても、ツールを閉じるまで行が残ります。直した行の<span class="ui">［状態］</span>は「直りました（編集のツールで OK を押すと確定）」になり、候補は出ません。ツールの<span class="ui">［OK］</span>で、行が消えます。</p></li>
+  <li><p>直した結果、ほかの拘束と矛盾した場合は、ダイアログの下に<span class="ui">［拘束を診断］</span>が出ます。</p></li>
+</ul>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_diagnosis.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui">［正接1］</span>を右クリックして<span class="ui">［参照を修復］</span>を選びます。<span class="ui">［こちらにする］</span>を押すと、行が消えます。同じ拘束が 3 本になるので、診断の冗長の行が増えます。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻ります。</p>
+</aside>
+
+<h2 id="dof"><span class="secno">19.15</span> 残りの自由度とドラッグ</h2>
+<p>ブラウザのコンポーネントの行の後ろに、残りの自由度が「（自由度 1）」のように出ます。固定したコンポーネントは 0、アセンブリの行は全体の合計です。抑制したコンポーネントは数えません。矛盾した拘束のコンポーネントには誤りの印、冗長な拘束や拘束を満たしていない位置には警告の印が付きます。</p>
+<figure id="fig-19_hinge_browser"><a class="zoom" href="images/19_hinge_browser.png"><img src="images/19_hinge_browser.png" alt="ブラウザ。［関係］フォルダと、拘束の指す 2 つのコンポーネントの下に、同じ拘束が出ます。固定の葉は「（自由度 0）」、動ける葉は「（自由度 1）」です。" width="360" height="150" loading="lazy"></a><figcaption><span class="figno">図 19-13</span> ブラウザ。<span class="ui">［関係］</span>フォルダと、拘束の指す 2 つのコンポーネントの下に、同じ拘束が出ます。固定の葉は「（自由度 0）」、動ける葉は「（自由度 1）」です。</figcaption></figure>
+<p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［自由度］</span></span>を入れると、ビューに残っている動きが出ます。矢印は移動、弧は回転です。切ると消えます（この表示は保存しません）。</p>
+<figure id="fig-19_hinge_mobility"><a class="zoom" href="images/19_hinge_mobility.png"><img src="images/19_hinge_mobility.png" alt="ヒンジの葉の穴のまわりに、回転の弧が 1 つ出ます。残りの自由度が 1 で、動けるのは穴の軸のまわりの回転だけです。" width="700" height="480" loading="lazy"></a><figcaption><span class="figno">図 19-14</span> ヒンジの葉の穴のまわりに、回転の弧が 1 つ出ます。残りの自由度が 1 で、動けるのは穴の軸のまわりの回転だけです。</figcaption></figure>
+<ol class="steps">
+  <li><p>動ける側のコンポーネントの上にマウスを置くと、ハイライトされます。</p></li>
+  <li><p>左ボタンを押したまま動かします。コンポーネントは、残っている自由度に沿って動きます。毎フレーム、拘束は守られます。</p></li>
+  <li><p>ボタンを放すと、位置が確定して、1 つの操作として履歴に入ります。<kbd>Esc</kbd>を押すと、押す前の位置へ戻ります。</p></li>
+</ol>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>固定したコンポーネントと、残りの自由度が 0 のコンポーネントは動きません。どちらも、押すと理由がステータスバーに出ます。固定の上から押すと範囲選択になります。</p></aside>
+<div class="table-wrap"><table>
+  <caption>マウス操作のプリセットごとの押し方（アセンブリのタブ）</caption>
+  <thead><tr><th>操作</th><th>ほとんどのプリセット（<span class="ui">［Inventor 風］</span>など）</th><th>FreeCAD（Gesture スタイル）</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">機構のドラッグ（部品の上から）</th><td>左ドラッグ</td><td><kbd>Shift</kbd>+左ドラッグ（素の左ドラッグは視点の回転です）</td></tr>
+    <tr><th scope="row">範囲選択（何もない所から）</th><td>左ドラッグ</td><td><kbd>Shift</kbd>+左ドラッグ</td></tr>
+    <tr><th scope="row">写しを置く（<a href="#copy">コピーと貼り付け</a>）</th><td><kbd>Ctrl</kbd>+左ドラッグ</td><td><kbd>Shift</kbd>+<kbd>Ctrl</kbd>+左ドラッグ</td></tr>
+  </tbody>
+</table></div>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor でも、部品の上から押すと移動、何もない所から押すと窓選択になります（記憶による。未確認）。EMRM-CAD は、部品のタブでは今までどおり範囲選択だけです。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_hinge.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、動く葉をドラッグします。穴の軸のまわりに回ります。<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［自由度］</span></span>を入れると回転の弧が出ます。ブラウザの拘束を右クリックして<span class="ui">［拘束を抑制］</span>を選ぶと、残りの自由度が 6 に戻ります。</p>
+</aside>
+
+<h2 id="mechanism"><span class="secno">19.16</span> 機構をドラッグで動かす</h2>
+<p>4 節リンクやスライダクランクのように、ジョイントが閉じた輪になっている機構も、どのコンポーネントをつかんでも動かせます。残りの自由度は 1 なので、つかんだ部品が動くと、輪の全部のコンポーネントが拘束を守ってついてきます。</p>
+<figure id="fig-19_mechanism"><a class="zoom" href="images/19_mechanism.png"><img src="images/19_mechanism.png" alt="4 節リンクの題材。地面（固定）に、クランク・連結・揺動てこが 4 つの［回転］で結ばれています。どの棒をつかんでも、残りの 3 本が一緒に動きます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-15</span> 4 節リンクの題材。地面（固定）に、クランク・連結・揺動てこが 4 つの<span class="ui">［回転］</span>で結ばれています。どの棒をつかんでも、残りの 3 本が一緒に動きます。</figcaption></figure>
+<ul>
+  <li><p><strong>死点を越える</strong>: スライダクランクで、スライダをいちばん外（または内）の死点まで押してから引き戻すと、クランクは死点で止まらずに、近づいた向きのまま回り続けて越えます（はずみ車と同じです）。4 節リンクの揺動てこも、同じように越えます。クランクを 1 周回しても、死点で跳びません。</p></li>
+  <li><p><strong>越えにくいとき</strong>: スライダや揺動てこを死点の先まで押し切った目標が、軸や円から 1〜1.5 mmより外れているときや、速く押して解が死点に着く前に引いたときは、引いたときに来た側へ戻ることがあります。近い目標をゆっくり動かすと越えます。越えないときは、軸や円の上をなぞるように動かします。</p></li>
+  <li><p><strong>出力側を死点・伸び切りの先へ押す</strong>: スライダや揺動てこを、死点や伸び切りの先へ押し込むと、動ける範囲の端に寄って止まります。前の姿勢より遠い姿勢へ跳ばず、片側から寄ります。</p></li>
+  <li><p><strong>一直線に伸びたリンク</strong>: 一直線に伸びた 2 本のリンクの先を、内へ押すと、リンクは片側へ曲がります。どちら側へ曲がるかは決まった規則で、選べません。</p></li>
+  <li><p><strong>制限で止まったあと</strong>: 角度の制限で止まったコンポーネントを、カーソルで制限の向こう側へ回り込むように動かすと、範囲の中を逆向きに回って、カーソルに最も近い所へ追います。たとえば制限が −30° から 200° のとき、200° で止まったあとにカーソルが 20° の側へ来ると、200° から 20° へ戻ります。動ける範囲の中で最も近い所を採るのが、拘束を守るドラッグの決まりです。</p></li>
+  <li><p>放すと位置が確定し、1 つの操作として履歴に入ります。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で押す前の位置へ戻ります（放す前に<kbd>Esc</kbd>を押しても戻ります）。</p></li>
+</ul>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_crank.mcad</code> <code>samples/assembly_fourbar.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p><code>assembly_crank.mcad</code>を開き、クランク（いちばん左の棒）をビューでつかんで回します。スライダが前後に動き、1 周回しても、死点で止まりません。次に、スライダをつかんで、いちばん外の死点（x = 120）まで押し切ってから引き戻します。クランクは、同じ向きに回り続けます。<code>assembly_fourbar.mcad</code>では、クランクを 1 周回すと、揺動てこが約 85°〜144° の間を揺れます。揺動てこをつかんで引くと、クランクと連結（ブラウザでは「リンク」）が一直線になる姿勢そのもので止まります。ブラウザのクランクの<span class="ui">［回転］</span>に<span class="ui">［角度の制限］</span>（開始 −30°・終了 200° など）を付けると、200° で止まります。</p>
+</aside>
+
+<h2 id="large"><span class="secno">19.17</span> 大きなアセンブリ</h2>
+<p>拘束やジョイントでつながったコンポーネントの群が大きいと、解くのに時間がかかり、画面の反応が遅れます。EMRM-CAD は、大きな群を、別のソルバのプロセスで解きます。ふつうは何も気にせずに使えます。</p>
+<ul>
+  <li><p><strong>別のプロセスで解く条件</strong>: 群の未知数（動くコンポーネント 1 つにつき 6）が上限を超えると、別のプロセスで解きます。上限は、<span class="ui">［オプション］</span>の<span class="ui">［アセンブリ］</span>のページの「このウィンドウで解く、つながったコンポーネントの群の上限」（既定 300。6〜6000）です。動くコンポーネント 50 個ぶんです。上限以下の群と、拘束でつながっていないコンポーネントは、これまでどおりこのウィンドウで解きます。</p></li>
+  <li><p><strong>ドラッグ</strong>: 別のプロセスの解が 1 つ届くたびに、ビューが更新されます（動くコンポーネントが 100 個前後で 10〜20 ミリ秒ごと、200 個前後で 30〜120 ミリ秒ごと）。マウスが速く動いても、解けたフレームは捨てません。このウィンドウで解くときより、1 フレームの間隔は粗くなることがあります。</p></li>
+  <li><p><strong>放した直後</strong>: 放すと、別のプロセスが最後の位置を確定するまで少し待ちます。その間も、ビューのコンポーネントをクリックすると選べます。続けてドラッグしかけると、ステータスバーに「アセンブリの更新を待っています。少し待ってからもう一度ドラッグしてください」と出て、ドラッグは始まりません。確定は、放したときのドキュメントに入ります。待つ間に別のタブへ切り替えても、元のドキュメントに入ります。</p></li>
+  <li><p><strong>放した直後の Ctrl+Z</strong>: 確定を待つ間に<kbd>Ctrl</kbd>+<kbd>Z</kbd>を押すと、ドラッグだけが戻ります（ドラッグは確定せずに取りやめ、その前の操作は戻りません。小さなアセンブリと同じ見え方です）。確定を待つ間は、<kbd>Ctrl</kbd>+<kbd>Y</kbd>と、元に戻す履歴の行は効きません。</p></li>
+  <li><p><strong>放した直後の保存・閉じる・終了</strong>: 保存・閉じる・終了は、確定を待ってから続けます（最大 1 秒。来なければドラッグを取りやめて続けます）。スクリプトとマクロの<code>file.save</code>は待ちません。</p></li>
+  <li><p><strong>拘束・ジョイントを作った直後</strong>: 別のプロセスの書き戻しが済むまでドラッグを断ります。同じ案内が出ます。少し待って、押し直します。</p></li>
+  <li><p><strong>自由度と誤りの表示</strong>: 大きな群は、別のプロセスで調べ終わるまで、ブラウザの自由度と誤りの印、診断のドックが出ません。その間、ステータスバーに「解いています...」が出ます（数百ミリ秒から数秒）。調べ終わると、自動で出ます。</p></li>
+  <li><p><strong>ドラッグの途中でプロセスが止まったとき</strong>: ドラッグを取りやめて、押す前の位置へ戻します。ステータスバーに「ソルバのプロセスが止まったので、ドラッグを取りやめました。もう一度ドラッグしてください」と出ます。もう一度ドラッグします（<a href="20_troubleshooting.html#solver-process">困ったとき</a>）。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>［更新］・プレビュー・読み直しの判定は、大きな群でもこのウィンドウで解きます。大きな群の［更新］は、反応が遅れることがあります。</p></aside>
+
+<h2 id="manage"><span class="secno">19.18</span> 拘束の編集・抑制・削除</h2>
+<p>ブラウザの拘束の行は、<span class="ui">［関係］</span>フォルダと、その拘束が指すコンポーネントの下の両方に出ます（ジョイントの行も同じです。<a href="#joint-browser">ジョイントの右クリック</a>を見てください）。</p>
+<ul>
+  <li><p><strong>編集</strong>: 拘束の行をダブルクリックするか、右クリックして<span class="ui">［拘束を編集］</span>を選びます。拘束のパネルが、タブなしで開きます。値を変えて<span class="ui">［OK］</span>で確定します。</p></li>
+  <li><p><strong>抑制</strong>: 右クリックして<span class="ui">［拘束を抑制］</span>を選ぶと、その拘束は解に入らず、自由度が戻ります。<span class="ui">［拘束の抑制を解除］</span>で元に戻ります。</p></li>
+  <li><p><strong>削除</strong>: 拘束の行を選んで<kbd>Del</kbd>を押すか、右クリックして<span class="ui">［拘束を削除］</span>を選びます。</p></li>
+  <li><p><strong>解の切替</strong>: 右クリックして<span class="ui">［解の切替］</span>を選ぶと、メイトとフラッシュ・反対と位置揃え・外側と内側を替えます。角度は、参照ベクトルがあれば解を替え、無ければ角の向きを反対にします（30° は −30°）。ほかの解がない拘束（0°・180° の角度など）・参照の切れた拘束・対象外の拘束には出ません。子のタブの拘束の行でも、同じように使えます。</p></li>
+  <li><p><strong>名前</strong>: 拘束の行を選んで<kbd>F2</kbd>を押すか、右クリックして<span class="ui">［名前の変更］</span>を選び、名前を入力します。同じ名前の拘束やコネクタがあると、「… はほかの拘束で使われています」と出て断られます。</p></li>
+  <li><p><strong>コンポーネントの名前</strong>: コンポーネントの行を選んで<kbd>F2</kbd>を押すと、その場で名前を変えられます。右クリックの<span class="ui">［コンポーネントの名前を変更］</span>でも変えられます。ほかのコンポーネントと同じ名前や、空の名前は、理由が知らせとステータスバーに出て断られます。行のダブルクリックは、部品のタブを開きます。</p></li>
+</ul>
+<p>コンポーネントを抑制すると、そのコンポーネントを指す拘束は<span class="ui">［対象外］</span>になります。対象外の拘束は解かず、自由度にも数えず、エラーにも修復の一覧にも出ません。コンポーネントの抑制を解除すると、拘束も元に戻ります。</p>
+<p>コンポーネントを削除するには、ビューかブラウザで選んで<kbd>Del</kbd>を押すか、右クリックして<span class="ui">［コンポーネントを削除］</span>を選びます。そのコンポーネントを指す拘束も一緒に消えます。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で全部戻ります。</p>
+
+<h2 id="follow"><span class="secno">19.19</span> 部品の変更への追従</h2>
+<p>部品の寸法を変えると、拘束は付いたまま、コンポーネントが新しい位置へ移ります。ヒンジなら葉の厚さ、スライダならレールの高さを変えます。変更も位置の移動も 1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で全部戻ります。</p>
+<ol class="steps">
+  <li><p>ブラウザのコンポーネントを右クリックして<span class="ui">［開く］</span>を選びます。部品のタブが開きます。</p></li>
+  <li><p>部品の寸法（たとえば押し出しの距離）を変えて確定します。</p></li>
+  <li><p>アセンブリのタブへ戻ります。メイトした面に合わせて、コンポーネントが移っています。</p></li>
+</ol>
+<p>拘束が指す面を消すと、その拘束の行に誤りの印が付き、行のツールチップに「参照 '選択 1'（…）が見つかりませんでした」と出ます。閉じた<span class="ui">［関係］</span>フォルダと、その拘束が指すコンポーネントの行にも誤りの印が付きます。その拘束は解から外れ（コンポーネントは動かず、別の面にも付きません）、ほかの拘束はそのまま働きます。直し方は<a href="#repair">参照の修復</a>にあります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>部品を変えて位置が変わったあとに面を消しても、拘束は前の位置へは戻りません。今の位置のまま、解から外れます。</p></aside>
+
+<h2 id="subassembly"><span class="secno">19.20</span> サブアセンブリ</h2>
+<p>アセンブリの中に、別のアセンブリを<strong>サブアセンブリ</strong>として置けます。親のアセンブリから見たサブアセンブリは 1 つの剛体で、中のコンポーネントと拘束は、サブアセンブリ自身の<strong>子のタブ</strong>で扱います。同じサブアセンブリを、別の位置に何度でも置けます。どの出現も中身（定義）を共有するので、中を直すと全部の出現が変わります。</p>
+<p>題材の<code>assembly_nested.mcad</code>は 3 階層です。最上位は板（固定）と<span class="ui doc">［レバー組］</span>の 2 つの出現（同じ定義。板の穴 a と穴 b のまわりに、上から見て 30° と −60° の向きで置いてあります。ブラウザのツールチップの「ジョイントの値」は、2 つの縁の Z が向かい合うので符号が逆で、<span class="ui doc">［回転1］</span>が −30°、<span class="ui doc">［回転2］</span>が 60° と出ます）、<span class="ui doc">［レバー組］</span>はレバーと<span class="ui doc">［ピン組］</span>、<span class="ui doc">［ピン組］</span>はつまみとピンです。</p>
+
+<h3 id="sub-place">サブアセンブリを置く</h3>
+<p>サブアセンブリは、アセンブリの<code>.mcad</code>ファイルを置くか、このドキュメントの中のサブアセンブリをもう 1 つ置くか、空のサブアセンブリを作って中へ部品を入れて作ります。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［コンポーネント］</span>パネル → <span class="ui">［配置］</span></span>をクリックします。ダイアログの一覧に、このドキュメントのコンポーネントが出ます。部品の行に続いて、サブアセンブリが<span class="ui doc">［レバー組（アセンブリ）］</span>のような行で並びます。</p>
+    <figure id="fig-19_place_assembly"><a class="zoom" href="images/19_place_assembly.png"><img src="images/19_place_assembly.png" alt="［配置］のダイアログ。一覧の見出しは、このドキュメントのコンポーネントです。部品の行に続いて、サブアセンブリが「（アセンブリ）」の付いた行で並びます。" width="520" height="360" loading="lazy"></a><figcaption><span class="figno">図 19-16</span> ［配置］のダイアログ。一覧の見出しは、このドキュメントのコンポーネントです。部品の行に続いて、サブアセンブリが「（アセンブリ）」の付いた行で並びます。</figcaption></figure></li>
+  <li><p>別のファイルのアセンブリを置くときは、<span class="ui">［ファイルから］</span>を押して、アセンブリの<code>.mcad</code>を選びます。一覧の先頭に、そのアセンブリ全体が<span class="ui doc">［ファイル名（アセンブリ）］</span>の行で出て、既定で選ばれます。続く部品の行を選ぶと、その部品だけを置けます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定し、ビューの置きたい位置をクリックします。アセンブリの行は、サブアセンブリの出現として置かれます。名前は<span class="ui doc">［ファイル名:1］</span>のように、定義の名前に番号が付きます。置き先で最初のコンポーネントなら、原点に固定されます。</p></li>
+</ol>
+<ul>
+  <li><p><strong>ファイルのアセンブリは写されます</strong>: 部品・拘束・部品が使っているドキュメントのパラメータごと、このドキュメントの中に写します（外部参照ではありません）。元のファイルを後で変えても反映されません。図面は写しません。</p></li>
+  <li><p><strong>同じファイルを 2 回置く</strong>: 定義は 1 つのままで、出現が 2 つになります（<span class="ui doc">［ファイル名:1］</span>・<span class="ui doc">［ファイル名:2］</span>）。中を変えると、2 つが一緒に変わります。</p></li>
+  <li><p><strong>パラメータ</strong>: ファイルのアセンブリの部品が使っているパラメータは、このドキュメントのパラメータになります。同じ名前のパラメータがすでにあると、<code>_2</code>のように番号を足した名前にして、知らせを出します。式はパラメータの ID で読むので、名前が変わっても値は同じです。</p></li>
+  <li><p><strong>置けないとき</strong>: サブアセンブリを、自分自身や、自分を含むサブアセンブリには置けません。そのようなアセンブリは、<span class="ui">［配置］</span>の一覧に出ません（今のタブのアセンブリ自身と、それを含むものです）。スクリプトで自分自身に置こうとすると、「… は自分自身の中には配置できません」と出ます。アセンブリには構成（第 11 章）がないので、スクリプトで構成を指定して置くことも断ります。アセンブリのファイルの中に循環がある、入れ子が 32 段を超える、全部を展開すると 10 万個を超える（定義の葉の数の合計で数えます）ときも、<span class="ui">［配置］</span>は何も写さず、ファイルを開いたときと同じ理由を出して断ります。</p></li>
+</ul>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor のサブアセンブリは、別のファイルを参照します。EMRM-CAD は今のところ、ファイルの中身を写します。同じ部品のファイルを直接置いたコンポーネントと、サブアセンブリの中のコンポーネントは、置く順によらず（どちらを先に置いても）別の定義です（今後の版で、外部参照と一緒に 1 つにまとめる予定です）。</p></aside>
+
+<h3 id="sub-create">空のサブアセンブリを作る</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［コンポーネント］</span>パネル → <span class="ui">［作成］</span></span>をクリックします。</p></li>
+  <li><p>ダイアログの<span class="ui">［新しいサブアセンブリの名前］</span>に名前を入れます（既定は<code>アセンブリ1</code>。同じ名前を付けると、<code>アセンブリ1_2</code>のように番号を足した名前になります）。<span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<p>空のサブアセンブリが、原点に固定されて置かれ、その子のタブが開きます。以後は、子のタブで<span class="ui">［配置］</span>や<span class="ui">［拘束］</span>を使って中身を作ります。固定は、<span class="ui">［固定を解除］</span>で外すと動かせます。子のタブで<span class="ui">［作成］</span>を使うと、その子の中に、もう 1 段サブアセンブリが入ります。取りやめると、何も起きません。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>選んだコンポーネントをまとめてサブアセンブリにする操作は、まだありません。先に<span class="ui">［作成］</span>で空のサブアセンブリを作り、中に部品を置きます。</p></aside>
+
+<h3 id="sub-tab">子のタブ</h3>
+<p>ブラウザのサブアセンブリの行をダブルクリックするか、右クリックして<span class="ui">［開く］</span>を選ぶと、そのサブアセンブリの<strong>子のタブ</strong>が開きます（開いているタブは前に出ます）。子のタブには、そのサブアセンブリの中のコンポーネントと拘束が出ます。</p>
+<ul>
+  <li><p>リボンの<span class="ui">［アセンブリ］</span>タブの操作は、子の中に効きます。配置・作成・拘束・ジョイント・コネクタ・パターン・自由移動・ドラッグ・コピー・削除・名前の変更・拘束の診断です。作った拘束・コネクタ・パターンも、子の中に入ります。</p></li>
+  <li><p>子のタブの座標は、サブアセンブリの原点が基準です。親の中でどこに置かれていても変わりません。</p></li>
+  <li><p>拘束の診断のドックと<span class="ui">［パラメータ］</span>の表は、今のタブのアセンブリを読みます。子のタブでは、子の中の拘束と従動の値です。矛盾の知らせの<span class="ui">［診断］</span>は、矛盾のあるアセンブリのタブでドックを開きます。</p></li>
+  <li><p>子のタブでは、断面表示とホーム ビューの設定は使えません。</p></li>
+  <li><p>子のタブは、サブアセンブリの定義が消えたとき、アセンブリでなくなったとき、ルートから届かなくなったとき（出現を全部消したとき）に閉じます。出現を消して<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻しても、閉じたタブは自動では戻りません。もう一度開きます。</p></li>
+</ul>
+
+<h3 id="sub-browser">ブラウザの階層</h3>
+<p>親のブラウザのサブアセンブリの行は、型の列が<span class="ui">［サブアセンブリ］</span>です。中身のあるサブアセンブリには矢印が付き、開いたときに、中のコンポーネントの行が作られます（開くまで作りません。大きなアセンブリで、ブラウザを開く時間が延びないようにするためです）。</p>
+<figure id="fig-19_nested_browser"><a class="zoom" href="images/19_nested_browser.png"><img src="images/19_nested_browser.png" alt="3 階層の題材のブラウザ。［レバー組:1］を開くと、レバーと［ピン組:1］が出ます。さらに開くと、つまみとピンが出ます。中の行には、自由度も拘束も出ません。" width="360" height="210" loading="lazy"></a><figcaption><span class="figno">図 19-17</span> 3 階層の題材のブラウザ。<span class="ui doc">［レバー組:1］</span>を開くと、レバーと<span class="ui doc">［ピン組:1］</span>が出ます。さらに開くと、つまみとピンが出ます。中の行には、自由度も拘束も出ません。</figcaption></figure>
+<ul>
+  <li><p>中の行は、親のブラウザでは、自由度・固定の印・拘束の行を出しません。固定したコンポーネントは、行にマウスを置くと、ツールチップに<span class="ui">［サブアセンブリの中で固定］</span>と出ます。中の自由度と拘束は、子のタブで見ます。</p></li>
+  <li><p>中の行は、名前を変えられません。右クリックのメニューの<span class="ui">［固定］</span>・<span class="ui">［コンポーネントを抑制］</span>・<span class="ui">［コンポーネントを削除］</span>・<span class="ui">［コンポーネントの名前を変更］</span>は、親のタブでは灰色です。<kbd>F2</kbd>と<kbd>Del</kbd>も何も起こしません（子のタブで行います）。灰色の項目にマウスを載せると、押せない理由（「サブアセンブリのタブで行います」など）が出ます。パターンの派生の行も同じです（「パターンの要素です。要素を抑制するか独立にします」）。第 1 レベルのサブアセンブリの行は、ふつうのコンポーネントと同じに扱えます。</p></li>
+  <li><p>親のタブで開いたサブアセンブリの中にパターンがあるときは、その派生のコンポーネントも、ふつうの入れ子の行で並びます。<span class="ui doc">［パターン］</span> &gt; <span class="ui doc">［要素］</span>の行は、そのサブアセンブリの子のタブにだけ出ます。</p></li>
+  <li><p>抑制したコンポーネントは灰色です。中の行のチェックを外すと、そのサブアセンブリの<strong>その出現の中だけ</strong>が隠れます。同じ定義の別の出現は変わりません。</p></li>
+  <li><p>ブラウザで中の行を選ぶと、そのコンポーネントが強調されます。ビューで中のコンポーネントをクリックすると、選ばれるのは<strong>第 1 レベルのサブアセンブリ</strong>の行です（ビューでは、サブアセンブリを 1 つの部品として選びます）。</p></li>
+  <li><p>親の拘束・ジョイントは、そのコンポーネントを指すサブアセンブリの行の下にも出ます。パターンの派生のコンポーネントの行の下にも、それを指す拘束の行が付きます。</p></li>
+  <li><p>サブアセンブリの行に<strong>警告の印</strong>が付いているときは、中（さらに入れ子の中も）に矛盾・冗長・解けない拘束・参照切れがあります。ツールチップに「中に誤りがあります（サブアセンブリのタブで見ます）」と出ます。行をダブルクリックして子のタブで確かめます。</p></li>
+</ul>
+
+<h3 id="sub-solve">親と子の解</h3>
+<p>サブアセンブリの中の拘束は子で解き、親は子を 1 つの剛体として扱って解きます。解く順は、いつも<strong>子から親</strong>です。</p>
+<ul>
+  <li><p><strong>子を変えると親が付いてくる</strong>: 子のタブで拘束を変える・コンポーネントを動かす・ドラッグすると、そのサブアセンブリを指す親の拘束も解き直されます。子の変更と親の追従は、1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>1 回で全部戻ります。部品の寸法を変えたときも、部品 → 子 → 親の順に追従します。</p></li>
+  <li><p><strong>親でドラッグすると全体が動く</strong>: 親のタブで、サブアセンブリの中のコンポーネントをドラッグすると、サブアセンブリ全体が 1 つの剛体として動きます。中の機構は、子のタブで動かします。</p></li>
+  <li><p><strong>2 つの出現は同じ中身</strong>: 同じ定義の 2 つの出現は、親では別々の位置・拘束を持ち、中身は同じです。子の中を変えると、2 つの出現が一緒に変わります。</p></li>
+  <li><p><strong><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span></strong>: サブアセンブリの中にだけ拘束の残差があるときも押せます。押すと、全部のアセンブリを子から親の順に解きます。</p></li>
+  <li><p><strong>自由度</strong>: アセンブリごとに数えます。親のブラウザのサブアセンブリの行は、1 つの剛体としての自由度で、中の自由度は子のタブで見ます。</p></li>
+  <li><p><strong>親の拘束は中を指せます</strong>: 親の拘束・ジョイントは、サブアセンブリの中のコンポーネントの面・エッジも指せます（スクリプトでは<code>OccurrenceRef((サブアセンブリの出現, 部品の出現), 面)</code>）。サブアセンブリの原点の平面や軸も指せます。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>サブアセンブリは剛体で、親のドラッグでは中が動きません。中のコンポーネントを親のドラッグで動かすフレキシブルは、まだありません。</p></aside>
+
+<h3 id="sub-delete">削除と Undo</h3>
+<p>サブアセンブリの出現は、ふつうのコンポーネントと同じに、選んで<kbd>Del</kbd>で消します。出現を消すと、その出現を指す拘束も一緒に消えます。ファイルを置いて作ったサブアセンブリは、最後の出現を消すと、定義（中の部品と拘束）も一緒に消えます。<span class="ui">［作成］</span>で作ったものは、出現を全部消しても定義が残ります。どちらも<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。</p>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_nested.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザの<span class="ui doc">［レバー組:1］</span>を矢印で開きます。中のレバーとピン組、さらにつまみとピンが出ます。ビューのピンをクリックすると、<span class="ui doc">［レバー組］</span>の行が選ばれます。<span class="ui doc">［レバー組:1］</span>をダブルクリックして子のタブを開き、ピン組をドラッグして回します。親の 2 つのレバー組のピン組が、それぞれの穴のまわりで同じに回ります。<kbd>Ctrl</kbd>+<kbd>Z</kbd>1 回で、元に戻ります。</p>
+</aside>
+
+<h2 id="pattern"><span class="secno">19.21</span> コンポーネントのパターン</h2>
+<p>選んだコンポーネント（<strong>シード</strong>）の写しを、列と行、または軸のまわりに並べます。並んだ写し（<strong>要素</strong>）は、シードに追従します。コンポーネントを 1 つずつコピーして置くのとは違い、個数・間隔・方向を変えるだけで、並べ直せます。</p>
+<figure id="fig-19_pattern_panel"><a class="zoom" href="images/19_pattern_panel.png"><img src="images/19_pattern_panel.png" alt="矩形状のパターンを編集しているところ。プロパティ パネルに、コンポーネント・列の方向・個数・間隔・行の方向が並び、ビューには、半透明の影と要素の印が出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 19-18</span> 矩形状のパターンを編集しているところ。プロパティ パネルに、コンポーネント・列の方向・個数・間隔・行の方向が並び、ビューには、半透明の影と要素の印が出ます。</figcaption></figure>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［パターン］</span></span>をクリックします。プロパティ パネルの上に、<span class="ui">［矩形状］</span>と<span class="ui">［円形状］</span>のタブが出ます。</p></li>
+  <li><p><span class="ui">［コンポーネント］</span>の欄が選ばれています。パターンにするコンポーネントを、ビューでクリックします。続けて、何個でも選べます。サブアセンブリの中のコンポーネントをクリックすると、そのサブアセンブリ全体が対象です。</p></li>
+  <li><p>矩形状は、<span class="ui">［列の方向］</span>の欄を押して、ビューで方向を選びます。直線のエッジ・円のエッジと円筒面の軸・平らな面の法線・作業軸・作業平面の法線・アセンブリの原点の軸と平面・コネクタの Z 軸が使えます。行も並べるときは、<span class="ui">［行の方向］</span>も選びます（省略できます）。円形状は、<span class="ui">［回転軸］</span>の欄を押して、直線のエッジ・円のエッジ・円筒面と円錐面の軸・作業軸・原点の軸・コネクタの Z 軸を選びます。平らな面は回転軸にできません。選ぶと、パネルに理由が出て、<span class="ui">［OK］</span>は受け付けません。円筒面・円錐面・直線のエッジ・軸・コネクタを選び直します。</p></li>
+  <li><p>個数と間隔を入れます。矩形状は<span class="ui">［列の個数］</span>・<span class="ui">［列の間隔］</span>（行も同じ）、円形状は<span class="ui">［個数］</span>・<span class="ui">［角度］</span>です。ビューに、半透明の影と、要素ごとの印が出ます。</p></li>
+  <li><p><span class="ui">［OK］</span>で確定します。パターンの作成は 1 つの操作として履歴に入り、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。</p></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>パターンの欄</caption>
+  <thead><tr><th>欄</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［個数］</span>（<span class="ui">［列の個数］</span>・<span class="ui">［行の個数］</span>）</th><td>シード自身を含む個数です。既定は、矩形状の列 2・行 1、円形状 6</td></tr>
+    <tr><th scope="row"><span class="ui">［長さの種類］</span>と<span class="ui">［列の間隔］</span></th><td>種類が<span class="ui">［間隔］</span>なら、隣どうしの間隔です。<span class="ui">［距離］</span>なら、シードから最後の要素までの全体の長さを、個数 − 1 で等分します。既定は間隔 10 mm</td></tr>
+    <tr><th scope="row"><span class="ui">［反転］</span></th><td>方向を逆にします（円形状は回る向きを逆にします）</td></tr>
+    <tr><th scope="row"><span class="ui">［角度］</span>と<span class="ui">［配置方法］</span></th><td>円形状です。<span class="ui">［フィット］</span>は、角度を個数に分けます（360° なら等分）。<span class="ui">［増分］</span>は、角度が要素ごとの間隔です。既定は<span class="ui">［フィット］</span>・360°</td></tr>
+    <tr><th scope="row"><span class="ui">［抑制した要素］</span></th><td>並べない要素の番号です（矩形状は<code>2,1 3,2</code>、円形状は<code>3</code>）。ビューの印をクリックして切り替えると、ここが変わります</td></tr>
+  </tbody>
+</table></div>
+<p>要素の番号は、矩形状が<code>[i,j]</code>（i が列の番号、j が行の番号）、円形状が<code>[k]</code>です。シードが<code>[1,1]</code>・<code>[1]</code>です。個数を 3 → 5 → 3 と変えても、同じ番号の要素は同じものなので、選択・隠した状態・拘束が保たれます。</p>
+
+<h3 id="pattern-elements">要素を外す・戻す・独立にする</h3>
+<ul>
+  <li><p><strong>印で外す</strong>: パターンの作成・編集の間、ビューの要素の印をクリックすると、その要素を外します（印が赤になります）。もう一度クリックすると戻ります。シードの印は押せません。パネルの<span class="ui">［要素を戻す］</span>は、外した要素を全部戻します。</p></li>
+  <li><p><strong>ブラウザ</strong>: パターンは、ブラウザの行（パターンの名前）の下に、<span class="ui doc">［要素:1,1］</span>・<span class="ui doc">［要素:2,1］</span>…の行が並び、各要素の下に、そのコンポーネントの行があります。シードは<span class="ui doc">［要素:1,1］</span>の下にあります。行の方向を選ばなかったパターンは<span class="ui doc">［要素:2］</span>、円形状は<span class="ui doc">［要素:3］</span>のように、番号だけの題です。要素の下のコンポーネントの行は、開いたときに作られます。外した要素は灰色で、中身はありません。独立にした要素は、<span class="ui">［状態］</span>の列に<span class="ui doc">［独立］</span>と出ます。灰色にはならず、行の下には何もありません（ツールチップに、ここには普通のコンポーネントがあると出ます）。</p></li>
+  <li><p><strong>右クリック</strong>: 要素の行を右クリックすると、<span class="ui">［要素を抑制］</span>（外す）・<span class="ui">［要素の抑制を解除］</span>（戻す）・<span class="ui">［独立］</span>が、要素の状態に合うものだけ出ます。独立にした要素の行には<span class="ui">［要素の抑制を解除］</span>が出ます。</p></li>
+  <li><p><strong>外した要素への拘束</strong>: 外した要素を指す拘束・コネクタは、参照切れ（誤りの印）になります。要素を戻すと、元に戻ります。</p></li>
+  <li><p><strong>独立</strong>: 要素を<span class="ui">［独立］</span>にすると、その要素は、同じ位置の<strong>ふつうのコンポーネント</strong>になります（固定しません）。パターンの要素は外れたままです。その要素を指していた拘束・コネクタ（親のアセンブリにあるものも）は、新しいコンポーネントを指します。新しいコンポーネントが選ばれます。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>独立にした要素は、外したままです。独立にした要素の<span class="ui">［要素の抑制を解除］</span>を押すと、同じ位置にコンポーネントが重なって 2 つになります。<span class="ui">［独立］</span>の表示は、要素の位置に同じ部品の直下のコンポーネントがあるかで見分けます。外しただけの要素の位置に、同じ部品を置いたときも、<span class="ui">［独立］</span>と出ます。</p></aside>
+<p>パターンの派生のコンポーネントは、文や選択の欄で、シードの名前と要素の番号を付けて<span class="ui doc">［ピン:1 [3,2]］</span>のように出ます（円形状は<span class="ui doc">［ピン:1 [3]］</span>）。ブラウザの行は、シードの名前のままです。</p>
+
+<h3 id="pattern-follow">シードと方向への追従</h3>
+<ul>
+  <li><p>シードを動かす（拘束・ドラッグ・自由移動）と、要素が付いてきます。シードに付いた拘束も、要素に付いてきます。</p></li>
+  <li><p>要素は、動かせません。要素の上でドラッグすると、「パターンの要素はシードに追従します。シードをドラッグするか、要素を［独立］にしてください」と出ます（ドラッグは何も動かさず、範囲選択にもなりません）。要素のコンポーネントの行では、右クリックの<span class="ui">［固定］</span>・<span class="ui">［コンポーネントを抑制］</span>・<span class="ui">［コンポーネントを削除］</span>・<span class="ui">［コンポーネントの名前を変更］</span>は灰色で、<kbd>F2</kbd>・<kbd>Del</kbd>も何も起こしません（スクリプトとマクロでは、「… はパターン … の要素です。要素を抑制するか独立にしてください」と断ります）。要素を外すか独立にします。</p></li>
+  <li><p>方向に<strong>部品の面</strong>を使ったときは、その部品を動かす・寸法を変えると、パターンは<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>を待たずに付いてきます（同じ<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます）。アセンブリの原点の軸と平面は、計算を待ちません。</p></li>
+  <li><p>要素に別のコンポーネントを拘束できます。要素は動かず、相手が付いてきます（シードを動かすと、要素とその相手が動きます）。シードと要素の両方に拘束して、互いに動かし続ける形は、8 回解いて止め、知らせを出します（<a href="20_troubleshooting.html#pattern-trouble">困ったとき</a>）。</p></li>
+  <li><p>パターンの方向に、自分の要素は使えません。要素のパターン（パターンのパターン）も作れません。</p></li>
+</ul>
+
+<h3 id="pattern-edit">編集と削除</h3>
+<p>ブラウザのパターンの行をダブルクリックするか、右クリックして<span class="ui">［パターンを編集］</span>を選ぶと、同じパネルで直せます（種類のタブは出ません）。編集の間も、元の要素は見えたままで、新しい影と重なって見えます。<span class="ui">［パターンを削除］</span>は、パターンを消します。シードのコンポーネントは残ります。シードのコンポーネントを消すと、パターンも消えます（シードが 2 つ以上なら、残りのシードのパターンになります）。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。</p>
+<p>子のタブで<span class="ui">［パターン］</span>を使うと、パターンは子のアセンブリに入ります。シードは、そのアセンブリの直下のコンポーネントを選びます。ファイルのアセンブリのパターンで、シードが直下のコンポーネントでないものは、パターンが誤りになり、「シード … はこのアセンブリの直下のコンポーネントではありません」と理由が出ます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>パターンの要素の数（個数 × シードの数）は 5000 までです。超えると「パターンのコンポーネントが … 個になります（5000 個まで）」と出て、確定できません。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor のコンポーネント パターンにある、関連付けたパターン（部品のパターンに合わせる）・中立面・円形の向きの固定・曲線に沿う間隔・要素ごとの間隔は、まだありません。方向と間隔の矢印をビューでドラッグする操作もありません（欄に打ちます）。</p></aside>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_pattern.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザのパターンの行を開きます。シード（ピン）と要素の行が出ます。要素の行を右クリックして<span class="ui">［要素を抑制］</span>を選ぶと、その要素が外れます。<span class="ui">［要素の抑制を解除］</span>で戻ります。続けて、パターンの行をダブルクリックして編集のパネルを開き、<span class="ui">［列の個数］</span>を 3 から 5 にして<span class="ui">［OK］</span>を押します。ピンが 5 本から 9 本に増えます（列ごとに 2 本ずつ。外した要素 <code>2,2</code> は外れたままです）。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で 5 本に戻ります。</p>
+</aside>
+
+<h2 id="copy"><span class="secno">19.22</span> コピーと貼り付け</h2>
+<p>コンポーネントをコピーすると、同じ部品の出現が増えます（定義は 1 つのままです）。コピーは、<strong>固定・抑制・拘束を写しません</strong>。固定したコンポーネント・抑制したコンポーネント・パターンの要素からも写せます（写しは抑制しません）。写しは、ふつうのコンポーネントです。</p>
+<ul>
+  <li><p><strong>コピーと貼り付け</strong>: コンポーネントを選んで<kbd>Ctrl</kbd>+<kbd>C</kbd>（右クリックの<span class="ui">［コピー］</span>）。<kbd>Ctrl</kbd>+<kbd>V</kbd>（右クリックの<span class="ui">［貼り付け］</span>）を押すと、ビューのクリックした位置に、コピーしたコンポーネントが置かれます。複数を選んだときは、お互いの位置の関係を保ちます。向きは元のままで、先頭のコンポーネントの原点が、クリックした点に来ます。クリックするたびに置かれます。<kbd>Esc</kbd>か、右クリックの<span class="ui">［完了］</span>で終わります。</p></li>
+  <li><p><strong>メニュー</strong>: <span class="ui">［コピー］</span>と<span class="ui">［貼り付け］</span>は、<kbd>Ctrl</kbd>+<kbd>C</kbd>・<kbd>Ctrl</kbd>+<kbd>V</kbd>と右クリックのメニューだけです（リボンにも［編集］メニューにもありません）。<span class="ui">［貼り付け］</span>は、何もない所の右クリックにも、選んだコンポーネントの右クリックにも出ます。コピーしたあとも、選択は残ります。</p></li>
+  <li><p><strong><kbd>Ctrl</kbd>+ドラッグ</strong>: コンポーネントの上から<kbd>Ctrl</kbd>を押しながらドラッグすると、影が付いてきて、離した位置に写しを置きます。<kbd>Esc</kbd>で取りやめます。何もない所から<kbd>Ctrl</kbd>で押すと、これまでどおり範囲選択です。マウス操作のプリセットが範囲選択に修飾キーを使うもの（FreeCAD（Gesture スタイル）は<kbd>Shift</kbd>）では、その修飾キーも押します（<kbd>Shift</kbd>+<kbd>Ctrl</kbd>）。</p></li>
+  <li><p><strong>サブアセンブリ</strong>: サブアセンブリの中のコンポーネントを選んでコピーすると、そのサブアセンブリ全体をコピーします（第 1 レベルを写します）。サブアセンブリを、自分のタブへ貼ることはできません（循環するため）。</p></li>
+  <li><p><strong>同じドキュメントの中だけ</strong>: 貼り付けは、コピーしたドキュメントの中でだけできます。別のドキュメントへは貼れず、「コンポーネントはコピー元のドキュメントにだけ貼り付けられます」と出ます。コピーしたコンポーネントを消した後も、貼れません。</p></li>
+  <li><p>貼り付けは、新しいコンポーネントを選びません。<kbd>Ctrl</kbd>+ドラッグで写したコンポーネントは、選ばれます。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>文字の欄（入力欄・Python コンソール・ログ・プロパティ パネルの選択の表示）で文字を選んでいるときの<kbd>Ctrl</kbd>+<kbd>C</kbd>は、その文字のコピーです。コンポーネントのコピーにはなりません（<kbd>Ctrl</kbd>+<kbd>X</kbd>・<kbd>Ctrl</kbd>+<kbd>V</kbd>・<kbd>Ctrl</kbd>+<kbd>A</kbd>も、欄が受けます）。</p></aside>
+
+<h2 id="save"><span class="secno">19.23</span> 保存と開き直し</h2>
+<p><span class="path">クイック アクセス ツールバーの<span class="ui">［保存］</span></span>で保存します。拘束・固定・コンポーネントの位置が、そのまま保存されます。保存するときに、部品の形状の計算結果も一緒に同梱するので、開き直すときに形状を計算し直しません（オプションの設定で同梱を切ることもできます）。</p>
+<ul>
+  <li><p>開き直した直後は、拘束を解き直しません。位置は保存したままで、ドキュメントは未保存になりません。</p></li>
+  <li><p>保存のあとで拘束を満たしていない位置（<span class="ui">［自由移動］</span>のあとなど）が残っていると、<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>が押せます。押すと、拘束の位置へ戻ります。</p></li>
+  <li><p>開いた直後は、ステータスバーのエンジンの表示に「未検証の保存済み結果」と出ます。同梱の結果は、形状を計算し直すまで未検証として扱います。</p></li>
+</ul>
+<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/assembly_hinge.mcad</code> <code>samples/assembly_slider.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
+  <p>題材を開き、ブラウザに自由度が出ること、動く側をドラッグできること、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せることを確かめます。名前を付けて保存して開き直すと、位置が同じです。</p>
+</aside>
+
+<h2 id="limits"><span class="secno">19.24</span> まだできないこと</h2>
+<p>この章のアセンブリは、基本の部分・ジョイント・サブアセンブリ・パターンです。次のものはまだありません。</p>
+<div class="table-wrap"><table>
+  <caption>まだ無い機能</caption>
+  <thead><tr><th>機能</th><th>今できること</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ジョイントのアニメーション・駆動・ロック・保護</th><td>なし。ジョイントの値は、ドラッグで動かして決めます。固定したいときは<span class="ui">［リジッド］</span>か、<span class="ui">［固定］</span>を使います</td></tr>
+    <tr><th scope="row">ジョイントの位置合わせ（最初の位置合わせ・2 番目の位置合わせ）</th><td>なし。X 軸の向きは、コネクタの<span class="ui">［Z 軸まわりの回転］</span>で決めます</td></tr>
+    <tr><th scope="row">ジョイントの種類の変更</th><td>できた後では変えられません。消して作り直します</td></tr>
+    <tr><th scope="row">平面・玉の制限、軸と点の距離などの限界</th><td>なし。<span class="ui">［平面］</span>・<span class="ui">［玉］</span>・<span class="ui">［リジッド］</span>には制限を付けられません。限界は平面のメイト・挿入・角度（参照ベクトルを選んだ<span class="ui">［直接参照ベクトル］</span>と<span class="ui">［非有向角］</span>）だけです</td></tr>
+    <tr><th scope="row">参照ベクトルの無い角度のドラッグ</th><td><span class="ui">［有向角］</span>と、参照ベクトルが空の<span class="ui">［直接参照ベクトル］</span>は、拘束を作ったときの 2 つの向きで決めた軸のまわりの角を保ちます。ヒンジのようにその軸のまわりだけに回るときは正しい角を保ちますが、ほかの軸のまわりにもドラッグで回せるとき（点で結んだだけの部品など）は、ドラッグの間に本当の角がずれることがあります。離した後は<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>が押せるようになり、押すと角度の値に戻ります。ずれないようにするには、参照ベクトルを選ぶか<span class="ui">［非有向角］</span>を使います。ふつうの回すドラッグでも、離したあとに<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>を押すと、鏡の位置（本当の角と反対側）へ大きく動くことがあります（参照ベクトルを選べば起きません）。<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます</td></tr>
+    <tr><th scope="row">限界・制限の多い閉じた輪の<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span></th><td>限界や制限をいくつも付けた閉じた輪（関節が十数個以上）や、限界の外にある位置から多数の限界を戻す<span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［更新］</span></span>・書き戻しは、解が見つからず、解があるのに「矛盾しています」と出ることがあります（偽の矛盾）。今は直せないので、限界・制限の数を減らして試します</td></tr>
+    <tr><th scope="row">サブアセンブリの先</th><td>選んだコンポーネントをまとめてサブアセンブリにする操作、親のドラッグで中が動くフレキシブル、サブアセンブリを開いたまま親の中で編集する操作（インプレース編集）はありません。子のタブで編集します。子のタブでは、コネクタの 3 つの軸の線が出ません。計測・物理プロパティ・エラーを検索・エクスポート・インポートは、アセンブリのタブ（子のタブも）では使えません。部品のタブで行います</td></tr>
+    <tr><th scope="row">パターンの先</th><td>コンポーネントのパターンは、矩形状と円形状だけです。ミラー、関連付けたパターン、中立面、円形の向きの固定、曲線に沿う間隔、要素ごとの間隔はありません。方向と間隔の矢印のドラッグもありません（欄に打ちます）。ビューで要素をドラッグしてシードを動かす読み替えはありません（理由が出るだけです）。個数が数千のパターンは、ブラウザの要素の行を全部作るので、開くのに時間がかかります</td></tr>
+    <tr><th scope="row">コピーと貼り付け</th><td>別のドキュメントへの貼り付けはありません（同じドキュメントの中だけ）。コピーは、固定・抑制・拘束を写しません</td></tr>
+    <tr><th scope="row">部品表・干渉の検査・分解図</th><td>なし</td></tr>
+    <tr><th scope="row">外部参照・標準部品</th><td>部品とサブアセンブリはドキュメントの中に写されます。元のファイルの変更は自動では入りません（外部参照は今後の版で選べるようにする予定です）</td></tr>
+    <tr><th scope="row">アセンブリの書き出し（STEP など）</th><td>なし。部品ごとに、部品のタブから書き出します（下の注意）</td></tr>
+  </tbody>
+</table></div>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>アセンブリのタブでは<span class="ui">［エクスポート］</span>は使えません。部品を書き出すときは、ブラウザのコンポーネントを右クリックして<span class="ui">［開く］</span>を選び、開いた部品のタブで<span class="ui">［エクスポート］</span>を使います。書き出されるのは部品 1 つの形で、位置は部品の座標のままです（アセンブリの配置は反映されません）。コマンドラインとスクリプトの書き出しは<a href="18_automation.html#cli-convert">第 18 章</a>を見てください。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>軸と軸、軸と点にオフセットを付けると、オフセットは距離になります（符号は見ません）。軸と軸なら残りは 3、軸と点なら 5 です。</p></aside>
+
+</article>
+<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="18_automation.html"><span class="dir">前の章</span>第 18 章 自動化</a><a class="next" rel="next" href="20_troubleshooting.html"><span class="dir">次の章</span>第 20 章 困ったとき</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>

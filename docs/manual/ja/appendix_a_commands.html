@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>付録 A コマンド一覧 - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="current appendix"><a href="appendix_a_commands.html" aria-current="page"><span class="chno">付録 A</span> コマンド一覧</a><ol class="toc-sections"><li><a href="appendix_a_commands.html#tab-assemble"><span class="secno">A.1</span> ［アセンブリ］タブ</a></li><li><a href="appendix_a_commands.html#tab-model"><span class="secno">A.2</span> ［3D モデル］タブ</a></li><li><a href="appendix_a_commands.html#tab-sketch"><span class="secno">A.3</span> ［スケッチ］タブ（スケッチを編集している間だけ出ます）</a></li><li><a href="appendix_a_commands.html#tab-place_views"><span class="secno">A.4</span> ［ビューを配置］タブ</a></li><li><a href="appendix_a_commands.html#tab-annotate"><span class="secno">A.5</span> ［注釈］タブ</a></li><li><a href="appendix_a_commands.html#tab-inspect"><span class="secno">A.6</span> ［検査］タブ</a></li><li><a href="appendix_a_commands.html#tab-tools"><span class="secno">A.7</span> ［ツール］タブ</a></li><li><a href="appendix_a_commands.html#tab-manage"><span class="secno">A.8</span> ［管理］タブ</a></li><li><a href="appendix_a_commands.html#tab-view"><span class="secno">A.9</span> ［表示］タブ</a></li><li><a href="appendix_a_commands.html#menus"><span class="secno">A.10</span> リボンの外のメニュー</a></li><li><a href="appendix_a_commands.html#context"><span class="secno">A.11</span> 右クリックのメニューだけのコマンド</a></li><li><a href="appendix_a_commands.html#keys-only"><span class="secno">A.12</span> キーとコマンド検索だけのコマンド</a></li></ol></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter appendix">
+<p class="chapter-label">付録 A</p>
+<h1>コマンド一覧</h1>
+<nav class="pagetoc" aria-label="この章の内容">
+<p class="pagetoc-title">この章の内容</p>
+<ol>
+<li><a href="#tab-assemble"><span class="secno">A.1</span> ［アセンブリ］タブ</a></li>
+<li class="sub"><a href="#panel-assemble-component">［コンポーネント］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-position">［位置］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-relationships">［関係］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-pattern">［パターン］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-manage">［管理］パネル</a></li>
+<li><a href="#tab-model"><span class="secno">A.2</span> ［3D モデル］タブ</a></li>
+<li class="sub"><a href="#panel-model-sketch">［スケッチ］パネル</a></li>
+<li class="sub"><a href="#panel-model-create">［作成］パネル</a></li>
+<li class="sub"><a href="#panel-model-modify">［修正］パネル</a></li>
+<li class="sub"><a href="#panel-model-work_features">［作業フィーチャ］パネル</a></li>
+<li class="sub"><a href="#panel-model-pattern">［パターン］パネル</a></li>
+<li class="sub"><a href="#panel-model-exit">［終了］パネル</a></li>
+<li><a href="#tab-sketch"><span class="secno">A.3</span> ［スケッチ］タブ（スケッチを編集している間だけ出ます）</a></li>
+<li class="sub"><a href="#panel-sketch-create">［作成］パネル</a></li>
+<li class="sub"><a href="#panel-sketch-modify">［修正］パネル</a></li>
+<li class="sub"><a href="#panel-sketch-pattern">［パターン］パネル</a></li>
+<li class="sub"><a href="#panel-sketch-constrain">［拘束］パネル</a></li>
+<li class="sub"><a href="#panel-sketch-format">［形式］パネル</a></li>
+<li class="sub"><a href="#panel-sketch-exit">［終了］パネル</a></li>
+<li><a href="#tab-place_views"><span class="secno">A.4</span> ［ビューを配置］タブ</a></li>
+<li class="sub"><a href="#panel-place_views-create">［作成］パネル</a></li>
+<li class="sub"><a href="#panel-place_views-modify">［修正］パネル</a></li>
+<li class="sub"><a href="#panel-place_views-sketch">［スケッチ］パネル</a></li>
+<li class="sub"><a href="#panel-place_views-sheet">［シート］パネル</a></li>
+<li class="sub"><a href="#panel-place_views-setup">［図面の設定］パネル</a></li>
+<li><a href="#tab-annotate"><span class="secno">A.5</span> ［注釈］タブ</a></li>
+<li class="sub"><a href="#panel-annotate-dimension">［寸法］パネル</a></li>
+<li class="sub"><a href="#panel-annotate-retrieve">［取得］パネル</a></li>
+<li class="sub"><a href="#panel-annotate-feature_notes">［フィーチャ注釈］パネル</a></li>
+<li class="sub"><a href="#panel-annotate-text">［テキスト］パネル</a></li>
+<li class="sub"><a href="#panel-annotate-symbols">［記号］パネル</a></li>
+<li class="sub"><a href="#panel-annotate-table">［表］パネル</a></li>
+<li><a href="#tab-inspect"><span class="secno">A.6</span> ［検査］タブ</a></li>
+<li class="sub"><a href="#panel-inspect-measure">［計測］パネル</a></li>
+<li class="sub"><a href="#panel-inspect-analysis">［解析］パネル</a></li>
+<li><a href="#tab-tools"><span class="secno">A.7</span> ［ツール］タブ</a></li>
+<li class="sub"><a href="#panel-tools-material_appearance">［材料と外観］パネル</a></li>
+<li class="sub"><a href="#panel-tools-options">［オプション］パネル</a></li>
+<li class="sub"><a href="#panel-tools-macro">［マクロ］パネル</a></li>
+<li><a href="#tab-manage"><span class="secno">A.8</span> ［管理］タブ</a></li>
+<li class="sub"><a href="#panel-manage-parameters">［パラメータ］パネル</a></li>
+<li class="sub"><a href="#panel-manage-insert">［挿入］パネル</a></li>
+<li class="sub"><a href="#panel-manage-author">［構成］パネル</a></li>
+<li><a href="#tab-view"><span class="secno">A.9</span> ［表示］タブ</a></li>
+<li class="sub"><a href="#panel-view-visibility">［表示設定］パネル</a></li>
+<li class="sub"><a href="#panel-view-appearance">［外観］パネル</a></li>
+<li class="sub"><a href="#panel-view-windows">［ウィンドウ］パネル</a></li>
+<li class="sub"><a href="#panel-view-navigate">［ナビゲート］パネル</a></li>
+<li><a href="#menus"><span class="secno">A.10</span> リボンの外のメニュー</a></li>
+<li class="sub"><a href="#menu-file">［ファイル］メニュー</a></li>
+<li class="sub"><a href="#menu-help">［ヘルプ］メニュー</a></li>
+<li class="sub"><a href="#menu-edit">［編集］メニュー</a></li>
+<li class="sub"><a href="#menu-view">［表示］メニュー</a></li>
+<li><a href="#context"><span class="secno">A.11</span> 右クリックのメニューだけのコマンド</a></li>
+<li><a href="#keys-only"><span class="secno">A.12</span> キーとコマンド検索だけのコマンド</a></li>
+</ol>
+</nav>
+<p>EMRM-CAD の全コマンドを、リボンの<strong>タブ</strong>と<strong>パネル</strong>の並びで一覧にしたものです。この付録はアプリの定義から自動で作ります。表示名・場所・キー・説明は画面の表示と同じです。キーは Inventor 風のマウス操作のプリセット（既定）のものです。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>F1 を押したときのコマンドの説明から、この表の該当の行へ飛べます。コマンド名の下の小さな英字は<strong>コマンド ID</strong>です。マクロ・スクリプトからコマンドを呼ぶときに使います（第 18 章）。</p></aside>
+<p>ボタンの<strong>▼</strong>は、同じボタンの中に入っている（▼を押すとメニューで選べる）コマンドです。ドロップダウンは最後に使ったものがボタンの表に出ます。</p>
+<h2 id="tab-assemble"><span class="secno">A.1</span> ［アセンブリ］タブ</h2>
+<h3 id="panel-assemble-component">［コンポーネント］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-place_part"><th scope="row">配置<span class="cid"><code>asm.place_part</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このドキュメントの部品か別のファイルの部品を配置します。最初のコンポーネントは原点に固定され、続けてクリックすると増やせます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-create_component"><th scope="row">作成<span class="cid"><code>asm.create_component</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このアセンブリに新しいサブアセンブリを作り、そのタブを開きます。そのタブでコンポーネントを配置します</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-position">［位置］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-free_move"><th scope="row">自由移動<span class="cid"><code>asm.free_move</code></span></th><td>アセンブリ → 位置</td><td><kbd>M</kbd></td><td>コンポーネントか矢印をドラッグして動かすか、矢印の横に距離を入力します（固定したコンポーネントは動かせません）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-free_rotate"><th scope="row">回転<span class="cid"><code>asm.free_rotate</code></span></th><td>アセンブリ → 位置</td><td></td><td>コンポーネントか弧をドラッグして回転するか、弧の横に角度を入力します（固定したコンポーネントは動かせません）</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-relationships">［関係］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-constrain"><th scope="row">拘束<span class="cid"><code>asm.constrain</code></span></th><td>アセンブリ → 関係</td><td><kbd>C</kbd></td><td>2 つのコンポーネントを拘束します（メイト・角度・正接・挿入）。それぞれのコンポーネントの形状を選ぶと、プレビューでコンポーネントが動きます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-joint"><th scope="row">ジョイント<span class="cid"><code>asm.joint</code></span></th><td>アセンブリ → 関係</td><td><kbd>J</kbd></td><td>2 つのコンポーネントを原点で結び、動き方（自動・リジッド・回転・スライダ・円柱状・平面・玉）を決めます。動きの開始と終了は制限で決めます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-connector"><th scope="row">コネクタ<span class="cid"><code>asm.connector</code></span></th><td>アセンブリ → 関係</td><td></td><td>面・辺・頂点からコンポーネントに名前付きの座標系を作ります。反転・90° 回転・オフセットで調整してから、［拘束］で使います</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-pattern">［パターン］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-pattern"><th scope="row">パターン<span class="cid"><code>asm.pattern</code></span></th><td>アセンブリ → パターン</td><td></td><td>選んだコンポーネントの写しを列と行に、または軸のまわりに並べます。写しは元のコンポーネント（シード）に追従します</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-manage">［管理］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-update"><th scope="row">更新<span class="cid"><code>asm.update</code></span></th><td>アセンブリ → 管理</td><td></td><td>コンポーネントを拘束の位置へ戻します（自由移動の後や、拘束を解いていないドキュメントを開いた後）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-mobility"><th scope="row">自由度<span class="cid"><code>asm.mobility</code></span></th><td>アセンブリ → 管理</td><td></td><td>各コンポーネントに残っている動きを表示します（矢印は移動、弧は回転）</td><td>アセンブリ</td></tr>
+<tr id="cmd-view-filter-occurrence"><th scope="row">コンポーネント優先<span class="cid"><code>view.filter.occurrence</code></span></th><td>アセンブリ → 管理</td><td></td><td>クリックとドラッグでコンポーネント全体を選びます。切ると、選択フィルタのとおりに面・エッジ・頂点を選びます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-repair"><th scope="row">参照を修復<span class="cid"><code>asm.repair</code></span></th><td>アセンブリ → 管理</td><td></td><td>見つからなかった参照と、形状から見つけ直した参照を一覧にして直します（選び直す・候補を使う）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-diagnose"><th scope="row">拘束を診断<span class="cid"><code>asm.diagnose</code></span></th><td>アセンブリ → 管理</td><td></td><td>互いに矛盾する拘束、重複する拘束、解けない拘束を一覧にし、原因を示して抑制します</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-model"><span class="secno">A.2</span> ［3D モデル］タブ</h2>
+<h3 id="panel-model-sketch">［スケッチ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-new"><th scope="row">スケッチ<span class="cid"><code>sketch.new</code></span></th><td>3D モデル → スケッチ</td><td><kbd>S</kbd></td><td>平面か平らな面の上でスケッチを始める</td><td>パーツ</td></tr>
+<tr id="cmd-sketch-redefine"><th scope="row">スケッチ平面を再定義<span class="cid"><code>sketch.redefine</code></span></th><td>3D モデル → スケッチ （パネルの▼）</td><td></td><td>選んだスケッチの平面を別の平面か平らな面に変える（モデルは再計算され、スケッチ要素は同じ要素のまま残る）</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-create">［作成］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-feature-create-part-extrude"><th scope="row">押し出し<span class="cid"><code>feature.create.part.extrude</code></span></th><td>3D モデル → 作成</td><td><kbd>E</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-revolve"><th scope="row">回転<span class="cid"><code>feature.create.part.revolve</code></span></th><td>3D モデル → 作成</td><td><kbd>R</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-loft"><th scope="row">ロフト<span class="cid"><code>feature.create.part.loft</code></span></th><td>3D モデル → 作成</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-sweep"><th scope="row">スイープ<span class="cid"><code>feature.create.part.sweep</code></span></th><td>3D モデル → 作成</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-rib"><th scope="row">リブ<span class="cid"><code>feature.create.part.rib</code></span></th><td>3D モデル → 作成</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-coil"><th scope="row">コイル<span class="cid"><code>feature.create.part.coil</code></span></th><td>3D モデル → 作成 → コイル▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-helix"><th scope="row">ヘリカル曲線<span class="cid"><code>feature.create.part.helix</code></span></th><td>3D モデル → 作成 → コイル▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_box"><th scope="row">直方体<span class="cid"><code>feature.create.part.primitive_box</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_cylinder"><th scope="row">円柱<span class="cid"><code>feature.create.part.primitive_cylinder</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_sphere"><th scope="row">球<span class="cid"><code>feature.create.part.primitive_sphere</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_torus"><th scope="row">トーラス<span class="cid"><code>feature.create.part.primitive_torus</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_cone"><th scope="row">円錐<span class="cid"><code>feature.create.part.primitive_cone</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-primitive_wedge"><th scope="row">くさび<span class="cid"><code>feature.create.part.primitive_wedge</code></span></th><td>3D モデル → 作成 → プリミティブ▼</td><td></td><td></td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-modify">［修正］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-feature-create-part-hole"><th scope="row">穴<span class="cid"><code>feature.create.part.hole</code></span></th><td>3D モデル → 修正</td><td><kbd>H</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-fillet"><th scope="row">フィレット<span class="cid"><code>feature.create.part.fillet</code></span></th><td>3D モデル → 修正</td><td><kbd>F</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-chamfer"><th scope="row">面取り<span class="cid"><code>feature.create.part.chamfer</code></span></th><td>3D モデル → 修正</td><td><kbd>C</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-cosmetic_thread"><th scope="row">ねじ<span class="cid"><code>feature.create.part.cosmetic_thread</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-shell"><th scope="row">シェル<span class="cid"><code>feature.create.part.shell</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-draft"><th scope="row">勾配<span class="cid"><code>feature.create.part.draft</code></span></th><td>3D モデル → 修正</td><td><kbd>D</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-boolean"><th scope="row">結合<span class="cid"><code>feature.create.part.boolean</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-split"><th scope="row">分割<span class="cid"><code>feature.create.part.split</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-move_body"><th scope="row">ボディを移動<span class="cid"><code>feature.create.part.move_body</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-delete_body"><th scope="row">ボディを削除<span class="cid"><code>feature.create.part.delete_body</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-heal"><th scope="row">修復<span class="cid"><code>feature.create.part.heal</code></span></th><td>3D モデル → 修正</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-edit"><th scope="row">フィーチャの編集<span class="cid"><code>feature.edit</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選んだフィーチャの値と参照を編集する</td><td>パーツ</td></tr>
+<tr id="cmd-edit-delete"><th scope="row">削除<span class="cid"><code>edit.delete</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td><kbd>Del</kbd></td><td>選んだフィーチャを削除する（それを使うフィーチャの扱いを尋ねる）</td><td>パーツ</td></tr>
+<tr id="cmd-edit-rename"><th scope="row">名前の変更<span class="cid"><code>edit.rename</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td><kbd>F2</kbd></td><td>選んだフィーチャの名前を変える</td><td>パーツ</td></tr>
+<tr id="cmd-edit-rebind_refs"><th scope="row">参照を更新<span class="cid"><code>edit.rebind_refs</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選んだフィーチャの、形で見つけ直した参照を今の要素で保存する</td><td>パーツ</td></tr>
+<tr id="cmd-edit-suppress"><th scope="row">抑制<span class="cid"><code>edit.suppress</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選んだフィーチャを再計算で飛ばす</td><td>パーツ</td></tr>
+<tr id="cmd-edit-unsuppress"><th scope="row">抑制解除<span class="cid"><code>edit.unsuppress</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選んだフィーチャを再計算でまた使う</td><td>パーツ</td></tr>
+<tr id="cmd-edit-repair_refs"><th scope="row">参照を修復<span class="cid"><code>edit.repair_refs</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>見つからなかった参照と、形状から見つけ直した参照を一覧にして直します（選び直す・候補を使う）</td><td>パーツ</td></tr>
+<tr id="cmd-feature-rollback_here"><th scope="row">ここまでロールバック<span class="cid"><code>feature.rollback_here</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>パーツの終端を選択したフィーチャの直後に置きます。それより後ろのフィーチャは計算されません</td><td>パーツ</td></tr>
+<tr id="cmd-feature-rollback_end"><th scope="row">パーツの終端を最後へ移動<span class="cid"><code>feature.rollback_end</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>パーツの終端を最後のフィーチャの後ろに置き、すべてのフィーチャを計算します</td><td>パーツ</td></tr>
+<tr id="cmd-edit-create_folder"><th scope="row">フォルダを作成<span class="cid"><code>edit.create_folder</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選択したフィーチャをブラウザの新しいフォルダに入れます</td><td>パーツ</td></tr>
+<tr id="cmd-edit-comment"><th scope="row">コメント<span class="cid"><code>edit.comment</code></span></th><td>3D モデル → 修正 （パネルの▼）</td><td></td><td>選択したフィーチャにコメントを書きます（ブラウザのツールチップに表示されます）</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-work_features">［作業フィーチャ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-feature-create-part-datum_plane"><th scope="row">平面<span class="cid"><code>feature.create.part.datum_plane</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td><kbd>]</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-offset"><th scope="row">平面からのオフセット<span class="cid"><code>feature.create.part.datum_plane.offset</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-parallel_point"><th scope="row">点を通る平面に平行<span class="cid"><code>feature.create.part.datum_plane.parallel_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-midplane"><th scope="row">2 つの平面間の中点平面<span class="cid"><code>feature.create.part.datum_plane.midplane</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-angle"><th scope="row">エッジ周囲の平面の角度<span class="cid"><code>feature.create.part.datum_plane.angle</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-three_points"><th scope="row">3 点<span class="cid"><code>feature.create.part.datum_plane.three_points</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-two_edges"><th scope="row">同一平面上にある 2 つのエッジ<span class="cid"><code>feature.create.part.datum_plane.two_edges</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-line_point"><th scope="row">エッジと点<span class="cid"><code>feature.create.part.datum_plane.line_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-tangent_edge"><th scope="row">エッジを通るサーフェスに正接<span class="cid"><code>feature.create.part.datum_plane.tangent_edge</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-tangent_point"><th scope="row">点を通るサーフェスに正接<span class="cid"><code>feature.create.part.datum_plane.tangent_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-tangent_plane"><th scope="row">サーフェスに正接し、平面に平行<span class="cid"><code>feature.create.part.datum_plane.tangent_plane</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-normal_point"><th scope="row">点を通る軸に垂直<span class="cid"><code>feature.create.part.datum_plane.normal_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_plane-normal_curve"><th scope="row">点上で曲線に垂直<span class="cid"><code>feature.create.part.datum_plane.normal_curve</code></span></th><td>3D モデル → 作業フィーチャ → 作業平面▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis"><th scope="row">軸<span class="cid"><code>feature.create.part.datum_axis</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td><kbd>/</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-edge"><th scope="row">線分またはエッジ上<span class="cid"><code>feature.create.part.datum_axis.edge</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-parallel_point"><th scope="row">点を通る線分に平行<span class="cid"><code>feature.create.part.datum_axis.parallel_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-two_points"><th scope="row">2 点を通る<span class="cid"><code>feature.create.part.datum_axis.two_points</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-two_planes"><th scope="row">2 つの平面の交線<span class="cid"><code>feature.create.part.datum_axis.two_planes</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-normal_point"><th scope="row">点を通る平面に垂直<span class="cid"><code>feature.create.part.datum_axis.normal_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-circle_center"><th scope="row">円形エッジまたは楕円形エッジの中心を通る<span class="cid"><code>feature.create.part.datum_axis.circle_center</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_axis-revolved"><th scope="row">回転状の面またはフィーチャを通る<span class="cid"><code>feature.create.part.datum_axis.revolved</code></span></th><td>3D モデル → 作業フィーチャ → 作業軸▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point"><th scope="row">点<span class="cid"><code>feature.create.part.datum_point</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td><kbd>.</kbd></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-coordinates"><th scope="row">固定点<span class="cid"><code>feature.create.part.datum_point.coordinates</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-vertex"><th scope="row">頂点またはスケッチ点上<span class="cid"><code>feature.create.part.datum_point.vertex</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-midpoint"><th scope="row">エッジの中点<span class="cid"><code>feature.create.part.datum_point.midpoint</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-center"><th scope="row">円・球・トーラスの中心点<span class="cid"><code>feature.create.part.datum_point.center</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-three_planes"><th scope="row">3 平面の交点<span class="cid"><code>feature.create.part.datum_point.three_planes</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-two_lines"><th scope="row">2 線分の交点<span class="cid"><code>feature.create.part.datum_point.two_lines</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_point-plane_line"><th scope="row">平面と線分の交点<span class="cid"><code>feature.create.part.datum_point.plane_line</code></span></th><td>3D モデル → 作業フィーチャ → 作業点▼</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-datum_csys"><th scope="row">UCS<span class="cid"><code>feature.create.part.datum_csys</code></span></th><td>3D モデル → 作業フィーチャ</td><td></td><td></td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-pattern">［パターン］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-feature-create-part-pattern_linear"><th scope="row">矩形状パターン<span class="cid"><code>feature.create.part.pattern_linear</code></span></th><td>3D モデル → パターン</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-pattern_circular"><th scope="row">円形状パターン<span class="cid"><code>feature.create.part.pattern_circular</code></span></th><td>3D モデル → パターン</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-pattern_points"><th scope="row">スケッチ駆動パターン<span class="cid"><code>feature.create.part.pattern_points</code></span></th><td>3D モデル → パターン</td><td></td><td></td><td>パーツ</td></tr>
+<tr id="cmd-feature-create-part-mirror"><th scope="row">ミラー<span class="cid"><code>feature.create.part.mirror</code></span></th><td>3D モデル → パターン</td><td></td><td></td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-exit">［終了］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-exit"><th scope="row">2D スケッチを終了<span class="cid"><code>sketch.exit</code></span></th><td>3D モデル → 終了</td><td></td><td>スケッチを終えてモデルを再計算する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-discard"><th scope="row">スケッチの変更を破棄<span class="cid"><code>sketch.discard</code></span></th><td>3D モデル → 終了</td><td></td><td>変更を残さずにスケッチを出る</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-sketch"><span class="secno">A.3</span> ［スケッチ］タブ（スケッチを編集している間だけ出ます）</h2>
+<h3 id="panel-sketch-create">［作成］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-tool-line"><th scope="row">線<span class="cid"><code>sketch.tool.line</code></span></th><td>スケッチ → 作成</td><td><kbd>L</kbd></td><td>線を描く。点を続けてクリックする（ダブルクリックか Enter で連続線を終える）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-circle"><th scope="row">中心点円<span class="cid"><code>sketch.tool.circle</code></span></th><td>スケッチ → 作成 → 円▼</td><td><kbd>C</kbd></td><td>中心と円周上の 1 点で円を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-circle3"><th scope="row">3 点円<span class="cid"><code>sketch.tool.circle3</code></span></th><td>スケッチ → 作成 → 円▼</td><td></td><td>3 点を通る円を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-tangent_circle"><th scope="row">接線円<span class="cid"><code>sketch.tool.tangent_circle</code></span></th><td>スケッチ → 作成 → 円▼</td><td></td><td>3 本の線に接する円を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-arc"><th scope="row">中心点円弧<span class="cid"><code>sketch.tool.arc</code></span></th><td>スケッチ → 作成 → 円弧▼</td><td></td><td>中心・始点・終点で円弧を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-arc3"><th scope="row">3 点円弧<span class="cid"><code>sketch.tool.arc3</code></span></th><td>スケッチ → 作成 → 円弧▼</td><td></td><td>始点・終点と通る 1 点で円弧を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-tangent_arc"><th scope="row">接線円弧<span class="cid"><code>sketch.tool.tangent_arc</code></span></th><td>スケッチ → 作成 → 円弧▼</td><td></td><td>線か円弧の端点から、その線か円弧に接する円弧を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rect"><th scope="row">2 点長方形<span class="cid"><code>sketch.tool.rect</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>対角の 2 点で長方形を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rect3"><th scope="row">3 点長方形<span class="cid"><code>sketch.tool.rect3</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>任意の角度の長方形を描く: 角、1 つ目の辺の端点、隣の辺の長さ</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rect_center"><th scope="row">2 点中心長方形<span class="cid"><code>sketch.tool.rect_center</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>中心と角で長方形を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rect3_center"><th scope="row">3 点中心長方形<span class="cid"><code>sketch.tool.rect3_center</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>中心、辺の向きと辺の長さの半分、隣の辺の長さの半分から、任意の角度の長方形を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-parallelogram"><th scope="row">平行四辺形<span class="cid"><code>sketch.tool.parallelogram</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>3 つの角から平行四辺形を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rounded_rect"><th scope="row">角丸長方形<span class="cid"><code>sketch.tool.rounded_rect</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>対角の 2 点から、角を接線円弧で丸めた長方形を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-slot_center_to_center"><th scope="row">中心合わせスロット<span class="cid"><code>sketch.tool.slot_center_to_center</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>2 つの円弧の中心と幅から直線スロットを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-slot_overall"><th scope="row">全体の長さスロット<span class="cid"><code>sketch.tool.slot_overall</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>全長と幅から直線スロットを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-slot_center_point"><th scope="row">中心点スロット<span class="cid"><code>sketch.tool.slot_center_point</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>スロットの中心、円弧の中心、幅から直線スロットを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-slot_arc3"><th scope="row">3 点円弧スロット<span class="cid"><code>sketch.tool.slot_arc3</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>中心線の円弧上の 3 点と幅から円弧スロットを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-slot_center_arc"><th scope="row">中心点円弧スロット<span class="cid"><code>sketch.tool.slot_center_arc</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>中心線の円弧の中心・始点・終点と幅から円弧スロットを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-polygon"><th scope="row">ポリゴン<span class="cid"><code>sketch.tool.polygon</code></span></th><td>スケッチ → 作成 → 長方形▼</td><td></td><td>中心と角、または辺の中点からポリゴンを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-fillet"><th scope="row">フィレット<span class="cid"><code>sketch.tool.fillet</code></span></th><td>スケッチ → 作成 → フィレット▼</td><td></td><td>2 本の線の角を、接線円弧と半径寸法で丸める</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-chamfer"><th scope="row">面取り<span class="cid"><code>sketch.tool.chamfer</code></span></th><td>スケッチ → 作成 → フィレット▼</td><td></td><td>面取りの線と寸法で 2 本の線の角を切り落とす</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-point"><th scope="row">点<span class="cid"><code>sketch.tool.point</code></span></th><td>スケッチ → 作成</td><td></td><td>スケッチ点を置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-text"><th scope="row">テキスト<span class="cid"><code>sketch.tool.text</code></span></th><td>スケッチ → 作成</td><td><kbd>T</kbd></td><td>文字を配置する。その輪郭は押し出せるスケッチ要素になる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-centerline"><th scope="row">中心線<span class="cid"><code>sketch.tool.centerline</code></span></th><td>スケッチ → 作成</td><td></td><td>中心線を描く（回転の軸。領域には使わない）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-construction_line"><th scope="row">線（構築線）<span class="cid"><code>sketch.tool.construction_line</code></span></th><td>スケッチ → 作成</td><td></td><td>構築線を描く（領域には使わない）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-spline_fit"><th scope="row">スプライン（補間）<span class="cid"><code>sketch.tool.spline_fit</code></span></th><td>スケッチ → 作成 → スプライン▼</td><td></td><td>クリックした点を通るスプラインを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-spline_cv"><th scope="row">スプライン（制御頂点）<span class="cid"><code>sketch.tool.spline_cv</code></span></th><td>スケッチ → 作成 → スプライン▼</td><td></td><td>クリックした制御頂点で形を制御するスプラインを描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-ellipse"><th scope="row">楕円<span class="cid"><code>sketch.tool.ellipse</code></span></th><td>スケッチ → 作成 → 楕円▼</td><td></td><td>中心、長軸の端点、短軸の半径を決める点から楕円を描く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-ellipse_arc"><th scope="row">楕円弧<span class="cid"><code>sketch.tool.ellipse_arc</code></span></th><td>スケッチ → 作成 → 楕円▼</td><td></td><td>楕円弧を描く（楕円を決めてから、円弧の始点と終点を指定する）</td><td>スケッチ</td></tr>
+<tr id="cmd-drawing-sketch-project"><th scope="row">ジオメトリを投影<span class="cid"><code>drawing.sketch.project</code></span></th><td>スケッチ → 作成 → 投影▼</td><td></td><td>ビューの線と点をスケッチに投影します（投影したジオメトリは部品の形についていきます）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-project"><th scope="row">ジオメトリを投影<span class="cid"><code>sketch.tool.project</code></span></th><td>スケッチ → 作成 → 投影▼</td><td><kbd>P</kbd></td><td>モデルの面・エッジ・頂点をスケッチ平面に投影する。投影ジオメトリはモデルに追従する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-project_cut"><th scope="row">切断エッジを投影<span class="cid"><code>sketch.tool.project_cut</code></span></th><td>スケッチ → 作成 → 投影▼</td><td></td><td>スケッチ平面がボディを切る所のエッジを投影する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-reattach"><th scope="row">投影ジオメトリの参照を付け直す<span class="cid"><code>sketch.tool.reattach</code></span></th><td>スケッチ → 作成 （パネルの▼）</td><td></td><td>元を失った投影ジオメトリを選び、新しい元に付け直す</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-sketch-modify">［修正］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-tool-move_entities"><th scope="row">移動<span class="cid"><code>sketch.tool.move_entities</code></span></th><td>スケッチ → 修正</td><td></td><td>選んだスケッチ要素を基準点から移動先へ移動する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-trim"><th scope="row">トリム<span class="cid"><code>sketch.tool.trim</code></span></th><td>スケッチ → 修正</td><td></td><td>交点の間の曲線の部分を消す（曲線を横切ってドラッグすると複数を消す）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-scale_entities"><th scope="row">尺度<span class="cid"><code>sketch.tool.scale_entities</code></span></th><td>スケッチ → 修正</td><td></td><td>選んだスケッチ要素を基準点から尺度変更する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-copy_entities"><th scope="row">コピー<span class="cid"><code>sketch.tool.copy_entities</code></span></th><td>スケッチ → 修正</td><td></td><td>選んだスケッチ要素を基準点から移動先へコピーする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-extend"><th scope="row">延長<span class="cid"><code>sketch.tool.extend</code></span></th><td>スケッチ → 修正</td><td></td><td>曲線を、交わる最も近い曲線まで延長する（曲線を横切ってドラッグすると複数を延長）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-stretch_entities"><th scope="row">ストレッチ<span class="cid"><code>sketch.tool.stretch_entities</code></span></th><td>スケッチ → 修正</td><td></td><td>選んだスケッチ要素を移動し、つながっている線をストレッチする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-rotate_entities"><th scope="row">回転<span class="cid"><code>sketch.tool.rotate_entities</code></span></th><td>スケッチ → 修正</td><td></td><td>選んだスケッチ要素を中心点のまわりに回転する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-split"><th scope="row">分割<span class="cid"><code>sketch.tool.split</code></span></th><td>スケッチ → 修正 → 分割▼</td><td></td><td>曲線を最も近い交点で分割する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-divide"><th scope="row">等分割<span class="cid"><code>sketch.tool.divide</code></span></th><td>スケッチ → 修正 → 分割▼</td><td></td><td>線か円弧を等しい数に分割する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-offset"><th scope="row">オフセット<span class="cid"><code>sketch.tool.offset</code></span></th><td>スケッチ → 修正</td><td></td><td>曲線のループを距離を指定してオフセットする（オフセットは元との間隔を保つ。ドラッグするか寸法を付けて間隔を変える）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-select_chain"><th scope="row">チェーンを選択<span class="cid"><code>sketch.select_chain</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td></td><td>選んだ曲線と端点でつながった曲線を選ぶ（曲線のダブルクリックと同じ）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-delete_items"><th scope="row">スケッチ要素を削除<span class="cid"><code>sketch.delete_items</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td></td><td>選んだスケッチ要素と拘束を削除する（消した要素を使う拘束も消える）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-delete_all_geometry"><th scope="row">スケッチの全要素を削除<span class="cid"><code>sketch.delete_all_geometry</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td></td><td>スケッチの要素と拘束をすべて削除する（元に戻すで戻せます）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-delete_all_constraints"><th scope="row">スケッチの全拘束を削除<span class="cid"><code>sketch.delete_all_constraints</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td></td><td>スケッチの拘束をすべて削除し、要素は残す（元に戻すで戻せます）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-repair"><th scope="row">スケッチを修復<span class="cid"><code>sketch.repair</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td></td><td>重複した要素と退化した要素を削除し、ほぼ重なっている端点をつないで、スケッチが閉じるようにする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-copy"><th scope="row">コピー<span class="cid"><code>sketch.copy</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>選んだスケッチ要素を、その間の拘束とともにクリップボードへコピーする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-cut"><th scope="row">切り取り<span class="cid"><code>sketch.cut</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd></td><td>選んだスケッチ要素を切り取り、クリップボードに入れる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-paste"><th scope="row">貼り付け<span class="cid"><code>sketch.paste</code></span></th><td>スケッチ → 修正 （パネルの▼）</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>クリップボードのスケッチ要素をこのスケッチに貼り付ける（別のスケッチやドキュメントから来たものでもよい）</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-sketch-pattern">［パターン］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-tool-pattern_rect"><th scope="row">矩形状パターン<span class="cid"><code>sketch.tool.pattern_rect</code></span></th><td>スケッチ → パターン</td><td></td><td>選んだスケッチ要素を 1 方向か 2 方向にパターン化する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-pattern_circ"><th scope="row">円形状パターン<span class="cid"><code>sketch.tool.pattern_circ</code></span></th><td>スケッチ → パターン</td><td></td><td>選んだスケッチ要素を中心点のまわりにパターン化する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-tool-mirror"><th scope="row">ミラー<span class="cid"><code>sketch.tool.mirror</code></span></th><td>スケッチ → パターン</td><td></td><td>選んだスケッチ要素を、対称拘束を付けて線に対してミラーする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-edit_generator"><th scope="row">パターンまたはオフセットを編集<span class="cid"><code>sketch.edit_generator</code></span></th><td>スケッチ → パターン</td><td></td><td>選んだ曲線のパターンまたはオフセットの個数・間隔・距離を変更する</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-sketch-constrain">［拘束］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-tool-dimension"><th scope="row">寸法<span class="cid"><code>sketch.tool.dimension</code></span></th><td>スケッチ → 拘束</td><td><kbd>D</kbd></td><td>寸法を付ける（種類は選んだ要素と置く位置で決まる）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-show_constraints"><th scope="row">拘束を表示<span class="cid"><code>sketch.show_constraints</code></span></th><td>スケッチ → 拘束</td><td></td><td>幾何拘束の記号を表示・非表示にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-show_dimensions"><th scope="row">寸法を表示<span class="cid"><code>sketch.show_dimensions</code></span></th><td>スケッチ → 拘束</td><td></td><td>スケッチの寸法を表示・非表示にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-show_dof"><th scope="row">すべての自由度を表示<span class="cid"><code>sketch.show_dof</code></span></th><td>スケッチ → 拘束</td><td></td><td>まだ動ける点に矢印を表示する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-coincident"><th scope="row">一致<span class="cid"><code>sketch.constrain.coincident</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 点を一致させる（スケッチ原点にも）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-point_on_object"><th scope="row">点を要素上に<span class="cid"><code>sketch.constrain.point_on_object</code></span></th><td>スケッチ → 拘束</td><td></td><td>点を線・円・円弧・スケッチの軸の上に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-collinear"><th scope="row">同一直線上<span class="cid"><code>sketch.constrain.collinear</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 本の線を同一直線上に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-horizontal"><th scope="row">水平<span class="cid"><code>sketch.constrain.horizontal</code></span></th><td>スケッチ → 拘束</td><td></td><td>線か 2 点を水平にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-vertical"><th scope="row">垂直<span class="cid"><code>sketch.constrain.vertical</code></span></th><td>スケッチ → 拘束</td><td></td><td>線か 2 点を垂直にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-parallel"><th scope="row">平行<span class="cid"><code>sketch.constrain.parallel</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 本の線を平行にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-perpendicular"><th scope="row">直交<span class="cid"><code>sketch.constrain.perpendicular</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 本の線を直交させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-tangent"><th scope="row">正接<span class="cid"><code>sketch.constrain.tangent</code></span></th><td>スケッチ → 拘束</td><td></td><td>線と円・円弧、または 2 つの円・円弧を接させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-concentric"><th scope="row">同心円<span class="cid"><code>sketch.constrain.concentric</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 つの円・円弧の中心を一致させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-equal"><th scope="row">等しい<span class="cid"><code>sketch.constrain.equal</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 本の線の長さ、または 2 つの円・円弧の半径を等しくする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-midpoint"><th scope="row">中点<span class="cid"><code>sketch.constrain.midpoint</code></span></th><td>スケッチ → 拘束</td><td></td><td>点を線か円弧の中点に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-symmetric"><th scope="row">対称<span class="cid"><code>sketch.constrain.symmetric</code></span></th><td>スケッチ → 拘束</td><td></td><td>2 つの点・線・円・円弧を、ある線に対して対称にする（線は最後に選ぶ）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-constrain-fix"><th scope="row">固定<span class="cid"><code>sketch.constrain.fix</code></span></th><td>スケッチ → 拘束</td><td></td><td>点か要素を今の位置に固定する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-select_constraints"><th scope="row">関連する拘束を選択<span class="cid"><code>sketch.select_constraints</code></span></th><td>スケッチ → 拘束 （パネルの▼）</td><td></td><td>選んだ要素を使う拘束と寸法を選ぶ</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-select_geometry"><th scope="row">関連する要素を選択<span class="cid"><code>sketch.select_geometry</code></span></th><td>スケッチ → 拘束 （パネルの▼）</td><td></td><td>選んだ拘束と寸法が使う要素を選ぶ</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-sketch-format">［形式］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-sketch-construction"><th scope="row">構築線<span class="cid"><code>sketch.construction</code></span></th><td>スケッチ → 形式</td><td></td><td>選んだスケッチの要素を構築線にする（構築線なら元に戻す）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-toggle_driven"><th scope="row">従動寸法の切替<span class="cid"><code>sketch.toggle_driven</code></span></th><td>スケッチ → 形式</td><td></td><td>選んだ寸法を従動（参照。括弧付き）か駆動にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-show_construction"><th scope="row">構築線を表示<span class="cid"><code>sketch.show_construction</code></span></th><td>スケッチ → 形式</td><td></td><td>構築線と中心線を表示・非表示にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-show_projected"><th scope="row">投影ジオメトリを表示<span class="cid"><code>sketch.show_projected</code></span></th><td>スケッチ → 形式</td><td></td><td>モデルから投影したジオメトリを表示・非表示にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-slice_graphics"><th scope="row">スライス表示<span class="cid"><code>sketch.slice_graphics</code></span></th><td>スケッチ → 形式</td><td><kbd>F7</kbd></td><td>スケッチ平面の手前（法線の側）のモデルを取り去ってボディの断面を表示します。［ジオメトリを投影］で断面の線をクリックして投影できます</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-dimension_display-value"><th scope="row">寸法を値で表示<span class="cid"><code>sketch.dimension_display.value</code></span></th><td>スケッチ → 形式 （パネルの▼）</td><td></td><td>寸法の値を表示する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-dimension_display-name"><th scope="row">寸法を名前で表示<span class="cid"><code>sketch.dimension_display.name</code></span></th><td>スケッチ → 形式 （パネルの▼）</td><td></td><td>寸法の名前を表示する</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-dimension_display-expression"><th scope="row">寸法を式で表示<span class="cid"><code>sketch.dimension_display.expression</code></span></th><td>スケッチ → 形式 （パネルの▼）</td><td></td><td>寸法の式を表示する</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-sketch-exit">［終了］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-sketch-finish"><th scope="row">スケッチを終了<span class="cid"><code>drawing.sketch.finish</code></span></th><td>スケッチ → 終了</td><td></td><td>スケッチを終えて図面に戻ります</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-place_views"><span class="secno">A.4</span> ［ビューを配置］タブ</h2>
+<h3 id="panel-place_views-create">［作成］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-view-base"><th scope="row">ベース<span class="cid"><code>drawing.view.base</code></span></th><td>ビューを配置 → 作成</td><td></td><td>パーツのベース ビューをシートに配置します（続けてその周りに投影ビューを配置できます）</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-projected"><th scope="row">投影<span class="cid"><code>drawing.view.projected</code></span></th><td>ビューを配置 → 作成</td><td></td><td>ビューから投影ビュー（上面・側面・等角）を配置します</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-section"><th scope="row">断面図<span class="cid"><code>drawing.view.section</code></span></th><td>ビューを配置 → 作成</td><td></td><td>ビューに切断線を描いて、ハッチング付きの断面図を配置します</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-auxiliary"><th scope="row">補助投影図<span class="cid"><code>drawing.view.auxiliary</code></span></th><td>ビューを配置 → 作成</td><td></td><td>ビューの斜めの線を選び、その線に正対して見るビューを置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-detail"><th scope="row">詳細図<span class="cid"><code>drawing.view.detail</code></span></th><td>ビューを配置 → 作成</td><td></td><td>ビューの一部を円か矩形で囲み、拡大した詳細図を置きます</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-place_views-modify">［修正］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-view-crop"><th scope="row">クロップ<span class="cid"><code>drawing.view.crop</code></span></th><td>ビューを配置 → 修正</td><td></td><td>ビューのうち、円か矩形の内側だけを見せます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-break"><th scope="row">破断<span class="cid"><code>drawing.view.break</code></span></th><td>ビューを配置 → 修正</td><td></td><td>長いビューの 2 本の破断線の間を取り除き、間を詰めます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-breakout"><th scope="row">部分断面<span class="cid"><code>drawing.view.breakout</code></span></th><td>ビューを配置 → 修正</td><td></td><td>ビューのスケッチの閉じたプロファイルの内側の材料を深さまで取り除き、切り口にハッチングを付けます</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-place_views-sketch">［スケッチ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-sketch-start"><th scope="row">スケッチを開始<span class="cid"><code>drawing.sketch.start</code></span></th><td>ビューを配置 → スケッチ</td><td></td><td>シートか、選んだビューにスケッチを開始します（ビューのスケッチはビューと一緒に動き、大きさも変わります）</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-place_views-sheet">［シート］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-sheet-edit"><th scope="row">シートを編集<span class="cid"><code>drawing.sheet.edit</code></span></th><td>ビューを配置 → シート</td><td></td><td>シートの名前・サイズ・向き・尺度・日付を変更します</td><td>図面</td></tr>
+<tr id="cmd-drawing-sheet-new"><th scope="row">新しいシート<span class="cid"><code>drawing.sheet.new</code></span></th><td>ビューを配置 → シート</td><td></td><td>図面にシートを足します（最後のシートと同じ用紙）</td><td>図面</td></tr>
+<tr id="cmd-drawing-sheet-delete"><th scope="row">シートを削除<span class="cid"><code>drawing.sheet.delete</code></span></th><td>ビューを配置 → シート</td><td></td><td>シートをビュー・注記ごと削除します（図面にはシートが 1 枚以上要ります）</td><td>図面</td></tr>
+<tr id="cmd-drawing-sheet-move_left"><th scope="row">シートを左へ<span class="cid"><code>drawing.sheet.move_left</code></span></th><td>ビューを配置 → シート</td><td></td><td>シートを 1 つ前へ動かします</td><td>図面</td></tr>
+<tr id="cmd-drawing-sheet-move_right"><th scope="row">シートを右へ<span class="cid"><code>drawing.sheet.move_right</code></span></th><td>ビューを配置 → シート</td><td></td><td>シートを 1 つ後ろへ動かします</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-place_views-setup">［図面の設定］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-standard"><th scope="row">図面の規格<span class="cid"><code>drawing.standard</code></span></th><td>ビューを配置 → 図面の設定</td><td></td><td>図面の製図規格（JIS・ISO）と投影法を選びます</td><td>図面</td></tr>
+<tr id="cmd-drawing-line_table"><th scope="row">線と画層の表<span class="cid"><code>drawing.line_table</code></span></th><td>ビューを配置 → 図面の設定</td><td></td><td>この図面の線の名前・種類・太さ・DXF の画層を編集します</td><td>図面</td></tr>
+<tr id="cmd-drawing-revisions"><th scope="row">改訂表<span class="cid"><code>drawing.revisions</code></span></th><td>ビューを配置 → 図面の設定</td><td></td><td>改訂表を編集します。表題欄の改訂欄は最後の行に付いていきます</td><td>図面</td></tr>
+<tr id="cmd-drawing-import_dxf"><th scope="row">DXF を取り込み<span class="cid"><code>drawing.import_dxf</code></span></th><td>ビューを配置 → 図面の設定</td><td></td><td>DXF ファイルの線・円弧・円・文字をシートに取り込みます</td><td>図面</td></tr>
+<tr id="cmd-drawing-save_template"><th scope="row">テンプレートとして保存<span class="cid"><code>drawing.save_template</code></span></th><td>ビューを配置 → 図面の設定</td><td></td><td>シート・規格・線と画層の表・改訂表の設定をテンプレートとして保存します</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-annotate"><span class="secno">A.5</span> ［注釈］タブ</h2>
+<h3 id="panel-annotate-dimension">［寸法］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-dimension"><th scope="row">寸法<span class="cid"><code>drawing.dimension</code></span></th><td>注釈 → 寸法</td><td></td><td>図面ビューに寸法を記入します</td><td>図面</td></tr>
+<tr id="cmd-drawing-dimension-chamfer"><th scope="row">面取り寸法<span class="cid"><code>drawing.dimension.chamfer</code></span></th><td>注釈 → 寸法</td><td></td><td>面取りの寸法を記入します（45 度なら C1、それ以外は 1x30 度の形）</td><td>図面</td></tr>
+<tr id="cmd-drawing-dimension-chain"><th scope="row">直列寸法<span class="cid"><code>drawing.dimension.chain</code></span></th><td>注釈 → 寸法</td><td></td><td>隣り合う点どうしの寸法を、一列に並べて記入します</td><td>図面</td></tr>
+<tr id="cmd-drawing-dimension-baseline"><th scope="row">並列寸法<span class="cid"><code>drawing.dimension.baseline</code></span></th><td>注釈 → 寸法</td><td></td><td>基準の点からの寸法を、段にして記入します</td><td>図面</td></tr>
+<tr id="cmd-drawing-dimension-progressive"><th scope="row">累進寸法<span class="cid"><code>drawing.dimension.progressive</code></span></th><td>注釈 → 寸法</td><td></td><td>起点からの寸法を、1 本の寸法線の上に並べて記入します</td><td>図面</td></tr>
+<tr id="cmd-drawing-dimension-coordinate"><th scope="row">座標寸法<span class="cid"><code>drawing.dimension.coordinate</code></span></th><td>注釈 → 寸法</td><td></td><td>点ごとに引出線を引き、その先に原点からの距離を記入します</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-annotate-retrieve">［取得］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-model_dimensions"><th scope="row">モデル寸法を取得<span class="cid"><code>drawing.model_dimensions</code></span></th><td>注釈 → 取得</td><td></td><td>部品のスケッチの寸法をビューに表示します（値はモデルの変更に付いていきます）</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-annotate-feature_notes">［フィーチャ注釈］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-hole_note"><th scope="row">穴/ねじ注記<span class="cid"><code>drawing.hole_note</code></span></th><td>注釈 → フィーチャ注釈</td><td></td><td>穴に注記（径・深さ・ザグリ・ねじ）を付けます。注記は部品の変更に付いていきます</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-annotate-text">［テキスト］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-text"><th scope="row">テキスト<span class="cid"><code>drawing.text</code></span></th><td>注釈 → テキスト</td><td></td><td>シートまたはビューにテキスト（複数行・記号・部品のプロパティのフィールド）を置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-leader_text"><th scope="row">引出線テキスト<span class="cid"><code>drawing.leader_text</code></span></th><td>注釈 → テキスト</td><td></td><td>辺または点を指す引出線の先にテキストを置きます</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-annotate-symbols">［記号］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-centermark"><th scope="row">中心マーク<span class="cid"><code>drawing.centermark</code></span></th><td>注釈 → 記号</td><td></td><td>円または円弧に中心マークを付けます</td><td>図面</td></tr>
+<tr id="cmd-drawing-centerline"><th scope="row">中心線<span class="cid"><code>drawing.centerline</code></span></th><td>注釈 → 記号</td><td></td><td>点や円の中心を通る中心線を引きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-centerline-bisector"><th scope="row">二等分中心線<span class="cid"><code>drawing.centerline.bisector</code></span></th><td>注釈 → 記号</td><td></td><td>2 本の線のまん中に中心線を引きます（円筒の軸）</td><td>図面</td></tr>
+<tr id="cmd-drawing-centerline-pitch"><th scope="row">中心線パターン<span class="cid"><code>drawing.centerline.pitch</code></span></th><td>注釈 → 記号</td><td></td><td>中心のまわりの穴を通るピッチ円を、放射状の中心マークとともに描きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-centerline-auto"><th scope="row">自動中心線<span class="cid"><code>drawing.centerline.auto</code></span></th><td>注釈 → 記号</td><td></td><td>ビューの円に中心マーク、円筒に中心線を付けます</td><td>図面</td></tr>
+<tr id="cmd-drawing-surface_texture"><th scope="row">表面性状記号<span class="cid"><code>drawing.surface_texture</code></span></th><td>注釈 → 記号</td><td></td><td>辺に表面性状記号（粗さ・筋目の方向・削り代）を置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-weld"><th scope="row">溶接記号<span class="cid"><code>drawing.weld</code></span></th><td>注釈 → 記号</td><td></td><td>溶接部を指す矢の付いた溶接記号を置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-gdt"><th scope="row">幾何公差記号<span class="cid"><code>drawing.gdt</code></span></th><td>注釈 → 記号</td><td></td><td>辺または寸法に引出線でつなぐ幾何公差の記入枠を置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-datum"><th scope="row">データム識別記号<span class="cid"><code>drawing.datum</code></span></th><td>注釈 → 記号</td><td></td><td>辺または寸法にデータム識別記号（三角形と文字の枠）を置きます</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-annotate-table">［表］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-drawing-hole_table"><th scope="row">穴テーブル<span class="cid"><code>drawing.hole_table</code></span></th><td>注釈 → 表</td><td></td><td>ビューの穴を、原点からの座標と大きさの表にします</td><td>図面</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-inspect"><span class="secno">A.6</span> ［検査］タブ</h2>
+<h3 id="panel-inspect-measure">［計測］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-inspect-measure"><th scope="row">計測<span class="cid"><code>inspect.measure</code></span></th><td>検査 → 計測</td><td></td><td>選択したジオメトリの距離・角度・長さ・面積・半径を計測します</td><td>パーツ</td></tr>
+<tr id="cmd-inspect-region_properties"><th scope="row">領域のプロパティ<span class="cid"><code>inspect.region_properties</code></span></th><td>検査 → 計測</td><td></td><td>スケッチの閉じた領域の面積・図心・断面二次モーメント</td><td>パーツ・スケッチ</td></tr>
+<tr id="cmd-inspect-mass_properties"><th scope="row">物理プロパティ<span class="cid"><code>inspect.mass_properties</code></span></th><td>検査 → 計測</td><td></td><td>材料・密度・質量・体積・重心・慣性モーメント</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-inspect-analysis">［解析］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-inspect-find_errors"><th scope="row">エラーを検索<span class="cid"><code>inspect.find_errors</code></span></th><td>検査 → 解析</td><td></td><td>ボディの不正なジオメトリ・自己交差・微小エッジ・スライバー面・フリー エッジ・ギャップを調べます</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-tools"><span class="secno">A.7</span> ［ツール］タブ</h2>
+<h3 id="panel-tools-material_appearance">［材料と外観］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-tools-material"><th scope="row">材料<span class="cid"><code>tools.material</code></span></th><td>ツール → 材料と外観</td><td></td><td>パーツか選択したボディに材料を割り当てます</td><td>パーツ</td></tr>
+<tr id="cmd-tools-appearance"><th scope="row">外観<span class="cid"><code>tools.appearance</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの色と透明度を上書きします</td><td>パーツ</td></tr>
+<tr id="cmd-tools-appearance_clear"><th scope="row">外観をクリア<span class="cid"><code>tools.appearance_clear</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの外観の上書きを削除します</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-tools-options">［オプション］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-app-preferences"><th scope="row">オプション<span class="cid"><code>app.preferences</code></span></th><td>ツール → オプション</td><td></td><td>アプリの設定を変更する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-doc-units"><th scope="row">単位と精度<span class="cid"><code>doc.units</code></span></th><td>ツール → オプション</td><td></td><td>アクティブなドキュメントの表示の単位と小数の桁数を変える</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-shortcuts"><th scope="row">キーボード ショートカット<span class="cid"><code>app.shortcuts</code></span></th><td>ツール → オプション</td><td></td><td>すべてのキーボード ショートカットを表示して変更します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-tools-macro">［マクロ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-app-console"><th scope="row">Python コンソール<span class="cid"><code>app.console</code></span></th><td>ツール → マクロ</td><td><kbd>Alt</kbd>+<kbd>F11</kbd></td><td>Python コンソールを表示します。スクリプト API（app, doc, part, sel）で Python を実行できます</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-macro-record"><th scope="row">マクロを記録<span class="cid"><code>macro.record</code></span></th><td>ツール → マクロ</td><td></td><td>作業中のドキュメントへの操作を、マクロとして記録し始めます。もう一度実行すると停止します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-macro-save"><th scope="row">マクロを保存<span class="cid"><code>macro.save</code></span></th><td>ツール → マクロ</td><td></td><td>記録したマクロを JSON ファイル（*.mcadmacro.json）として保存します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-manage"><span class="secno">A.8</span> ［管理］タブ</h2>
+<h3 id="panel-manage-parameters">［パラメータ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-manage-parameters"><th scope="row">パラメータ<span class="cid"><code>manage.parameters</code></span></th><td>管理 → パラメータ</td><td></td><td>モデル、参照、ユーザーの各パラメータ: 名前、式、単位、コメント、使用箇所</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-manage-properties"><th scope="row">iProperties<span class="cid"><code>manage.properties</code></span></th><td>管理 → パラメータ</td><td></td><td>部品番号、説明、材料、ユーザー定義のプロパティ（質量やパラメータにリンクした値を含む）</td><td>パーツ・スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-manage-insert">［挿入］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-file-import"><th scope="row">インポート<span class="cid"><code>file.import</code></span></th><td>管理 → 挿入</td><td></td><td>STEP、IGES、BREP、STL、OBJ、PLY、3MF のファイルをパーツにインポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-export"><th scope="row">エクスポート<span class="cid"><code>file.export</code></span></th><td>管理 → 挿入</td><td></td><td>パーツを STEP（Cav3D Studio 向けの名前付きの部品）、IGES、BREP、STL、3MF、OBJ、PLY、またはビューの画像に、図面を PDF、DXF、SVG、PNG 画像にエクスポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-manage-author">［構成］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-manage-configurations"><th scope="row">構成の表<span class="cid"><code>manage.configurations</code></span></th><td>管理 → 構成</td><td></td><td>パーツのメンバーの表を出します。メンバーごとに異なるパラメータ、抑制したフィーチャ、プロパティを表示し、すべてのメンバーをエクスポートできます</td><td>パーツ・スケッチ</td></tr>
+</tbody>
+</table></div>
+<h2 id="tab-view"><span class="secno">A.9</span> ［表示］タブ</h2>
+<h3 id="panel-view-visibility">［表示設定］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-hide"><th scope="row">非表示<span class="cid"><code>view.hide</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだボディ・スケッチ・作業フィーチャを隠す（面・辺を選んだときはそのボディを隠す）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-show"><th scope="row">表示<span class="cid"><code>view.show</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだボディ・スケッチ・作業フィーチャを表示する（フィーチャに使われて隠れたスケッチも）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-show_all"><th scope="row">すべて表示<span class="cid"><code>view.show_all</code></span></th><td>表示 → 表示設定</td><td></td><td>「非表示」で隠したものをすべて表示する。フィーチャに使われて隠れたスケッチは隠れたまま（そのスケッチを選んで「表示」を使う）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-invert_visibility"><th scope="row">表示の反転<span class="cid"><code>view.invert_visibility</code></span></th><td>表示 → 表示設定</td><td></td><td>表示しているボディを隠し、隠したボディを表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-isolate"><th scope="row">分離<span class="cid"><code>view.isolate</code></span></th><td>表示 → 表示設定</td><td></td><td>選択した項目のボディだけを表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-isolate_end"><th scope="row">分離を解除<span class="cid"><code>view.isolate_end</code></span></th><td>表示 → 表示設定</td><td></td><td>分離で隠したボディを再び表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-work_features"><th scope="row">すべての作業フィーチャ<span class="cid"><code>view.category.work_features</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>ユーザ作業平面・作業軸・作業点・UCS をまとめて表示/非表示</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-origin_planes"><th scope="row">原点の平面<span class="cid"><code>view.category.origin_planes</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-origin_axes"><th scope="row">原点の軸<span class="cid"><code>view.category.origin_axes</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-origin_points"><th scope="row">原点<span class="cid"><code>view.category.origin_points</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-datum_planes"><th scope="row">ユーザ作業平面<span class="cid"><code>view.category.datum_planes</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-datum_axes"><th scope="row">ユーザ作業軸<span class="cid"><code>view.category.datum_axes</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-datum_points"><th scope="row">ユーザ作業点<span class="cid"><code>view.category.datum_points</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-datum_csys"><th scope="row">ユーザ座標系（UCS）<span class="cid"><code>view.category.datum_csys</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-sketches"><th scope="row">スケッチ<span class="cid"><code>view.category.sketches</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-dimensions"><th scope="row">スケッチ寸法<span class="cid"><code>view.category.dimensions</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-category-bodies"><th scope="row">ボディ<span class="cid"><code>view.category.bodies</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>この種類のオブジェクトをまとめて表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-view-appearance">［外観］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-display_mode"><th scope="row">ビジュアル スタイル<span class="cid"><code>view.display_mode</code></span></th><td>表示 → 外観</td><td></td><td>ビジュアル スタイル（シェーディング、エッジ表示、隠線エッジ表示、ワイヤフレーム）を選ぶ</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-projection"><th scope="row">投影<span class="cid"><code>view.projection</code></span></th><td>表示 → 外観</td><td></td><td>直交投影（平行に投影）またはパース（遠くの部分ほど小さく見える）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-transparent"><th scope="row">透明<span class="cid"><code>view.transparent</code></span></th><td>表示 → 外観</td><td></td><td>ボディを半透明で表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-silhouette"><th scope="row">シルエット エッジ<span class="cid"><code>view.silhouette</code></span></th><td>表示 → 外観</td><td></td><td>ワイヤフレームのビジュアル スタイルで曲面の輪郭を描く</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-section-half"><th scope="row">1/2 断面図<span class="cid"><code>view.section.half</code></span></th><td>表示 → 外観 → 断面図▼</td><td></td><td>平面か平らな面でモデルを切って中を見る（矢印のドラッグで平面を動かす）</td><td>パーツ・アセンブリ</td></tr>
+<tr id="cmd-view-section-quarter"><th scope="row">1/4 断面図<span class="cid"><code>view.section.quarter</code></span></th><td>表示 → 外観 → 断面図▼</td><td></td><td>2 つの平面でモデルを切り、1/4 だけを残す</td><td>パーツ・アセンブリ</td></tr>
+<tr id="cmd-view-section-three_quarter"><th scope="row">3/4 断面図<span class="cid"><code>view.section.three_quarter</code></span></th><td>表示 → 外観 → 断面図▼</td><td></td><td>2 つの平面でモデルの 1/4 を取り去って中を見る</td><td>パーツ・アセンブリ</td></tr>
+<tr id="cmd-view-section-end"><th scope="row">断面図を終了<span class="cid"><code>view.section.end</code></span></th><td>表示 → 外観</td><td></td><td>モデル全体の表示に戻す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-section-flip"><th scope="row">断面を反転<span class="cid"><code>view.section.flip</code></span></th><td>表示 → 外観</td><td></td><td>断面の平面の反対側を表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-section-caps"><th scope="row">切断面を塗りつぶす<span class="cid"><code>view.section.caps</code></span></th><td>表示 → 外観</td><td></td><td>切断面をボディごとの色で塗りつぶす</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-section-hatch"><th scope="row">切断面のハッチング<span class="cid"><code>view.section.hatch</code></span></th><td>表示 → 外観</td><td></td><td>塗りつぶした切断面にハッチングの線を描く</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-view-windows">［ウィンドウ］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-ribbon-toggle"><th scope="row">リボンを最小化<span class="cid"><code>view.ribbon.toggle</code></span></th><td>表示 → ウィンドウ</td><td><kbd>Ctrl</kbd>+<kbd>F1</kbd></td><td>リボンをタブの名前だけにする、またはリボン全体を表示に戻す（タブの名前のダブルクリックと同じ）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-view_cube"><th scope="row">ViewCube<span class="cid"><code>view.view_cube</code></span></th><td>表示 → ウィンドウ</td><td></td><td>ビューの右上の ViewCube を表示・非表示にする</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-undo_history"><th scope="row">変更履歴<span class="cid"><code>app.undo_history</code></span></th><td>表示 → ウィンドウ</td><td></td><td>ドキュメントの変更の一覧を表示します。行をクリックすると、その時点まで元に戻す・やり直します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-log_view"><th scope="row">ログと通知<span class="cid"><code>app.log_view</code></span></th><td>表示 → ウィンドウ</td><td></td><td>通知の履歴とアプリケーションのログ ファイルを表示します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-window-fullscreen"><th scope="row">全画面表示<span class="cid"><code>window.fullscreen</code></span></th><td>表示 → ウィンドウ</td><td><kbd>F11</kbd></td><td>タイトル バーを隠して画面全体を使います。元に戻すには F11 をもう一度押してください</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-window-next_document"><th scope="row">次のドキュメント<span class="cid"><code>window.next_document</code></span></th><td>表示 → ウィンドウ</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>開いている次のドキュメントに切り替えます</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-window-previous_document"><th scope="row">前のドキュメント<span class="cid"><code>window.previous_document</code></span></th><td>表示 → ウィンドウ</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>開いている前のドキュメントに切り替えます</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-view-navigate">［ナビゲート］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-fit_all"><th scope="row">全体表示<span class="cid"><code>view.fit_all</code></span></th><td>表示 → ナビゲート</td><td><kbd>Home</kbd></td><td>モデル全体が見えるようにズームする</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-std-front"><th scope="row">正面<span class="cid"><code>view.std.front</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-back"><th scope="row">背面<span class="cid"><code>view.std.back</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-left"><th scope="row">左<span class="cid"><code>view.std.left</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>3</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-right"><th scope="row">右<span class="cid"><code>view.std.right</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>4</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-top"><th scope="row">上<span class="cid"><code>view.std.top</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>5</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-bottom"><th scope="row">下<span class="cid"><code>view.std.bottom</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>6</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-std-iso"><th scope="row">アイソメ ビュー<span class="cid"><code>view.std.iso</code></span></th><td>表示 → ナビゲート → 標準ビュー▼</td><td><kbd>Ctrl</kbd>+<kbd>7</kbd></td><td>標準の向きからモデルを見る</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-normal_to"><th scope="row">ビュー面<span class="cid"><code>view.normal_to</code></span></th><td>表示 → ナビゲート</td><td><kbd>Ctrl</kbd>+<kbd>8</kbd></td><td>平面・面・スケッチに X 方向を右にして正対する（もう一度で裏側から）。直線のエッジは水平に表示する。何も選んでいなければ、コマンドを始めてから要素をクリックする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-home"><th scope="row">ホーム ビュー<span class="cid"><code>view.home</code></span></th><td>表示 → ナビゲート</td><td><kbd>F6</kbd></td><td>ホーム ビューに移動する（設定していなければアイソメ ビュー）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-previous"><th scope="row">前のビューを表示<span class="cid"><code>view.previous</code></span></th><td>表示 → ナビゲート</td><td><kbd>F5</kbd></td><td>前のビュー（向きと拡大率）に戻る</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-next"><th scope="row">次のビューを表示<span class="cid"><code>view.next</code></span></th><td>表示 → ナビゲート</td><td><kbd>Shift</kbd>+<kbd>F5</kbd></td><td>前のビューを表示した後の次のビューに進む</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-zoom_window"><th scope="row">窓ズーム<span class="cid"><code>view.zoom_window</code></span></th><td>表示 → ナビゲート → ズーム▼</td><td><kbd>Shift</kbd>+<kbd>F3</kbd></td><td>拡大する範囲を窓で囲む</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-zoom_selected"><th scope="row">選択範囲をズーム<span class="cid"><code>view.zoom_selected</code></span></th><td>表示 → ナビゲート → ズーム▼</td><td></td><td>選択した項目がビューいっぱいになるようにズームする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-named-save"><th scope="row">ビューを保存<span class="cid"><code>view.named.save</code></span></th><td>表示 → ナビゲート</td><td></td><td>現在のビュー（カメラと断面図）に名前を付けてドキュメントに保存する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-named-restore"><th scope="row">ビューを復元<span class="cid"><code>view.named.restore</code></span></th><td>表示 → ナビゲート</td><td></td><td>保存したビューに移動する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-named-delete"><th scope="row">ビューを削除<span class="cid"><code>view.named.delete</code></span></th><td>表示 → ナビゲート</td><td></td><td>保存したビューを削除する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-navigation-set_preset"><th scope="row">マウス操作のプリセット<span class="cid"><code>view.navigation.set_preset</code></span></th><td>表示 → ナビゲート</td><td></td><td>マウスのボタンとホイールでビューをオービット・画面移動・ズームする方法を選ぶ</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-view-rotate-left"><th scope="row">左へオービット<span class="cid"><code>view.rotate.left</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Left</kbd></td><td>画面の軸のまわりにビューを 15° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-right"><th scope="row">右へオービット<span class="cid"><code>view.rotate.right</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Right</kbd></td><td>画面の軸のまわりにビューを 15° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-up"><th scope="row">上へオービット<span class="cid"><code>view.rotate.up</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Up</kbd></td><td>画面の軸のまわりにビューを 15° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-down"><th scope="row">下へオービット<span class="cid"><code>view.rotate.down</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Down</kbd></td><td>画面の軸のまわりにビューを 15° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-ccw"><th scope="row">ビューを反時計回りに回転<span class="cid"><code>view.rotate.ccw</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Alt</kbd>+<kbd>Left</kbd></td><td>視線のまわりにビューを 90° 回す（画面でモデルが反時計回りに回る）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-cw"><th scope="row">ビューを時計回りに回転<span class="cid"><code>view.rotate.cw</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td><kbd>Alt</kbd>+<kbd>Right</kbd></td><td>視線のまわりにビューを 90° 回す（画面でモデルが時計回りに回る）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-home-set"><th scope="row">現在のビューをホーム ビューに設定（ビューにフィット）<span class="cid"><code>view.home.set</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td></td><td>現在の向きをホーム ビューにする（ホーム ビューでは常にモデル全体を表示）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-home-set_fixed"><th scope="row">現在のビューをホーム ビューに設定（固定間隔）<span class="cid"><code>view.home.set_fixed</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td></td><td>現在の向きと拡大率をホーム ビューにする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-home-reset"><th scope="row">ホーム ビューをリセット<span class="cid"><code>view.home.reset</code></span></th><td>表示 → ナビゲート （パネルの▼）</td><td></td><td>モデル全体のアイソメ ビューをホーム ビューに戻す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h2 id="menus"><span class="secno">A.10</span> リボンの外のメニュー</h2>
+<p><strong>ファイル</strong>（リボンの左端）と<strong>ヘルプ</strong>（リボンの右端の ? のボタン）などのメニューです。新規・開く・保存はクイック アクセス ツールバーにも並んでいます。</p>
+<h3 id="menu-file">［ファイル］メニュー</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-file-new_assembly"><th scope="row">新規アセンブリ<span class="cid"><code>file.new_assembly</code></span></th><td>メニュー: ファイル</td><td></td><td>新しいアセンブリ ドキュメントを作ります（ルートのアセンブリだけ。パーツは配置して入れます）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-new_drawing"><th scope="row">新規図面<span class="cid"><code>file.new_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>ドキュメントに図面（A3 横・JIS の図枠と表題欄）を追加します</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-print"><th scope="row">印刷<span class="cid"><code>drawing.print</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>シートを印刷します（実寸、または用紙に合わせます）</td><td>図面</td></tr>
+<tr id="cmd-file-new_drawing_from_template"><th scope="row">テンプレートから新規図面<span class="cid"><code>file.new_drawing_from_template</code></span></th><td>メニュー: ファイル</td><td></td><td>テンプレート（JIS・ISO・A3・A4・自分のテンプレート）から図面を作ります</td><td>パーツ・図面</td></tr>
+<tr id="cmd-file-externalize_drawing"><th scope="row">図面を外部化<span class="cid"><code>file.externalize_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>図面を部品の隣の別のファイルに移します。先に図面のタブを開いてください（またはブラウザで図面を選んでください）</td><td>パーツ・図面</td></tr>
+<tr id="cmd-file-new"><th scope="row">新規<span class="cid"><code>file.new</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>新しいドキュメントを作る</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-open"><th scope="row">開く<span class="cid"><code>file.open</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>ドキュメントを開きます（STEP、IGES、BREP、STL、OBJ、PLY、3MF のファイルは新しいドキュメントにインポートされます）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-close"><th scope="row">閉じる<span class="cid"><code>file.close</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>作業中のドキュメントを閉じる</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-save"><th scope="row">保存<span class="cid"><code>file.save</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>作業中のドキュメントを保存する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-save_as"><th scope="row">名前を付けて保存<span class="cid"><code>file.save_as</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>作業中のドキュメントを別の名前で保存する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-save_copy"><th scope="row">コピーを保存<span class="cid"><code>file.save_copy</code></span></th><td>メニュー: ファイル</td><td></td><td>アクティブなドキュメントのコピーを保存します（ドキュメントの保存先は変わりません）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-quit"><th scope="row">終了<span class="cid"><code>app.quit</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>EMRM-CAD を終了する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-new_from_template"><th scope="row">テンプレートから新規作成<span class="cid"><code>file.new_from_template</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>テンプレートから新しいドキュメントを作成します（標準（mm）、標準（in）、または自分で作ったテンプレート）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-save_template"><th scope="row">テンプレートとして保存<span class="cid"><code>file.save_template</code></span></th><td>メニュー: ファイル</td><td></td><td>作業中のドキュメントを、新しいドキュメントのテンプレートとして保存します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="menu-help">［ヘルプ］メニュー</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-app-notifications"><th scope="row">通知<span class="cid"><code>app.notifications</code></span></th><td>メニュー: ヘルプ</td><td></td><td>最近の通知を表示する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-about"><th scope="row">EMRM-CAD について<span class="cid"><code>app.about</code></span></th><td>メニュー: ヘルプ</td><td></td><td>版・ライセンス・第三者のソフトウェアの告知</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-command_palette"><th scope="row">コマンド検索<span class="cid"><code>app.command_palette</code></span></th><td>メニュー: ヘルプ</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>すべてのコマンドを名前・識別子・場所で検索し、1 つを実行します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-help"><th scope="row">ヘルプ<span class="cid"><code>app.help</code></span></th><td>メニュー: ヘルプ</td><td><kbd>F1</kbd></td><td>マウス ポインタの下にあるコマンドのヘルプを表示します。または、すべてのコマンドを検索します</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-app-user_manual"><th scope="row">ユーザーマニュアル<span class="cid"><code>app.user_manual</code></span></th><td>メニュー: ヘルプ</td><td></td><td>ユーザーマニュアル（HTML）を既定のブラウザで開きます</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="menu-edit">［編集］メニュー</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-edit-undo"><th scope="row">元に戻す<span class="cid"><code>edit.undo</code></span></th><td>メニュー: 編集</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>最後の変更を元に戻す</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-edit-redo"><th scope="row">やり直し<span class="cid"><code>edit.redo</code></span></th><td>メニュー: 編集</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>元に戻した変更をやり直す</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-edit-clear_selection"><th scope="row">選択を解除<span class="cid"><code>edit.clear_selection</code></span></th><td>メニュー: 編集</td><td></td><td>すべての選択を解除する</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+</tbody>
+</table></div>
+<h3 id="menu-view">［表示］メニュー</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-filter-face"><th scope="row">面を選択<span class="cid"><code>view.filter.face</code></span></th><td>メニュー: 表示 → 選択フィルタ</td><td></td><td>3D ビューでこの種類の要素を選べるようにする・選べなくする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-filter-edge"><th scope="row">エッジを選択<span class="cid"><code>view.filter.edge</code></span></th><td>メニュー: 表示 → 選択フィルタ</td><td></td><td>3D ビューでこの種類の要素を選べるようにする・選べなくする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-select_vertices"><th scope="row">頂点を選択<span class="cid"><code>view.select_vertices</code></span></th><td>メニュー: 表示 → 選択フィルタ</td><td></td><td>3D ビューでこの種類の要素を選べるようにする・選べなくする</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h2 id="context"><span class="secno">A.11</span> 右クリックのメニューだけのコマンド</h2>
+<p>面・エッジ・スケッチの要素・ブラウザの行などを右クリックしたときと、ツールを使っている間の右クリックのメニューにあるコマンドです。</p>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-place_done"><th scope="row">完了<span class="cid"><code>asm.place_done</code></span></th><td>［配置］の間の右クリックのメニュー</td><td></td><td>コンポーネントの配置を終了します（Esc と同じ）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-position_done"><th scope="row">完了<span class="cid"><code>asm.position_done</code></span></th><td>［自由移動］・［回転］の間の右クリックのメニュー</td><td></td><td>［自由移動］・［回転］を終了します（Enter と同じ）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-copy_components"><th scope="row">コピー<span class="cid"><code>asm.copy_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>選んだコンポーネントをクリップボードにコピーします</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-paste_components"><th scope="row">貼り付け<span class="cid"><code>asm.paste_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>クリップボードのコンポーネントの写しを配置します。置く位置をクリックします</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-suppress_element"><th scope="row">要素を抑制<span class="cid"><code>asm.suppress_element</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのこの要素を外します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-unsuppress_element"><th scope="row">要素の抑制を解除<span class="cid"><code>asm.unsuppress_element</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのこの要素を戻します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-make_independent"><th scope="row">独立<span class="cid"><code>asm.make_independent</code></span></th><td>右クリックのメニュー</td><td></td><td>この要素を同じ位置の普通のコンポーネントにします。パターンの要素は抑制のまま残ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-ground"><th scope="row">固定<span class="cid"><code>asm.ground</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコンポーネントをその位置に固定します（ドラッグできなくなります）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-unground"><th scope="row">固定を解除<span class="cid"><code>asm.unground</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ固定コンポーネントをまた動かせるようにします</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-suppress"><th scope="row">コンポーネントを抑制<span class="cid"><code>asm.suppress</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコンポーネントをアセンブリから外します（ドキュメントには残ります）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-unsuppress"><th scope="row">コンポーネントの抑制を解除<span class="cid"><code>asm.unsuppress</code></span></th><td>右クリックのメニュー</td><td></td><td>抑制したコンポーネントを戻します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-rename_component"><th scope="row">コンポーネントの名前を変更<span class="cid"><code>asm.rename_component</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコンポーネントの名前を変えます（ブラウザで F2 を押すと、その場で変えられます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete"><th scope="row">コンポーネントを削除<span class="cid"><code>asm.delete</code></span></th><td>右クリックのメニュー</td><td><kbd>Del</kbd></td><td>選んだコンポーネントをアセンブリから削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-open_part"><th scope="row">開く<span class="cid"><code>asm.open_part</code></span></th><td>右クリックのメニュー</td><td></td><td>部品・サブアセンブリを専用のタブで表示します</td><td>パーツ・アセンブリ</td></tr>
+<tr id="cmd-asm-edit_constraint"><th scope="row">拘束を編集<span class="cid"><code>asm.edit_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束の部品とオフセット・角度を変更します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-suppress_constraint"><th scope="row">拘束を抑制<span class="cid"><code>asm.suppress_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を解から外します（部品はまた動けるようになります）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-unsuppress_constraint"><th scope="row">拘束の抑制を解除<span class="cid"><code>asm.unsuppress_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束をまた解に使います</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_constraint"><th scope="row">拘束を削除<span class="cid"><code>asm.delete_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_joint"><th scope="row">ジョイントを編集<span class="cid"><code>asm.edit_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントの原点・設定・制限を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-suppress_joint"><th scope="row">ジョイントを抑制<span class="cid"><code>asm.suppress_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントを解から外します（部品はまた動けるようになります）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-unsuppress_joint"><th scope="row">ジョイントの抑制を解除<span class="cid"><code>asm.unsuppress_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントをまた解に使います</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_joint"><th scope="row">ジョイントを削除<span class="cid"><code>asm.delete_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントを削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_connector"><th scope="row">コネクタを編集<span class="cid"><code>asm.edit_connector</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコネクタの面・反転・回転・オフセットを変更します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_connector"><th scope="row">コネクタを削除<span class="cid"><code>asm.delete_connector</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコネクタを削除します（それを使う拘束は参照が切れた状態で残ります）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-flip_constraint"><th scope="row">解の切替<span class="cid"><code>asm.flip_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を別の解に切り替えます（メイトとフラッシュ、反対と位置揃え、外側と内側、角度の解）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-rename_constraint"><th scope="row">名前の変更<span class="cid"><code>asm.rename_constraint</code></span></th><td>右クリックのメニュー</td><td><kbd>F2</kbd></td><td>選んだ拘束またはコネクタの名前を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_pattern"><th scope="row">パターンを編集<span class="cid"><code>asm.edit_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのコンポーネント・方向・個数・間隔を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_pattern"><th scope="row">パターンを削除<span class="cid"><code>asm.delete_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンを削除します。元のコンポーネント（シード）は残ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-drawing-create_view"><th scope="row">図面を作成<span class="cid"><code>drawing.create_view</code></span></th><td>右クリックのメニュー</td><td></td><td>この部品の図面を作成します（表題欄に部品のプロパティが入ります）</td><td>パーツ</td></tr>
+<tr id="cmd-drawing-open"><th scope="row">図面を開く<span class="cid"><code>drawing.open</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を専用のタブで表示します</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-delete"><th scope="row">図面を削除<span class="cid"><code>drawing.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>図面とそのシートを削除します（部品は残ります）</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-view-crop-remove"><th scope="row">クロップを外す<span class="cid"><code>drawing.view.crop.remove</code></span></th><td>右クリックのメニュー</td><td></td><td>ビュー全体をもう一度見せます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-edit"><th scope="row">ビューを編集<span class="cid"><code>drawing.view.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューの尺度・向き・スタイル・パーツを変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-delete"><th scope="row">ビューを削除<span class="cid"><code>drawing.view.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューとそれに従属するビューを削除します</td><td>図面</td></tr>
+<tr id="cmd-drawing-annot-edit"><th scope="row">寸法を編集<span class="cid"><code>drawing.annot.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>寸法の種類・文字・前後の文字を変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-annot-repair"><th scope="row">参照を修復<span class="cid"><code>drawing.annot.repair</code></span></th><td>右クリックのメニュー</td><td></td><td>注記が付いていた線を選び直します（参照が無くなったとき）</td><td>図面</td></tr>
+<tr id="cmd-drawing-annot-delete"><th scope="row">注記を削除<span class="cid"><code>drawing.annot.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>寸法・中心マーク・中心線を削除します</td><td>図面</td></tr>
+<tr id="cmd-drawing-sketch-edit"><th scope="row">スケッチを編集<span class="cid"><code>drawing.sketch.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>スケッチの作図ツールでスケッチを編集します</td><td>図面</td></tr>
+<tr id="cmd-drawing-sketch-toggle_visible"><th scope="row">表示／非表示<span class="cid"><code>drawing.sketch.toggle_visible</code></span></th><td>右クリックのメニュー</td><td></td><td>スケッチを表示・非表示にします（図面には残ります）</td><td>図面</td></tr>
+<tr id="cmd-drawing-sketch-delete"><th scope="row">スケッチを削除<span class="cid"><code>drawing.sketch.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>スケッチを削除します</td><td>図面</td></tr>
+<tr id="cmd-drawing-breakout-edit"><th scope="row">部分断面を編集<span class="cid"><code>drawing.breakout.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>部分断面のプロファイルと深さを変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-breakout-delete"><th scope="row">部分断面を削除<span class="cid"><code>drawing.breakout.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>部分断面を削除します（ビューは元の形に戻ります）</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-hide"><th scope="row">エッジを非表示<span class="cid"><code>drawing.edge.hide</code></span></th><td>右クリックのメニュー</td><td></td><td>このエッジをビューに描かないようにします（部品は変わりません）</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-line-visible"><th scope="row">外形線で描く<span class="cid"><code>drawing.edge.line.visible</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを太い実線で描きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-line-hidden"><th scope="row">かくれ線で描く<span class="cid"><code>drawing.edge.line.hidden</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを細い破線で描きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-line-tangent"><th scope="row">細い実線で描く<span class="cid"><code>drawing.edge.line.tangent</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを細い実線で描きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-line-center"><th scope="row">中心線で描く<span class="cid"><code>drawing.edge.line.center</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを中心線で描きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge-reset"><th scope="row">エッジの表示を戻す<span class="cid"><code>drawing.edge.reset</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを規格どおりに描き直します</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-edges-restore"><th scope="row">すべてのエッジを戻す<span class="cid"><code>drawing.view.edges.restore</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューのすべてのエッジを規格どおりに描き直します</td><td>図面</td></tr>
+<tr id="cmd-drawing-edge_override-delete"><th scope="row">エッジの表示設定を削除<span class="cid"><code>drawing.edge_override.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>エッジを規格どおりに描き直します</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-break-edit"><th scope="row">破断を編集<span class="cid"><code>drawing.view.break.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>破断の位置・隙間・記号を変えます。破断を外すこともできます</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-break-remove"><th scope="row">破断を外す<span class="cid"><code>drawing.view.break.remove</code></span></th><td>右クリックのメニュー</td><td></td><td>ビュー全体をもう一度見せます</td><td>図面</td></tr>
+<tr id="cmd-drawing-hole_note-edit"><th scope="row">穴注記を編集<span class="cid"><code>drawing.hole_note.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>穴注記の書式・文字・桁数を変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-hole_table-edit"><th scope="row">穴テーブルを編集<span class="cid"><code>drawing.hole_table.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>穴テーブルの列・穴・タグを変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-note-edit"><th scope="row">テキスト・記号を編集<span class="cid"><code>drawing.note.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>テキスト・引出線・記号の文字や値を変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-note-repair"><th scope="row">付く先を付け直し<span class="cid"><code>drawing.note.repair</code></span></th><td>右クリックのメニュー</td><td></td><td>付かなくなったテキスト・記号の付く辺または寸法を選び直します</td><td>図面</td></tr>
+<tr id="cmd-drawing-view-move_to_sheet"><th scope="row">シートへ移動<span class="cid"><code>drawing.view.move_to_sheet</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューと、それに従属するビュー・注記を別のシートへ移します</td><td>図面</td></tr>
+<tr id="cmd-drawing-reference-load"><th scope="row">参照先を読み込む<span class="cid"><code>drawing.reference.load</code></span></th><td>右クリックのメニュー</td><td></td><td>参照先の部品のファイルを読み、部品が変わったかを確かめます。図面は、開いただけでは他のファイルを読みません</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-externalize"><th scope="row">図面を外部化<span class="cid"><code>drawing.externalize</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を部品の隣の別のファイルに移します。図面は部品のファイルを相対パスで参照します</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-reference-update"><th scope="row">更新<span class="cid"><code>drawing.reference.update</code></span></th><td>右クリックのメニュー</td><td></td><td>参照している部品の今の版を図面に表示します</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-reference-repair"><th scope="row">ファイルを選び直す<span class="cid"><code>drawing.reference.repair</code></span></th><td>右クリックのメニュー</td><td></td><td>部品のファイルを選び直します（移動した・名前を変えたとき）</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-reference-open"><th scope="row">モデルを開く<span class="cid"><code>drawing.reference.open</code></span></th><td>右クリックのメニュー</td><td></td><td>参照している部品のファイルを開きます</td><td>パーツ・図面</td></tr>
+<tr id="cmd-feature-edit_owner"><th scope="row">フィーチャの編集<span class="cid"><code>feature.edit_owner</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ面・エッジを作ったフィーチャを編集する</td><td>パーツ</td></tr>
+<tr id="cmd-sketch-edit_owner"><th scope="row">スケッチを編集<span class="cid"><code>sketch.edit_owner</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ面・エッジを作ったフィーチャのスケッチを編集する</td><td>パーツ</td></tr>
+<tr id="cmd-edit-rename_folder"><th scope="row">フォルダの名前を変更<span class="cid"><code>edit.rename_folder</code></span></th><td>右クリックのメニュー</td><td></td><td>フォルダの名前を変更します</td><td>パーツ</td></tr>
+<tr id="cmd-edit-ungroup_folder"><th scope="row">フォルダを解除<span class="cid"><code>edit.ungroup_folder</code></span></th><td>右クリックのメニュー</td><td></td><td>フィーチャをフォルダから出して、フォルダを削除します</td><td>パーツ</td></tr>
+<tr id="cmd-edit-rename_body"><th scope="row">ボディの名前を変更<span class="cid"><code>edit.rename_body</code></span></th><td>右クリックのメニュー</td><td></td><td>選択したボディの名前を変更します（ブラウザで F2。そこで空にすると既定の名前に戻ります）</td><td>パーツ</td></tr>
+<tr id="cmd-inspect-delete_measure"><th scope="row">計測を削除<span class="cid"><code>inspect.delete_measure</code></span></th><td>右クリックのメニュー</td><td></td><td>選択した残した計測を削除します</td><td>パーツ</td></tr>
+<tr id="cmd-sketch-new_on_selection"><th scope="row">新しいスケッチ<span class="cid"><code>sketch.new_on_selection</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ平面か平らな面の上でスケッチを始める</td><td>パーツ</td></tr>
+<tr id="cmd-sketch-edit"><th scope="row">スケッチを編集<span class="cid"><code>sketch.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだスケッチを編集する</td><td>パーツ</td></tr>
+<tr id="cmd-sketch-release_offset"><th scope="row">オフセットを普通の形にする<span class="cid"><code>sketch.release_offset</code></span></th><td>右クリックのメニュー</td><td></td><td>以前の版でできた、選んだオフセットを、普通のスケッチの形とオフセット拘束に変える（形は変わらない）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-reattach_selected"><th scope="row">投影ジオメトリの参照を付け直す<span class="cid"><code>sketch.reattach_selected</code></span></th><td>右クリックのメニュー</td><td></td><td>元を失った投影ジオメトリを選び、新しい元に付け直す</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-coincident"><th scope="row">一致<span class="cid"><code>sketch.relation.coincident</code></span></th><td>右クリックのメニュー</td><td></td><td>2 点を一致させる（スケッチ原点にも）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-point_on_object"><th scope="row">点を要素上に<span class="cid"><code>sketch.relation.point_on_object</code></span></th><td>右クリックのメニュー</td><td></td><td>点を線・円・円弧・スケッチの軸の上に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-collinear"><th scope="row">同一直線上<span class="cid"><code>sketch.relation.collinear</code></span></th><td>右クリックのメニュー</td><td></td><td>2 本の線を同一直線上に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-horizontal"><th scope="row">水平<span class="cid"><code>sketch.relation.horizontal</code></span></th><td>右クリックのメニュー</td><td></td><td>線か 2 点を水平にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-vertical"><th scope="row">垂直<span class="cid"><code>sketch.relation.vertical</code></span></th><td>右クリックのメニュー</td><td></td><td>線か 2 点を垂直にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-parallel"><th scope="row">平行<span class="cid"><code>sketch.relation.parallel</code></span></th><td>右クリックのメニュー</td><td></td><td>2 本の線を平行にする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-perpendicular"><th scope="row">直交<span class="cid"><code>sketch.relation.perpendicular</code></span></th><td>右クリックのメニュー</td><td></td><td>2 本の線を直交させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-tangent"><th scope="row">正接<span class="cid"><code>sketch.relation.tangent</code></span></th><td>右クリックのメニュー</td><td></td><td>線と円・円弧、または 2 つの円・円弧を接させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-concentric"><th scope="row">同心円<span class="cid"><code>sketch.relation.concentric</code></span></th><td>右クリックのメニュー</td><td></td><td>2 つの円・円弧の中心を一致させる</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-equal"><th scope="row">等しい<span class="cid"><code>sketch.relation.equal</code></span></th><td>右クリックのメニュー</td><td></td><td>2 本の線の長さ、または 2 つの円・円弧の半径を等しくする</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-midpoint"><th scope="row">中点<span class="cid"><code>sketch.relation.midpoint</code></span></th><td>右クリックのメニュー</td><td></td><td>点を線か円弧の中点に置く</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-symmetric"><th scope="row">対称<span class="cid"><code>sketch.relation.symmetric</code></span></th><td>右クリックのメニュー</td><td></td><td>2 つの点・線・円・円弧を、ある線に対して対称にする（線は最後に選ぶ）</td><td>スケッチ</td></tr>
+<tr id="cmd-sketch-relation-fix"><th scope="row">固定<span class="cid"><code>sketch.relation.fix</code></span></th><td>右クリックのメニュー</td><td></td><td>点か要素を今の位置に固定する</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h2 id="keys-only"><span class="secno">A.12</span> キーとコマンド検索だけのコマンド</h2>
+<p>ボタンもメニューも無く、キー、クイック アクセス ツールバー、またはコマンド検索（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）から使うコマンドです。</p>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-view-rotate-left-big"><th scope="row">左へオービット<span class="cid"><code>view.rotate.left.big</code></span></th><td>キーかコマンド検索から</td><td><kbd>Shift</kbd>+<kbd>Left</kbd></td><td>画面の軸のまわりにビューを 90° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-right-big"><th scope="row">右へオービット<span class="cid"><code>view.rotate.right.big</code></span></th><td>キーかコマンド検索から</td><td><kbd>Shift</kbd>+<kbd>Right</kbd></td><td>画面の軸のまわりにビューを 90° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-up-big"><th scope="row">上へオービット<span class="cid"><code>view.rotate.up.big</code></span></th><td>キーかコマンド検索から</td><td><kbd>Shift</kbd>+<kbd>Up</kbd></td><td>画面の軸のまわりにビューを 90° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-down-big"><th scope="row">下へオービット<span class="cid"><code>view.rotate.down.big</code></span></th><td>キーかコマンド検索から</td><td><kbd>Shift</kbd>+<kbd>Down</kbd></td><td>画面の軸のまわりにビューを 90° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-left-fine"><th scope="row">左へオービット<span class="cid"><code>view.rotate.left.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Left</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-right-fine"><th scope="row">右へオービット<span class="cid"><code>view.rotate.right.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Right</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-up-fine"><th scope="row">上へオービット<span class="cid"><code>view.rotate.up.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Up</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-view-rotate-down-fine"><th scope="row">下へオービット<span class="cid"><code>view.rotate.down.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Down</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-engine-cancel"><th scope="row">再計算を中断<span class="cid"><code>engine.cancel</code></span></th><td>キーかコマンド検索から</td><td></td><td>実行中の計算を停止します。モデルは元のままです</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-qat-material"><th scope="row">材料<span class="cid"><code>qat.material</code></span></th><td>キーかコマンド検索から</td><td></td><td>パーツか選択したボディに材料を割り当てます</td><td>パーツ</td></tr>
+<tr id="cmd-qat-appearance"><th scope="row">外観<span class="cid"><code>qat.appearance</code></span></th><td>キーかコマンド検索から</td><td></td><td>選択した面かボディの色と透明度を上書きします</td><td>パーツ</td></tr>
+</tbody>
+</table></div>
+</article>
+<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="20_troubleshooting.html"><span class="dir">前の章</span>第 20 章 困ったとき</a><a class="next" rel="next" href="appendix_b_shortcuts.html"><span class="dir">次の章</span>付録 B ショートカット一覧</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>
