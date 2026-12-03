@@ -140,6 +140,7 @@
 <li><a href="#drawing-standard"><span class="secno">14.21</span> 製図の規格と投影法（JIS・ISO）</a></li>
 <li><a href="#line-table"><span class="secno">14.22</span> 線と画層の表を編集する</a></li>
 <li><a href="#revision-table"><span class="secno">14.23</span> 改訂表</a></li>
+<li class="sub"><a href="#revision-tag">改訂タグ</a></li>
 <li><a href="#zones"><span class="secno">14.24</span> 区域記号と比較目盛</a></li>
 <li><a href="#import-dxf"><span class="secno">14.25</span> DXF を取り込む</a></li>
 <li><a href="#export-print"><span class="secno">14.26</span> 書き出しと印刷</a></li>
@@ -218,8 +219,8 @@
 <h3 id="edit-sheet">シートを編集する</h3>
 <ol class="steps">
   <li><p>図面のタブで、リボンの<span class="ui">［ビューを配置］</span>タブ →<span class="ui">［シート］</span>パネル →<span class="ui">［シートを編集］</span>を押します。図面の背景やブラウザのシートの右クリックからも開けます。</p></li>
-  <li><p>ダイアログで、<span class="ui">［サイズ］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>・<span class="ui">［日付］</span>・<span class="ui">［表題欄の部品］</span>・<span class="ui">［名前］</span>を変えます。<span class="ui">［表題欄を表示］</span>を外すと、表題欄を描きません。</p>
-    <figure id="fig-14_sheet_dialog"><a class="zoom" href="images/14_sheet_dialog.png"><img src="images/14_sheet_dialog.png" alt="［シートを編集］のダイアログ。サイズの選択肢は規格の用紙（A0〜A4）です。" width="209" height="337" loading="lazy"></a><figcaption><span class="figno">図 14-6</span> <span class="ui">［シートを編集］</span>のダイアログ。サイズの選択肢は規格の用紙（A0〜A4）です。</figcaption></figure></li>
+  <li><p>ダイアログで、<span class="ui">［サイズ］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>・<span class="ui">［日付］</span>・<span class="ui">［表題欄のモデル］</span>・<span class="ui">［名前］</span>を変えます。<span class="ui">［表題欄を表示］</span>を外すと、表題欄を描きません。</p>
+    <figure id="fig-14_sheet_dialog"><a class="zoom" href="images/14_sheet_dialog.png"><img src="images/14_sheet_dialog.png" alt="［シートを編集］のダイアログ。サイズの選択肢は規格の用紙（A0〜A4）です。" width="213" height="337" loading="lazy"></a><figcaption><span class="figno">図 14-6</span> <span class="ui">［シートを編集］</span>のダイアログ。サイズの選択肢は規格の用紙（A0〜A4）です。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>を押します。変えた欄だけが 1 つの Undo の項目になり、図面がすぐに描き直されます。</p></li>
 </ol>
 <p>用紙の大きさを変えると、輪郭線・中心マーク・表題欄が新しい用紙に合わせて動きます（A4・A3 は輪郭が用紙の端から 10 mm）。</p>
@@ -234,7 +235,7 @@
 <ol class="steps">
   <li><p>図面のタブで、リボンの<span class="ui">［ビューを配置］</span>タブ →<span class="ui">［作成］</span>パネル →<span class="ui">［ベース］</span>を押します。<span class="ui">［図面ビュー］</span>のダイアログが開き、用紙の上でカーソルにビューのプレビューが付いて動きます。</p>
     <figure id="fig-14_base_dialog"><a class="zoom" href="images/14_base_dialog.png"><img src="images/14_base_dialog.png" alt="［図面ビュー］のダイアログ。ベース ビューを置くまで［OK］は押せません。" width="295" height="272" loading="lazy"></a><figcaption><span class="figno">図 14-7</span> <span class="ui">［図面ビュー］</span>のダイアログ。ベース ビューを置くまで<span class="ui">［OK］</span>は押せません。</figcaption></figure></li>
-  <li><p>ダイアログで、<span class="ui">［パーツ］</span>・<span class="ui">［構成］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>・<span class="ui">［スタイル］</span>を決めます。値を変えると、プレビューもすぐに変わります。</p></li>
+  <li><p>ダイアログで、<span class="ui">［モデル］</span>（図面にする部品。アセンブリも選べます）・<span class="ui">［構成］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>・<span class="ui">［スタイル］</span>を決めます。値を変えると、プレビューもすぐに変わります。</p></li>
   <li><p>用紙をクリックして、ベース ビューを置きます。</p>
     <figure id="fig-14_place_base"><a class="zoom" href="images/14_place_base.png"><img src="images/14_place_base.png" alt="カーソルに付いてきたベース ビュー（正面図）のプレビュー。薄く表示されます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 14-8</span> カーソルに付いてきたベース ビュー（正面図）のプレビュー。薄く表示されます。</figcaption></figure></li>
   <li><p>ベース ビューを置いたら、そのまわりにカーソルを動かします。カーソルの位置に、投影ビューのプレビューが出ます。クリックすると置けます。何枚でも置けます。</p>
@@ -255,7 +256,7 @@
     <tr><th scope="row">枠の中</th><td>置けません（プレビューは出ません）</td></tr>
   </tbody>
 </table></div>
-<p>投影ビューの<span class="ui">［パーツ］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>は、親のビューから決まります（ベース ビューを替えると、投影ビューもついてきます）。親のビューとはぶつからないよう、規格の間隔（10 mm）をあけて置かれます。</p>
+<p>投影ビューの<span class="ui">［モデル］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>は、親のビューから決まります（ベース ビューを替えると、投影ビューもついてきます）。親のビューとはぶつからないよう、規格の間隔（10 mm）をあけて置かれます。</p>
 <p>置いたビューは、ブラウザのシートの下に並びます（投影ビューは親のビューの下）。ステータスバーには、ビューの動かし方の案内が出ます（図面のタブに替えた直後から。パートのタブに戻ると、パートの案内に戻ります）。案内が長くて切れるときは、文にカーソルを置くと全文がヒントに出ます。図面で選んだビュー・注記・スケッチは、ステータスバーの<span class="ui">［選択］</span>の数に数えられ、<span class="ui">［選択を解除］</span>で外せます。</p>
 <figure id="fig-14_views_window"><a class="zoom" href="images/14_views_window.png"><img src="images/14_views_window.png" alt="ビューを置いた図面のウィンドウ。ブラウザの［シート:1］の下に、ビューが並びます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 14-11</span> ビューを置いた図面のウィンドウ。ブラウザの<span class="ui">［シート:1］</span>の下に、ビューが並びます。</figcaption></figure>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p><span class="ui">［図面ビュー］</span>のダイアログと、置いたあとにそのまま投影ビューを置く流れは Inventor と同じです。<span class="ui">［シェーディング］</span>のスタイルは<a href="#shaded-view">シェーディング図</a>、補助ビューは<a href="#auxiliary-view">補助投影図</a>、破断は<a href="#break-view">破断図</a>、断面図・詳細図はそれぞれの節で説明します。</p></aside>
@@ -291,7 +292,7 @@
   <li><p>ビューをダブルクリックするか、右クリックして<span class="ui">［ビューを編集］</span>を押すと、<span class="ui">［図面ビュー］</span>のダイアログが開きます。ブラウザのビューの行のダブルクリックでも開きます。変えた欄だけが、1 つの Undo の項目になります。</p>
     <figure id="fig-14_view_edit_dialog"><a class="zoom" href="images/14_view_edit_dialog.png"><img src="images/14_view_edit_dialog.png" alt="ビューの編集。ここでは尺度を 1:2 に変えています。" width="295" height="272" loading="lazy"></a><figcaption><span class="figno">図 14-12</span> ビューの編集。ここでは尺度を <code>1:2</code> に変えています。</figcaption></figure></li>
   <li><p>ベース ビューの<span class="ui">［尺度］</span>を変えると、投影ビューの尺度も同じになり、投影ビューの位置は親からの距離を尺度の比で縮めて（広げて）追従します（ビューが重ならないように）。</p></li>
-  <li><p>投影ビューを編集するときは、<span class="ui">［パーツ］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>は変えられません（親から決まります）。<span class="ui">［スタイル］</span>・<span class="ui">［接線エッジを表示］</span>・<span class="ui">［ビュー ラベルを表示］</span>だけ変えられます。</p></li>
+  <li><p>投影ビューを編集するときは、<span class="ui">［モデル］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>は変えられません（親から決まります）。<span class="ui">［スタイル］</span>・<span class="ui">［接線エッジを表示］</span>・<span class="ui">［ビュー ラベルを表示］</span>だけ変えられます。</p></li>
   <li><p>ビューの右クリックのメニューには、<span class="ui">［ビューを編集］</span>・<span class="ui">［投影］</span>・<span class="ui">［ビューを削除］</span>があります。<span class="ui">［投影］</span>は、そのビューを親にして投影ビューを置きます。</p>
     <figure id="fig-14_view_menu"><a class="zoom" href="images/14_view_menu.png"><img src="images/14_view_menu.png" alt="ビューの右クリックのメニュー。" width="188" height="400" loading="lazy"></a><figcaption><span class="figno">図 14-13</span> ビューの右クリックのメニュー。</figcaption></figure></li>
   <li><p>ビューを選んで <kbd>Delete</kbd> を押すか、<span class="ui">［ビューを削除］</span>を押すと、ビューと、それに従属する投影ビューが消えます。Undo で戻せます。</p></li>
@@ -316,6 +317,7 @@
   <li><p>ファイルの中の保存した線が壊れていても、ドキュメントは開けます（その分だけ計算し直します）。</p></li>
   <li><p>入れたくないときは、<span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページで<span class="ui">［図面のビューをドキュメントに保存］</span>を外します。大きさの上限（既定 64 MB）を超えた分は入れません。</p></li>
 </ul>
+<p>アセンブリ（とサブアセンブリ）も、ビューの元にできます。アセンブリのタブから<span class="ui">［新規図面］</span>で作ると、元にそのアセンブリが選ばれ、全部のコンポーネントを 1 つの図に描きます。作り方は<a href="19_assembly.html#assembly-drawing">第 19 章の組立図</a>にあります。</p>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/plate_with_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
   <p>題材を開き、<span class="ui">［新規図面］</span>で図面を作ります。<span class="ui">［ベース］</span>を押し、用紙の左下をクリックして正面図を置きます。続けて、正面図の上・右・右上にカーソルを動かしてクリックし、右クリックの<span class="ui">［作成］</span>を押します。パートのタブで穴の数や板の厚みを変えて、図面のビューがついてくることを確かめます。</p>
 </aside>
@@ -364,6 +366,8 @@
 </ul>
 <p>付いた点が部品から無くなったとき（穴を消したなど）は、記録した位置のままで切り、ブラウザの<span class="ui">［断面図］</span>の行に<strong>警告の印</strong>（△）が付きます。カーソルを重ねると「断面線の点 2 がパーツ上に見つからないため、記録した位置を使っています」と出ます。黙って別の点に付くことはありません。同じ平面に、別々の位置に付いた点があるときは、先の点を使い、後の点は無視します（その旨も警告に出ます）。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>断面にしないボディ・ハッチングを上書きしたボディは、部品を直してボディの番号が変わっても（スケッチの領域を外したなど）、選んだボディについていきます。そのボディが無くなったとき・どのボディか決められないときは、別のボディに付けず、警告が出ます（断面にしないボディはほかのボディと同じに切り、ハッチングは既定に戻ります）。</p></aside>
+
+<p>アセンブリの断面図では、ボルト・ナット・座金のように切らない部品は、ボディでなく<strong>コンポーネント</strong>の単位で選びます。<span class="ui">［断面にしない］</span>の欄が<span class="ui">［断面にしないコンポーネント］</span>の一覧になり、軸などは<code>no_section</code>の印で初めから切らない部品にできます。詳しくは<a href="19_assembly.html#asmdwg-section">第 19 章の組立図</a>にあります。</p>
 
 <h3 id="section-kinds">階段断面・位置合わせ・片側断面</h3>
 <ul>
@@ -935,7 +939,7 @@
 <p><strong>図面のテンプレート</strong>は、シート（用紙・向き・尺度・区域記号など）・製図の規格・投影法・線と画層の表・改訂表の設定をまとめたものです。ビュー・注記・改訂の行は入りません。</p>
 <ol class="steps">
   <li><p><span class="ui">［ファイル］</span>のメニュー →<span class="ui">［テンプレートから新規図面］</span>を押します（どのタブからでも開きます）。</p></li>
-  <li><p>一覧から、テンプレートを選びます。<span class="ui">［名前］</span>・<span class="ui">［表題欄の部品］</span>（図面にする部品）を決めて、<span class="ui">［作成］</span>を押します。</p>
+  <li><p>一覧から、テンプレートを選びます。<span class="ui">［名前］</span>・<span class="ui">［表題欄のモデル］</span>（図面にする部品・アセンブリ）を決めて、<span class="ui">［作成］</span>を押します。</p>
     <figure id="fig-14_new_from_template"><a class="zoom" href="images/14_new_from_template.png"><img src="images/14_new_from_template.png" alt="［テンプレートから新規図面］のダイアログ。組み込みのテンプレート（JIS → ISO の順）に、自分で保存したテンプレート（［自分のテンプレート］と表示）が続きます。最初に［A3 横・JIS（第三角法）］が選ばれています。" width="460" height="420" loading="lazy"></a><figcaption><span class="figno">図 14-68</span> <span class="ui">［テンプレートから新規図面］</span>のダイアログ。組み込みのテンプレート（JIS → ISO の順）に、自分で保存したテンプレート（<span class="ui">［自分のテンプレート］</span>と表示）が続きます。最初に<span class="ui doc">［A3 横・JIS（第三角法）］</span>が選ばれています。</figcaption></figure></li>
 </ol>
 <p>組み込みのテンプレートは、A3 横・A4 横・A4 縦の JIS（第三角法）、A3 横の区域記号つき JIS、A3 横・A4 横の ISO 128（第一角法）です。図面は、1 つの Undo の項目で作られます。</p>
@@ -979,6 +983,19 @@
   <li><p>全部のシートの表題欄に、最後の行の記号が入ります。改訂表は、選んだ 1 枚のシートだけに描きます。</p></li>
   <li><p>改訂表は、PDF・DXF・SVG・PNG・印刷にも出ます。表は表題欄と同じ線・文字で描き、DXF では<code>BORDER</code>・<code>TEXT</code>の層に入ります。</p></li>
 </ul>
+<h3 id="revision-tag">改訂タグ</h3>
+<p><strong>改訂タグ</strong>は、図面のどこが変わったかを示す三角の印です。三角の中に、改訂表の行の記号が入ります。改訂表の行が 1 つも無いと使えません（先に<span class="ui">［改訂表］</span>で行を足します）。</p>
+<ol class="steps">
+  <li><p>図面のタブで、<span class="ui">［注釈］</span>タブの<span class="ui">［記号］</span>パネルの<span class="ui">［改訂タグ］</span>を押します。</p></li>
+  <li><p>ビューの辺をクリックして、タグを置く所をクリックします（辺から引出線が出ます）。シートの空いた所をクリックしたときは、引出線の無い自由なタグになります。</p></li>
+</ol>
+<figure id="fig-14_revision_tag"><a class="zoom" href="images/14_revision_tag.png"><img src="images/14_revision_tag.png" alt="改訂表の行 C と A のタグ。三角の中に、行の記号が出ます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 14-74</span> 改訂表の行 C と A のタグ。三角の中に、行の記号が出ます。</figcaption></figure>
+<ul>
+  <li><p>タグには、初めは改訂表の最後の行が付きます。ダブルクリックか右クリックの<span class="ui">［改訂タグを編集］</span>のダイアログで、<span class="ui">［改訂］</span>（行の記号の一覧）と<span class="ui">［引出線の端］</span>を替えます。行を消したタグでは、<span class="ui">［改訂］</span>の先頭に「記号（見つかりません）」が出ます（そのまま<span class="ui">［OK］</span>を押しても、ほかの行には付け替わりません）。</p></li>
+  <li><p>改訂表で行の記号を直すと、タグの記号も替わります。行を消すと、タグは赤くなって残り（最後に出ていた記号が見えます）、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻すと元に戻ります。</p></li>
+  <li><p>ドラッグで動かせます。<kbd>Del</kbd>で消します。部品のタブの図面にも置けます。</p></li>
+  <li><p>改訂雲（変えた範囲を囲む雲形）と、改訂表の行の並べ替えは、まだできません。</p></li>
+</ul>
 
 <h2 id="zones"><span class="secno">14.24</span> 区域記号と比較目盛</h2>
 <p>大きな図面で、場所を「B-3」のように言い表せるように、輪郭線の外に<strong>区域記号</strong>（上下に数字、左右に英字。英字は I と O を飛ばします）を描けます。<strong>比較目盛</strong>は、輪郭線の下の辺の外側の中央に置く 100 mm の目盛（10 mm ごとの区切り）で、図面を拡大・縮小して複写したときの倍率を確かめるのに使います。</p>
@@ -986,7 +1003,7 @@
   <li><p><span class="ui">［シートを編集］</span>のダイアログで、<span class="ui">［区域記号］</span>・<span class="ui">［比較目盛］</span>を入れます。</p></li>
   <li><p><span class="ui">［OK］</span>を押します。</p></li>
 </ol>
-<figure id="fig-14_zones"><a class="zoom" href="images/14_zones.png"><img src="images/14_zones.png" alt="区域記号を入れた図面の左上。数字の列と英字の行が、輪郭線の外側に出ます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 14-74</span> 区域記号を入れた図面の左上。数字の列と英字の行が、輪郭線の外側に出ます。</figcaption></figure>
+<figure id="fig-14_zones"><a class="zoom" href="images/14_zones.png"><img src="images/14_zones.png" alt="区域記号を入れた図面の左上。数字の列と英字の行が、輪郭線の外側に出ます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 14-75</span> 区域記号を入れた図面の左上。数字の列と英字の行が、輪郭線の外側に出ます。</figcaption></figure>
 <p>区域の大きさ（既定は 50 mm）・文字の高さ・目盛の長さと区切りは、規格の値です。区域の数は、行と列それぞれ 24 までです。区域記号は、組み込みの「A3 横・JIS・区域記号つき」のテンプレートにも入っています。新しいシートは、最後のシートの設定を引き継ぎます。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p><strong>確かめていない値</strong>: 区域の大きさ 50 mm・文字の高さ 3.5 mm・比較目盛の長さ 100 mm と区切り 10 mm・目盛の位置は、規格の本文を見て確かめたものではありません。</p></aside>
 
@@ -995,7 +1012,7 @@
 <ol class="steps">
   <li><p>取り込む先のシート（またはビュー）を見せて、<span class="ui">［図面の設定］</span>パネル →<span class="ui">［DXF を取り込み］</span>を押します。</p></li>
   <li><p><span class="ui">［ファイル］</span>の<span class="ui">［参照］</span>で DXF を選ぶと、ファイルの中身を調べて、<span class="ui">［取り込む画層］</span>の一覧（画層ごとの図形の数つき）とファイルの単位が出ます。取り込む画層にチェックを付けます（既定は表示されている画層）。</p>
-    <figure id="fig-14_import_dxf_dialog"><a class="zoom" href="images/14_import_dxf_dialog.png"><img src="images/14_import_dxf_dialog.png" alt="［DXF を取り込む］のダイアログ。" width="520" height="560" loading="lazy"></a><figcaption><span class="figno">図 14-75</span> <span class="ui">［DXF を取り込む］</span>のダイアログ。</figcaption></figure></li>
+    <figure id="fig-14_import_dxf_dialog"><a class="zoom" href="images/14_import_dxf_dialog.png"><img src="images/14_import_dxf_dialog.png" alt="［DXF を取り込む］のダイアログ。" width="520" height="560" loading="lazy"></a><figcaption><span class="figno">図 14-76</span> <span class="ui">［DXF を取り込む］</span>のダイアログ。</figcaption></figure></li>
   <li><p>必要なら、<span class="ui">［単位］</span>（<span class="ui">［自動（ファイルの単位）］</span>・ミリメートル・センチメートル・メートル・インチ・フィート）と<span class="ui">［尺度］</span>、<span class="ui">［文字を取り込む］</span>、<span class="ui">［非表示の画層を含める］</span>、<span class="ui">［シートの中央に置く］</span>を決めて、<span class="ui">［インポート］</span>を押します。</p></li>
 </ol>
 <ul>
@@ -1016,7 +1033,7 @@
 <ol class="steps">
   <li><p>図面のタブで、リボンの<span class="ui">［ファイル］</span>のメニュー →<span class="ui">［エクスポート］</span>を押します。</p></li>
   <li><p><span class="ui">［形式］</span>に、図面の形式だけが並びます（<span class="ui">［PDF］</span>・<span class="ui">［DXF］</span>・<span class="ui">［SVG］</span>・<span class="ui">［PNG 画像］</span>。パートのタブでは、STEP などの 3D の形式が並びます）。選んで、<span class="ui">［ファイル］</span>に書き出し先を入れます（<span class="ui">［参照］</span>でも選べます）。</p>
-    <figure id="fig-14_export_dialog"><a class="zoom" href="images/14_export_dialog.png"><img src="images/14_export_dialog.png" alt="図面のタブの［エクスポート］のダイアログ。ファイル名の既定は、ドキュメントと同じ名前です。" width="520" height="187" loading="lazy"></a><figcaption><span class="figno">図 14-76</span> 図面のタブの<span class="ui">［エクスポート］</span>のダイアログ。ファイル名の既定は、ドキュメントと同じ名前です。</figcaption></figure></li>
+    <figure id="fig-14_export_dialog"><a class="zoom" href="images/14_export_dialog.png"><img src="images/14_export_dialog.png" alt="図面のタブの［エクスポート］のダイアログ。ファイル名の既定は、ドキュメントと同じ名前です。" width="520" height="187" loading="lazy"></a><figcaption><span class="figno">図 14-77</span> 図面のタブの<span class="ui">［エクスポート］</span>のダイアログ。ファイル名の既定は、ドキュメントと同じ名前です。</figcaption></figure></li>
   <li><p><span class="ui">［エクスポート］</span>を押します。書き出している間も画面は止まりません。終わると「（ファイル）にエクスポートしました」と知らせが出ます（省いたものがあれば、その数の警告も出ます）。</p></li>
 </ol>
 <p>図面に複数のシートがあるとき、<span class="ui">［オプション］</span>の<span class="ui">［シート］</span>で<span class="ui">［全部のシート］</span>か<span class="ui">［今のシート］</span>を選びます（PDF の既定は全部のシート、ほかの形式は今のシートです）。PDF 以外で全部のシートを選ぶと、シートごとにファイルが分かれ、名前の最後に<code>-1</code>・<code>-2</code>…が付きます（<code>取付けプレート-1.dxf</code> など）。書き出したファイルが複数のときは、書き出したファイルの数を知らせます。書き出すファイルのうち既にあるものは、その数をまとめて<strong>1 回だけ</strong>、置き換えてよいかを尋ねます（<span class="ui">［いいえ］</span>なら何も書かず、ダイアログは開いたままです）。</p>
@@ -1026,7 +1043,7 @@
 <ul>
   <li><p><strong>PDF</strong>は、ベクタで、<strong>シートごとに 1 ページ</strong>です（既定は全部のシート。1 つの PDF に入ります）。ページの用紙は、そのシートと同じ大きさで、A3 横なら 420 × 297 mm です（印刷すると 100 mm が 100 mm になります）。表題欄・寸法の日本語の文字は、BIZ UDゴシックなどのフォントがサブセットで埋め込まれ、PDF ビューアで選んでコピー・検索できます。線の太さは規格の表どおりです。<span class="ui">［シェーディング］</span>のビューがあるときは、画像（300 dpi）が 1 枚入り、線はベクタのままです。</p></li>
   <li><p><strong>DXF</strong>は、手元の CAD（AutoCAD・Jw_cad など）で開くためのファイルです。<span class="ui">［オプション］</span>の<span class="ui">［バージョン］</span>で書き方の版を選びます（既定は <span class="ui">［AutoCAD 2013］</span>）。モデル空間に、用紙の mm の大きさ（1:1）で書きます。</p>
-    <figure id="fig-14_export_dxf"><a class="zoom" href="images/14_export_dxf.png"><img src="images/14_export_dxf.png" alt="［DXF］を選ぶと、［オプション］に［バージョン］が出ます。" width="520" height="215" loading="lazy"></a><figcaption><span class="figno">図 14-77</span> <span class="ui">［DXF］</span>を選ぶと、<span class="ui">［オプション］</span>に<span class="ui">［バージョン］</span>が出ます。</figcaption></figure>
+    <figure id="fig-14_export_dxf"><a class="zoom" href="images/14_export_dxf.png"><img src="images/14_export_dxf.png" alt="［DXF］を選ぶと、［オプション］に［バージョン］が出ます。" width="520" height="215" loading="lazy"></a><figcaption><span class="figno">図 14-78</span> <span class="ui">［DXF］</span>を選ぶと、<span class="ui">［オプション］</span>に<span class="ui">［バージョン］</span>が出ます。</figcaption></figure>
     <div class="table-wrap"><table>
       <tr><th>層</th><th>入るもの</th></tr>
       <tr><td><code>VISIBLE</code></td><td>外形線（太い実線）・接線エッジ・破断線の記号</td></tr>
@@ -1046,7 +1063,7 @@
 <ol class="steps">
   <li><p>図面のタブで、<span class="ui">［ファイル］</span>のメニュー →<span class="ui">［印刷］</span>（<kbd>Ctrl</kbd>+<kbd>P</kbd>）を押します。</p></li>
   <li><p>ダイアログで、<span class="ui">［プリンタ］</span>・<span class="ui">［用紙］</span>・<span class="ui">［向き］</span>・<span class="ui">［部数］</span>・<span class="ui">［尺度］</span>を選びます。用紙の既定はシートと同じ大きさ（A3 のシートなら A3）、向きの既定はシートの向きです。</p>
-    <figure id="fig-14_print_dialog"><a class="zoom" href="images/14_print_dialog.png"><img src="images/14_print_dialog.png" alt="［印刷］のダイアログ。" width="211" height="324" loading="lazy"></a><figcaption><span class="figno">図 14-78</span> <span class="ui">［印刷］</span>のダイアログ。</figcaption></figure></li>
+    <figure id="fig-14_print_dialog"><a class="zoom" href="images/14_print_dialog.png"><img src="images/14_print_dialog.png" alt="［印刷］のダイアログ。" width="211" height="324" loading="lazy"></a><figcaption><span class="figno">図 14-79</span> <span class="ui">［印刷］</span>のダイアログ。</figcaption></figure></li>
   <li><p>図面に複数のシートがあるときは、<span class="ui">［全部のシート］</span>か<span class="ui">［今のシート］</span>を選びます（シートが複数なら、既定は全部のシートです）。全部のシートは、シートごとに 1 ページずつ印刷します。用紙は 1 つなので、<strong>大きさの違うシートを全部印刷するときは、尺度の既定が<span class="ui">［用紙に合わせる］</span></strong>になります（実寸では大きいシートがはみ出します。自分で尺度を選べば、それが使われます）。</p></li>
   <li><p><span class="ui">［印刷］</span>を押します。</p></li>
 </ol>
@@ -1086,7 +1103,7 @@
   <li><p>図面のファイルを<span class="ui">［名前を付けて保存］</span>で別のフォルダに保存すると、部品への相対パスを書き換えます。部品がそのフォルダの下に無いときは保存できません。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>参照先のパスは、図面のファイルのフォルダからの相対パスだけです。ネットワークのパス（<code>\\server\share</code>）・ドライブ（<code>C:</code>）・フォルダの外（<code>..</code>）を指すファイルは、安全のため開かずに<span class="ui">［見つかりません］</span>にします。部品のファイルの中の、さらに別のファイルへの参照はたどりません。</p></aside>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の図面ファイル（.idw・.dwg）と部品ファイル（.ipt）の関係に当たります。Inventor は部品を変えると図面が更新されますが、EMRM-CAD は<span class="ui">［更新］</span>を押すまで前の版のまま表示します。構成（iPart のメンバーに当たるもの）を指すビューのある図面は、まだ外部化できません。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の図面ファイル（.idw・.dwg）と部品ファイル（.ipt）の関係に当たります。Inventor は部品を変えると図面が更新されますが、EMRM-CAD は<span class="ui">［更新］</span>を押すまで前の版のまま表示します。構成（iPart のメンバーに当たるもの）を指すビューのある図面は、まだ外部化できません。組立図（アセンブリのビューのある図面と、<span class="ui">［表題欄のモデル］</span>がアセンブリの図面）も、まだ外部化できません。アセンブリのタブで作った図面は表題欄のモデルがアセンブリになるので、部品のビューだけの図面は<span class="ui">［シートを編集］</span>で表題欄のモデルを部品にしてから外部化します。</p></aside>
 
 <h2 id="limits"><span class="secno">14.29</span> この版でできないこと</h2>
 <ul>

@@ -22,10 +22,13 @@ source code. EMRM-CAD is **free of charge** and there is no restriction on the p
   handles
 - **Assemblies**: placing and grounding parts, constraints (mate, flush, angle, tangent, insert, ...), joints with
   limits, degrees-of-freedom display, dragging mechanisms, subassemblies, multiple instances, component patterns,
-  constraint diagnosis and reference repair
+  constraint diagnosis and reference repair, standard parts (hex bolts, socket head cap screws, nuts, washers, deep
+  groove ball bearings), interference analysis (thread engagements and contacts classified) and clearance, bills of
+  materials (structured and parts-only, CSV export)
 - **Drawings**: projected, section, detail, break-out, auxiliary, broken and shaded views; dimensions, tolerances and
   fits; hole notes, hole tables and thread representation; text, leaders, surface texture, geometric tolerances and
-  weld symbols; borders and title blocks; PDF / DXF / SVG export and printing; DXF import
+  weld symbols; borders and title blocks; assembly drawings (sections that do not cut bolts and nuts, parts lists,
+  balloons, revision tags); PDF / DXF / SVG export and printing; DXF import
 - **Inspection**: measurement (distance, angle), mass properties (mass, center of gravity, inertia), shape check,
   materials and appearance, section views
 - **Data exchange**: import (with repair) and export of STEP (AP242 with part names), IGES, BREP and STL; STL, OBJ,

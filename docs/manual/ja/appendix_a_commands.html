@@ -95,6 +95,7 @@
 <li class="sub"><a href="#panel-annotate-table">［表］パネル</a></li>
 <li><a href="#tab-inspect"><span class="secno">A.6</span> ［検査］タブ</a></li>
 <li class="sub"><a href="#panel-inspect-measure">［計測］パネル</a></li>
+<li class="sub"><a href="#panel-inspect-interference">［干渉］パネル</a></li>
 <li class="sub"><a href="#panel-inspect-analysis">［解析］パネル</a></li>
 <li><a href="#tab-tools"><span class="secno">A.7</span> ［ツール］タブ</a></li>
 <li class="sub"><a href="#panel-tools-material_appearance">［材料と外観］パネル</a></li>
@@ -127,6 +128,7 @@
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
 <tr id="cmd-asm-place_part"><th scope="row">配置<span class="cid"><code>asm.place_part</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このドキュメントの部品か別のファイルの部品を配置します。最初のコンポーネントは原点に固定され、続けてクリックすると増やせます</td><td>アセンブリ</td></tr>
+<tr id="cmd-lib-place_standard"><th scope="row">標準部品<span class="cid"><code>lib.place_standard</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>規格の表からボルト・ナット・座金・軸受を選んで配置する</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-create_component"><th scope="row">作成<span class="cid"><code>asm.create_component</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このアセンブリに新しいサブアセンブリを作り、そのタブを開きます。そのタブでコンポーネントを配置します</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
@@ -163,6 +165,7 @@
 <tr id="cmd-view-filter-occurrence"><th scope="row">コンポーネント優先<span class="cid"><code>view.filter.occurrence</code></span></th><td>アセンブリ → 管理</td><td></td><td>クリックとドラッグでコンポーネント全体を選びます。切ると、選択フィルタのとおりに面・エッジ・頂点を選びます</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-repair"><th scope="row">参照を修復<span class="cid"><code>asm.repair</code></span></th><td>アセンブリ → 管理</td><td></td><td>見つからなかった参照と、形状から見つけ直した参照を一覧にして直します（選び直す・候補を使う）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-diagnose"><th scope="row">拘束を診断<span class="cid"><code>asm.diagnose</code></span></th><td>アセンブリ → 管理</td><td></td><td>互いに矛盾する拘束、重複する拘束、解けない拘束を一覧にし、原因を示して抑制します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-bill_of_materials"><th scope="row">部品表<span class="cid"><code>asm.bill_of_materials</code></span></th><td>アセンブリ → 管理</td><td></td><td>部品表: コンポーネントを項目番号と数量つきで一覧にし、CSV ファイルに書き出します</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
 <h2 id="tab-model"><span class="secno">A.2</span> ［3D モデル］タブ</h2>
@@ -493,6 +496,7 @@
 <tr id="cmd-drawing-weld"><th scope="row">溶接記号<span class="cid"><code>drawing.weld</code></span></th><td>注釈 → 記号</td><td></td><td>溶接部を指す矢の付いた溶接記号を置きます</td><td>図面</td></tr>
 <tr id="cmd-drawing-gdt"><th scope="row">幾何公差記号<span class="cid"><code>drawing.gdt</code></span></th><td>注釈 → 記号</td><td></td><td>辺または寸法に引出線でつなぐ幾何公差の記入枠を置きます</td><td>図面</td></tr>
 <tr id="cmd-drawing-datum"><th scope="row">データム識別記号<span class="cid"><code>drawing.datum</code></span></th><td>注釈 → 記号</td><td></td><td>辺または寸法にデータム識別記号（三角形と文字の枠）を置きます</td><td>図面</td></tr>
+<tr id="cmd-drawing-revision_tag"><th scope="row">改訂タグ<span class="cid"><code>drawing.revision_tag</code></span></th><td>注釈 → 記号</td><td></td><td>改訂表の行の記号を三角形で囲んで、シートまたはエッジに置きます</td><td>図面</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-annotate-table">［表］パネル</h3>
@@ -500,6 +504,9 @@
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
 <tr id="cmd-drawing-hole_table"><th scope="row">穴テーブル<span class="cid"><code>drawing.hole_table</code></span></th><td>注釈 → 表</td><td></td><td>ビューの穴を、原点からの座標と大きさの表にします</td><td>図面</td></tr>
+<tr id="cmd-drawing-parts_list"><th scope="row">部品表<span class="cid"><code>drawing.parts_list</code></span></th><td>注釈 → 表</td><td></td><td>アセンブリの部品表を表としてシートに置きます（アセンブリのドキュメントのみ）</td><td>図面</td></tr>
+<tr id="cmd-drawing-balloon"><th scope="row">バルーン<span class="cid"><code>drawing.balloon</code></span></th><td>注釈 → 表 → バルーン▼</td><td></td><td>アセンブリのビューのエッジに、コンポーネントの項目番号を付けたバルーンを置きます（アセンブリのドキュメントのみ）</td><td>図面</td></tr>
+<tr id="cmd-drawing-balloon-auto"><th scope="row">自動バルーン<span class="cid"><code>drawing.balloon.auto</code></span></th><td>注釈 → 表 → バルーン▼</td><td></td><td>アセンブリのビューで、エッジが見えているコンポーネントのすべてにバルーンを付けます（アセンブリのドキュメントのみ）</td><td>図面</td></tr>
 </tbody>
 </table></div>
 <h2 id="tab-inspect"><span class="secno">A.6</span> ［検査］タブ</h2>
@@ -509,7 +516,14 @@
 <tbody>
 <tr id="cmd-inspect-measure"><th scope="row">計測<span class="cid"><code>inspect.measure</code></span></th><td>検査 → 計測</td><td></td><td>選択したジオメトリの距離・角度・長さ・面積・半径を計測します</td><td>パーツ</td></tr>
 <tr id="cmd-inspect-region_properties"><th scope="row">領域のプロパティ<span class="cid"><code>inspect.region_properties</code></span></th><td>検査 → 計測</td><td></td><td>スケッチの閉じた領域の面積・図心・断面二次モーメント</td><td>パーツ・スケッチ</td></tr>
-<tr id="cmd-inspect-mass_properties"><th scope="row">物理プロパティ<span class="cid"><code>inspect.mass_properties</code></span></th><td>検査 → 計測</td><td></td><td>材料・密度・質量・体積・重心・慣性モーメント</td><td>パーツ</td></tr>
+<tr id="cmd-inspect-mass_properties"><th scope="row">物理プロパティ<span class="cid"><code>inspect.mass_properties</code></span></th><td>検査 → 計測</td><td></td><td>材料・密度・質量・体積・重心・慣性モーメント</td><td>パーツ・アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-inspect-interference">［干渉］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-inspect-interference"><th scope="row">干渉解析<span class="cid"><code>inspect.interference</code></span></th><td>検査 → 干渉</td><td></td><td>重なっている、接触している、またはクリアランスより近いコンポーネントを探し、重なっている体積を表示します</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-inspect-analysis">［解析］パネル</h3>
@@ -665,9 +679,9 @@
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
 <tr id="cmd-file-new_assembly"><th scope="row">新規アセンブリ<span class="cid"><code>file.new_assembly</code></span></th><td>メニュー: ファイル</td><td></td><td>新しいアセンブリ ドキュメントを作ります（ルートのアセンブリだけ。パーツは配置して入れます）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
-<tr id="cmd-file-new_drawing"><th scope="row">新規図面<span class="cid"><code>file.new_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>ドキュメントに図面（A3 横・JIS の図枠と表題欄）を追加します</td><td>パーツ・図面</td></tr>
+<tr id="cmd-file-new_drawing"><th scope="row">新規図面<span class="cid"><code>file.new_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>ドキュメントに図面（A3 横・JIS の図枠と表題欄）を追加します</td><td>パーツ・アセンブリ・図面</td></tr>
 <tr id="cmd-drawing-print"><th scope="row">印刷<span class="cid"><code>drawing.print</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>シートを印刷します（実寸、または用紙に合わせます）</td><td>図面</td></tr>
-<tr id="cmd-file-new_drawing_from_template"><th scope="row">テンプレートから新規図面<span class="cid"><code>file.new_drawing_from_template</code></span></th><td>メニュー: ファイル</td><td></td><td>テンプレート（JIS・ISO・A3・A4・自分のテンプレート）から図面を作ります</td><td>パーツ・図面</td></tr>
+<tr id="cmd-file-new_drawing_from_template"><th scope="row">テンプレートから新規図面<span class="cid"><code>file.new_drawing_from_template</code></span></th><td>メニュー: ファイル</td><td></td><td>テンプレート（JIS・ISO・A3・A4・自分のテンプレート）から図面を作ります</td><td>パーツ・アセンブリ・図面</td></tr>
 <tr id="cmd-file-externalize_drawing"><th scope="row">図面を外部化<span class="cid"><code>file.externalize_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>図面を部品の隣の別のファイルに移します。先に図面のタブを開いてください（またはブラウザで図面を選んでください）</td><td>パーツ・図面</td></tr>
 <tr id="cmd-file-new"><th scope="row">新規<span class="cid"><code>file.new</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>新しいドキュメントを作る</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
 <tr id="cmd-file-open"><th scope="row">開く<span class="cid"><code>file.open</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>ドキュメントを開きます（STEP、IGES、BREP、STL、OBJ、PLY、3MF のファイルは新しいドキュメントにインポートされます）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
@@ -743,8 +757,8 @@
 <tr id="cmd-asm-edit_pattern"><th scope="row">パターンを編集<span class="cid"><code>asm.edit_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのコンポーネント・方向・個数・間隔を変えます</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete_pattern"><th scope="row">パターンを削除<span class="cid"><code>asm.delete_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンを削除します。元のコンポーネント（シード）は残ります</td><td>アセンブリ</td></tr>
 <tr id="cmd-drawing-create_view"><th scope="row">図面を作成<span class="cid"><code>drawing.create_view</code></span></th><td>右クリックのメニュー</td><td></td><td>この部品の図面を作成します（表題欄に部品のプロパティが入ります）</td><td>パーツ</td></tr>
-<tr id="cmd-drawing-open"><th scope="row">図面を開く<span class="cid"><code>drawing.open</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を専用のタブで表示します</td><td>パーツ・図面</td></tr>
-<tr id="cmd-drawing-delete"><th scope="row">図面を削除<span class="cid"><code>drawing.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>図面とそのシートを削除します（部品は残ります）</td><td>パーツ・図面</td></tr>
+<tr id="cmd-drawing-open"><th scope="row">図面を開く<span class="cid"><code>drawing.open</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を専用のタブで表示します</td><td>パーツ・アセンブリ・図面</td></tr>
+<tr id="cmd-drawing-delete"><th scope="row">図面を削除<span class="cid"><code>drawing.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>図面とそのシートを削除します（部品は残ります）</td><td>パーツ・アセンブリ・図面</td></tr>
 <tr id="cmd-drawing-view-crop-remove"><th scope="row">クロップを外す<span class="cid"><code>drawing.view.crop.remove</code></span></th><td>右クリックのメニュー</td><td></td><td>ビュー全体をもう一度見せます</td><td>図面</td></tr>
 <tr id="cmd-drawing-view-edit"><th scope="row">ビューを編集<span class="cid"><code>drawing.view.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューの尺度・向き・スタイル・パーツを変えます</td><td>図面</td></tr>
 <tr id="cmd-drawing-view-delete"><th scope="row">ビューを削除<span class="cid"><code>drawing.view.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューとそれに従属するビューを削除します</td><td>図面</td></tr>
@@ -770,6 +784,12 @@
 <tr id="cmd-drawing-hole_table-edit"><th scope="row">穴テーブルを編集<span class="cid"><code>drawing.hole_table.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>穴テーブルの列・穴・タグを変えます</td><td>図面</td></tr>
 <tr id="cmd-drawing-note-edit"><th scope="row">テキスト・記号を編集<span class="cid"><code>drawing.note.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>テキスト・引出線・記号の文字や値を変えます</td><td>図面</td></tr>
 <tr id="cmd-drawing-note-repair"><th scope="row">付く先を付け直し<span class="cid"><code>drawing.note.repair</code></span></th><td>右クリックのメニュー</td><td></td><td>付かなくなったテキスト・記号の付く辺または寸法を選び直します</td><td>図面</td></tr>
+<tr id="cmd-drawing-parts_list-edit"><th scope="row">部品表を編集<span class="cid"><code>drawing.parts_list.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>部品表のアセンブリ・見方・列・見出しを変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-parts_list-renumber"><th scope="row">番号の振り直し<span class="cid"><code>drawing.parts_list.renumber</code></span></th><td>右クリックのメニュー</td><td></td><td>部品表の項目番号を 1 から欠けなく振り直します（バルーンも付いていきます）</td><td>図面</td></tr>
+<tr id="cmd-drawing-balloon-edit"><th scope="row">バルーンを編集<span class="cid"><code>drawing.balloon.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>バルーンの形・数量・見方・引出線の端を変えます</td><td>図面</td></tr>
+<tr id="cmd-drawing-balloon-align_h"><th scope="row">水平に整列<span class="cid"><code>drawing.balloon.align_h</code></span></th><td>右クリックのメニュー</td><td></td><td>このバルーンの高さに、ビューのバルーンをそろえます</td><td>図面</td></tr>
+<tr id="cmd-drawing-balloon-align_v"><th scope="row">垂直に整列<span class="cid"><code>drawing.balloon.align_v</code></span></th><td>右クリックのメニュー</td><td></td><td>このバルーンの横位置に、ビューのバルーンをそろえます</td><td>図面</td></tr>
+<tr id="cmd-drawing-revision_tag-edit"><th scope="row">改訂タグを編集<span class="cid"><code>drawing.revision_tag.edit</code></span></th><td>右クリックのメニュー</td><td></td><td>改訂タグの改訂の行と引出線の端を変えます</td><td>図面</td></tr>
 <tr id="cmd-drawing-view-move_to_sheet"><th scope="row">シートへ移動<span class="cid"><code>drawing.view.move_to_sheet</code></span></th><td>右クリックのメニュー</td><td></td><td>ビューと、それに従属するビュー・注記を別のシートへ移します</td><td>図面</td></tr>
 <tr id="cmd-drawing-reference-load"><th scope="row">参照先を読み込む<span class="cid"><code>drawing.reference.load</code></span></th><td>右クリックのメニュー</td><td></td><td>参照先の部品のファイルを読み、部品が変わったかを確かめます。図面は、開いただけでは他のファイルを読みません</td><td>パーツ・図面</td></tr>
 <tr id="cmd-drawing-externalize"><th scope="row">図面を外部化<span class="cid"><code>drawing.externalize</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を部品の隣の別のファイルに移します。図面は部品のファイルを相対パスで参照します</td><td>パーツ・図面</td></tr>
