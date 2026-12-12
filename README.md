@@ -24,7 +24,9 @@ source code. EMRM-CAD is **free of charge** and there is no restriction on the p
   limits, degrees-of-freedom display, dragging mechanisms, subassemblies, multiple instances, component patterns,
   constraint diagnosis and reference repair, standard parts (hex bolts, socket head cap screws, nuts, washers, deep
   groove ball bearings), interference analysis (thread engagements and contacts classified) and clearance, bills of
-  materials (structured and parts-only, CSV export)
+  materials (structured and parts-only, CSV export), exploded views, view representations (visibility, color,
+  transparency) and positions, in-place editing of parts with references to other components, external part and
+  subassembly files with update and relink, transparent components, smooth display of 1,000-component assemblies
 - **Drawings**: projected, section, detail, break-out, auxiliary, broken and shaded views; dimensions, tolerances and
   fits; hole notes, hole tables and thread representation; text, leaders, surface texture, geometric tolerances and
   weld symbols; borders and title blocks; assembly drawings (sections that do not cut bolts and nuts, parts lists,
@@ -32,7 +34,7 @@ source code. EMRM-CAD is **free of charge** and there is no restriction on the p
 - **Inspection**: measurement (distance, angle), mass properties (mass, center of gravity, inertia), shape check,
   materials and appearance, section views
 - **Data exchange**: import (with repair) and export of STEP (AP242 with part names), IGES, BREP and STL; STL, OBJ,
-  PLY and 3MF export
+  PLY and 3MF export; structured STEP of assemblies (hierarchy, names, colors) for export and import
 - One `.mcad` file holds any number of parts, assemblies and drawings, one tab each
 - Japanese and English user interface. HTML user manual included (currently Japanese)
 

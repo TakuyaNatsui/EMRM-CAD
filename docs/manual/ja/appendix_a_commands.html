@@ -65,6 +65,8 @@
 <li class="sub"><a href="#panel-assemble-position">［位置］パネル</a></li>
 <li class="sub"><a href="#panel-assemble-relationships">［関係］パネル</a></li>
 <li class="sub"><a href="#panel-assemble-pattern">［パターン］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-work_features">［作業］パネル</a></li>
+<li class="sub"><a href="#panel-assemble-explode">［分解図］パネル</a></li>
 <li class="sub"><a href="#panel-assemble-manage">［管理］パネル</a></li>
 <li><a href="#tab-model"><span class="secno">A.2</span> ［3D モデル］タブ</a></li>
 <li class="sub"><a href="#panel-model-sketch">［スケッチ］パネル</a></li>
@@ -73,6 +75,7 @@
 <li class="sub"><a href="#panel-model-work_features">［作業フィーチャ］パネル</a></li>
 <li class="sub"><a href="#panel-model-pattern">［パターン］パネル</a></li>
 <li class="sub"><a href="#panel-model-exit">［終了］パネル</a></li>
+<li class="sub"><a href="#panel-model-in_place">［戻る］パネル</a></li>
 <li><a href="#tab-sketch"><span class="secno">A.3</span> ［スケッチ］タブ（スケッチを編集している間だけ出ます）</a></li>
 <li class="sub"><a href="#panel-sketch-create">［作成］パネル</a></li>
 <li class="sub"><a href="#panel-sketch-modify">［修正］パネル</a></li>
@@ -127,8 +130,8 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-asm-place_part"><th scope="row">配置<span class="cid"><code>asm.place_part</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このドキュメントの部品か別のファイルの部品を配置します。最初のコンポーネントは原点に固定され、続けてクリックすると増やせます</td><td>アセンブリ</td></tr>
-<tr id="cmd-lib-place_standard"><th scope="row">標準部品<span class="cid"><code>lib.place_standard</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>規格の表からボルト・ナット・座金・軸受を選んで配置する</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-place_part"><th scope="row">配置<span class="cid"><code>asm.place_part</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このドキュメントか別のファイルの部品を配置します。最初のコンポーネントは原点に固定され、続けてクリックすると増やせます。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+<tr id="cmd-lib-place_standard"><th scope="row">標準部品<span class="cid"><code>lib.place_standard</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>規格の表からボルト・ナット・座金・軸受を選んで配置します。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-create_component"><th scope="row">作成<span class="cid"><code>asm.create_component</code></span></th><td>アセンブリ → コンポーネント</td><td></td><td>このアセンブリに新しいサブアセンブリを作り、そのタブを開きます。そのタブでコンポーネントを配置します</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
@@ -136,24 +139,42 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-asm-free_move"><th scope="row">自由移動<span class="cid"><code>asm.free_move</code></span></th><td>アセンブリ → 位置</td><td><kbd>M</kbd></td><td>コンポーネントか矢印をドラッグして動かすか、矢印の横に距離を入力します（固定したコンポーネントは動かせません）</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-free_rotate"><th scope="row">回転<span class="cid"><code>asm.free_rotate</code></span></th><td>アセンブリ → 位置</td><td></td><td>コンポーネントか弧をドラッグして回転するか、弧の横に角度を入力します（固定したコンポーネントは動かせません）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-free_move"><th scope="row">自由移動<span class="cid"><code>asm.free_move</code></span></th><td>アセンブリ → 位置</td><td><kbd>M</kbd></td><td>コンポーネントか矢印をドラッグして動かすか、矢印の横に距離を入力します（固定したコンポーネントは動かせません）。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-free_rotate"><th scope="row">回転<span class="cid"><code>asm.free_rotate</code></span></th><td>アセンブリ → 位置</td><td></td><td>コンポーネントか弧をドラッグして回転させるか、弧の横に角度を入力します（固定したコンポーネントは動かせません）。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-assemble-relationships">［関係］パネル</h3>
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-asm-constrain"><th scope="row">拘束<span class="cid"><code>asm.constrain</code></span></th><td>アセンブリ → 関係</td><td><kbd>C</kbd></td><td>2 つのコンポーネントを拘束します（メイト・角度・正接・挿入）。それぞれのコンポーネントの形状を選ぶと、プレビューでコンポーネントが動きます</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-joint"><th scope="row">ジョイント<span class="cid"><code>asm.joint</code></span></th><td>アセンブリ → 関係</td><td><kbd>J</kbd></td><td>2 つのコンポーネントを原点で結び、動き方（自動・リジッド・回転・スライダ・円柱状・平面・玉）を決めます。動きの開始と終了は制限で決めます</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-connector"><th scope="row">コネクタ<span class="cid"><code>asm.connector</code></span></th><td>アセンブリ → 関係</td><td></td><td>面・辺・頂点からコンポーネントに名前付きの座標系を作ります。反転・90° 回転・オフセットで調整してから、［拘束］で使います</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-constrain"><th scope="row">拘束<span class="cid"><code>asm.constrain</code></span></th><td>アセンブリ → 関係</td><td><kbd>C</kbd></td><td>2 つのコンポーネントを拘束します（メイト・角度・正接・挿入）。それぞれのコンポーネントの形状を選ぶと、プレビューでコンポーネントが動きます。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-joint"><th scope="row">ジョイント<span class="cid"><code>asm.joint</code></span></th><td>アセンブリ → 関係</td><td><kbd>J</kbd></td><td>2 つのコンポーネントを原点で結び、動き方（自動・リジッド・回転・スライダ・円柱状・平面・玉）を決めます。動きの開始と終了は制限で決めます。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-connector"><th scope="row">コネクタ<span class="cid"><code>asm.connector</code></span></th><td>アセンブリ → 関係</td><td></td><td>面・辺・頂点からコンポーネントに名前付きの座標系を作ります。反転・90° 回転・オフセットしてから、［拘束］で使います。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-assemble-pattern">［パターン］パネル</h3>
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-asm-pattern"><th scope="row">パターン<span class="cid"><code>asm.pattern</code></span></th><td>アセンブリ → パターン</td><td></td><td>選んだコンポーネントの写しを列と行に、または軸のまわりに並べます。写しは元のコンポーネント（シード）に追従します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-pattern"><th scope="row">パターン<span class="cid"><code>asm.pattern</code></span></th><td>アセンブリ → パターン</td><td></td><td>選んだコンポーネントの写しを列と行に、または軸のまわりに並べます。写しはシード（元のコンポーネント）に追従します。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-work_features">［作業］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-work_plane"><th scope="row">作業平面<span class="cid"><code>asm.work_plane</code></span></th><td>アセンブリ → 作業 → 作業フィーチャ▼</td><td></td><td>アセンブリの作業平面を作ります: 原点の平面や別の作業平面からのオフセット、ある点を通る、2 つの平面の中間など。拘束とパターンで使います。部品の面は使えません（コネクタを使ってください）。分解図の表示中は使えません（「分解なし」に切り替えてください）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-work_axis"><th scope="row">作業軸<span class="cid"><code>asm.work_axis</code></span></th><td>アセンブリ → 作業 → 作業フィーチャ▼</td><td></td><td>アセンブリの作業軸を作ります: 2 つの作業点を通る、2 つの平面の交線に沿うなど。拘束とパターンで使います。部品の面は使えません（コネクタを使ってください）。分解図の表示中は使えません（「分解なし」に切り替えてください）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-work_point"><th scope="row">作業点<span class="cid"><code>asm.work_point</code></span></th><td>アセンブリ → 作業 → 作業フィーチャ▼</td><td></td><td>アセンブリの作業点を作ります: 数値から、3 つの平面や 2 つの軸の交点など。拘束とパターンで使います。部品の面は使えません（コネクタを使ってください）。分解図の表示中は使えません（「分解なし」に切り替えてください）</td><td>アセンブリ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-assemble-explode">［分解図］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-explode_create"><th scope="row">分解図を作成<span class="cid"><code>asm.explode_create</code></span></th><td>アセンブリ → 分解図</td><td></td><td>分解図を作り、コンポーネントを微調整します。選んだコンポーネントを動かしたり回したりして、アセンブリがどう分解されるかを示します。アセンブリ自体は変わりません</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-explode_tweak"><th scope="row">移動<span class="cid"><code>asm.explode_tweak</code></span></th><td>アセンブリ → 分解図 → コンポーネントを微調整▼</td><td><kbd>T</kbd></td><td>コンポーネントを微調整します。コンポーネントを選んでから、矢印をドラッグするか距離を入力して、分解図の中で動かします。動かすたびに微調整が 1 つ増えます。分解図がアクティブの間だけ使えます。先に［分解図をアクティブ化］を選んでください</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-explode_tweak_rotate"><th scope="row">回転<span class="cid"><code>asm.explode_tweak_rotate</code></span></th><td>アセンブリ → 分解図 → コンポーネントを微調整▼</td><td></td><td>コンポーネントを微調整します。コンポーネントを選んでから、弧をドラッグするか角度を入力して、分解図の中で回します。回すたびに微調整が 1 つ増えます。分解図がアクティブの間だけ使えます。先に［分解図をアクティブ化］を選んでください</td><td>アセンブリ</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-assemble-manage">［管理］パネル</h3>
@@ -276,6 +297,15 @@
 <tbody>
 <tr id="cmd-sketch-exit"><th scope="row">2D スケッチを終了<span class="cid"><code>sketch.exit</code></span></th><td>3D モデル → 終了</td><td></td><td>スケッチを終えてモデルを再計算する</td><td>スケッチ</td></tr>
 <tr id="cmd-sketch-discard"><th scope="row">スケッチの変更を破棄<span class="cid"><code>sketch.discard</code></span></th><td>3D モデル → 終了</td><td></td><td>変更を残さずにスケッチを出る</td><td>スケッチ</td></tr>
+</tbody>
+</table></div>
+<h3 id="panel-model-in_place">［戻る］パネル</h3>
+<div class="table-wrap"><table class="commands">
+<thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
+<tbody>
+<tr id="cmd-asm-in_place_return"><th scope="row">戻る<span class="cid"><code>asm.in_place_return</code></span></th><td>3D モデル → 戻る</td><td></td><td>このアセンブリの中で部品の編集を終えて、アセンブリに戻ります（何も選んでいないときは Esc と同じです）</td><td>パーツ</td></tr>
+<tr id="cmd-asm-context_ref"><th scope="row">コンテキストの参照<span class="cid"><code>asm.context_ref</code></span></th><td>3D モデル → 戻る</td><td></td><td>編集中の部品に、ほかのコンポーネントの面・エッジ・頂点を写して、固定の作業平面・作業軸・作業点として取り込みます。何回クリックしてもかまいません。写しは［コンテキストを更新］を押すまで、ほかのコンポーネントに追従しません</td><td>パーツ</td></tr>
+<tr id="cmd-asm-context_update"><th scope="row">コンテキストを更新<span class="cid"><code>asm.context_update</code></span></th><td>3D モデル → 戻る</td><td></td><td>ほかのコンポーネントを読み直し、この部品にある面・エッジ・頂点の写しを、今の位置へ動かします</td><td>パーツ</td></tr>
 </tbody>
 </table></div>
 <h2 id="tab-sketch"><span class="secno">A.3</span> ［スケッチ］タブ（スケッチを編集している間だけ出ます）</h2>
@@ -514,7 +544,7 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-inspect-measure"><th scope="row">計測<span class="cid"><code>inspect.measure</code></span></th><td>検査 → 計測</td><td></td><td>選択したジオメトリの距離・角度・長さ・面積・半径を計測します</td><td>パーツ</td></tr>
+<tr id="cmd-inspect-measure"><th scope="row">計測<span class="cid"><code>inspect.measure</code></span></th><td>検査 → 計測</td><td></td><td>選択したジオメトリの距離・角度・長さ・面積・半径を計測します。アセンブリでは、分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>パーツ・アセンブリ</td></tr>
 <tr id="cmd-inspect-region_properties"><th scope="row">領域のプロパティ<span class="cid"><code>inspect.region_properties</code></span></th><td>検査 → 計測</td><td></td><td>スケッチの閉じた領域の面積・図心・断面二次モーメント</td><td>パーツ・スケッチ</td></tr>
 <tr id="cmd-inspect-mass_properties"><th scope="row">物理プロパティ<span class="cid"><code>inspect.mass_properties</code></span></th><td>検査 → 計測</td><td></td><td>材料・密度・質量・体積・重心・慣性モーメント</td><td>パーツ・アセンブリ</td></tr>
 </tbody>
@@ -538,9 +568,9 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-tools-material"><th scope="row">材料<span class="cid"><code>tools.material</code></span></th><td>ツール → 材料と外観</td><td></td><td>パーツか選択したボディに材料を割り当てます</td><td>パーツ</td></tr>
-<tr id="cmd-tools-appearance"><th scope="row">外観<span class="cid"><code>tools.appearance</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの色と透明度を上書きします</td><td>パーツ</td></tr>
-<tr id="cmd-tools-appearance_clear"><th scope="row">外観をクリア<span class="cid"><code>tools.appearance_clear</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの外観の上書きを削除します</td><td>パーツ</td></tr>
+<tr id="cmd-tools-material"><th scope="row">材料<span class="cid"><code>tools.material</code></span></th><td>ツール → 材料と外観</td><td></td><td>パーツか選択したボディに材料を割り当てます。アセンブリのタブでは使えません。［開く］で部品を開くか、［編集］でその場で編集してください</td><td>パーツ</td></tr>
+<tr id="cmd-tools-appearance"><th scope="row">外観<span class="cid"><code>tools.appearance</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの色と透明度を上書きします。アセンブリのタブでは使えません。［開く］で部品を開くか、［編集］でその場で編集してください</td><td>パーツ</td></tr>
+<tr id="cmd-tools-appearance_clear"><th scope="row">外観をクリア<span class="cid"><code>tools.appearance_clear</code></span></th><td>ツール → 材料と外観</td><td></td><td>選択した面かボディの外観の上書きを削除します。アセンブリのタブでは使えません。［開く］で部品を開くか、［編集］でその場で編集してください</td><td>パーツ</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-tools-options">［オプション］パネル</h3>
@@ -574,8 +604,8 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
-<tr id="cmd-file-import"><th scope="row">インポート<span class="cid"><code>file.import</code></span></th><td>管理 → 挿入</td><td></td><td>STEP、IGES、BREP、STL、OBJ、PLY、3MF のファイルをパーツにインポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
-<tr id="cmd-file-export"><th scope="row">エクスポート<span class="cid"><code>file.export</code></span></th><td>管理 → 挿入</td><td></td><td>パーツを STEP（Cav3D Studio 向けの名前付きの部品）、IGES、BREP、STL、3MF、OBJ、PLY、またはビューの画像に、図面を PDF、DXF、SVG、PNG 画像にエクスポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-import"><th scope="row">インポート<span class="cid"><code>file.import</code></span></th><td>管理 → 挿入</td><td></td><td>STEP、IGES、BREP、STL、OBJ、PLY、3MF のファイルを部品またはアセンブリにインポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
+<tr id="cmd-file-export"><th scope="row">エクスポート<span class="cid"><code>file.export</code></span></th><td>管理 → 挿入</td><td></td><td>部品を STEP（Cav3D Studio 向けの名前付きの部品）、IGES、BREP、STL、3MF、OBJ、PLY、またはビューの画像に、アセンブリの全体を STEP か画像に、図面を PDF、DXF、SVG、PNG 画像にエクスポートします</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
 </tbody>
 </table></div>
 <h3 id="panel-manage-author">［構成］パネル</h3>
@@ -593,7 +623,14 @@
 <tr id="cmd-view-hide"><th scope="row">非表示<span class="cid"><code>view.hide</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだボディ・スケッチ・作業フィーチャを隠す（面・辺を選んだときはそのボディを隠す）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-view-show"><th scope="row">表示<span class="cid"><code>view.show</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだボディ・スケッチ・作業フィーチャを表示する（フィーチャに使われて隠れたスケッチも）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-view-show_all"><th scope="row">すべて表示<span class="cid"><code>view.show_all</code></span></th><td>表示 → 表示設定</td><td></td><td>「非表示」で隠したものをすべて表示する。フィーチャに使われて隠れたスケッチは隠れたまま（そのスケッチを選んで「表示」を使う）</td><td>パーツ・スケッチ・アセンブリ</td></tr>
-<tr id="cmd-view-invert_visibility"><th scope="row">表示の反転<span class="cid"><code>view.invert_visibility</code></span></th><td>表示 → 表示設定</td><td></td><td>表示しているボディを隠し、隠したボディを表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-asm-display_hide"><th scope="row">非表示<span class="cid"><code>asm.display_hide</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを、アクティブなビュー（表現）で隠します（ビューに保存されます。元に戻すで戻せます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-display_show"><th scope="row">表示<span class="cid"><code>asm.display_show</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを、アクティブなビュー（表現）で表示します（ビューに保存されます。元に戻すで戻せます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-display_show_all"><th scope="row">すべて表示<span class="cid"><code>asm.display_show_all</code></span></th><td>表示 → 表示設定</td><td></td><td>アクティブなビュー（表現）で隠しているものをすべて表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-view-invert_visibility"><th scope="row">表示の反転<span class="cid"><code>view.invert_visibility</code></span></th><td>表示 → 表示設定</td><td></td><td>表示しているボディを隠し、隠したボディを表示します。ビュー（表現）がアクティブな間は使えません</td><td>パーツ・スケッチ・アセンブリ</td></tr>
+<tr id="cmd-asm-make_transparent"><th scope="row">透明にする<span class="cid"><code>asm.make_transparent</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを透明にします（サブアセンブリは中の全部）。透明でも選べます。ドキュメントに保存され、［非表示］と同じく元に戻すでは戻りません</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-make_opaque"><th scope="row">不透明にする<span class="cid"><code>asm.make_opaque</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを不透明に戻します（サブアセンブリは中の全部）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-display_make_transparent"><th scope="row">透明にする<span class="cid"><code>asm.display_make_transparent</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを、アクティブなビュー（表現）で透明にします（サブアセンブリは中の全部。元に戻すで戻せます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-display_make_opaque"><th scope="row">不透明にする<span class="cid"><code>asm.display_make_opaque</code></span></th><td>表示 → 表示設定</td><td></td><td>選んだコンポーネントを、アクティブなビュー（表現）で不透明にします（サブアセンブリは中の全部。元に戻すで戻せます）</td><td>アセンブリ</td></tr>
 <tr id="cmd-view-isolate"><th scope="row">分離<span class="cid"><code>view.isolate</code></span></th><td>表示 → 表示設定</td><td></td><td>選択した項目のボディだけを表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-view-isolate_end"><th scope="row">分離を解除<span class="cid"><code>view.isolate_end</code></span></th><td>表示 → 表示設定</td><td></td><td>分離で隠したボディを再び表示する</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-view-category-work_features"><th scope="row">すべての作業フィーチャ<span class="cid"><code>view.category.work_features</code></span></th><td>表示 → 表示設定 → オブジェクトの表示設定▼</td><td></td><td>ユーザ作業平面・作業軸・作業点・UCS をまとめて表示/非表示</td><td>パーツ・スケッチ・アセンブリ</td></tr>
@@ -678,6 +715,7 @@
 <div class="table-wrap"><table class="commands">
 <thead><tr><th>コマンド</th><th>場所</th><th>キー</th><th>説明</th><th>使えるモード</th></tr></thead>
 <tbody>
+<tr id="cmd-file-external_refs"><th scope="row">外部参照<span class="cid"><code>file.external_refs</code></span></th><td>メニュー: ファイル</td><td></td><td>このドキュメントが参照している別のファイルの部品を一覧にします。最新の版への更新、移動されたときのファイルの選び直し、開く操作ができます。</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
 <tr id="cmd-file-new_assembly"><th scope="row">新規アセンブリ<span class="cid"><code>file.new_assembly</code></span></th><td>メニュー: ファイル</td><td></td><td>新しいアセンブリ ドキュメントを作ります（ルートのアセンブリだけ。パーツは配置して入れます）</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
 <tr id="cmd-file-new_drawing"><th scope="row">新規図面<span class="cid"><code>file.new_drawing</code></span></th><td>メニュー: ファイル</td><td></td><td>ドキュメントに図面（A3 横・JIS の図枠と表題欄）を追加します</td><td>パーツ・アセンブリ・図面</td></tr>
 <tr id="cmd-drawing-print"><th scope="row">印刷<span class="cid"><code>drawing.print</code></span></th><td>メニュー: ファイル</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>シートを印刷します（実寸、または用紙に合わせます）</td><td>図面</td></tr>
@@ -730,8 +768,8 @@
 <tbody>
 <tr id="cmd-asm-place_done"><th scope="row">完了<span class="cid"><code>asm.place_done</code></span></th><td>［配置］の間の右クリックのメニュー</td><td></td><td>コンポーネントの配置を終了します（Esc と同じ）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-position_done"><th scope="row">完了<span class="cid"><code>asm.position_done</code></span></th><td>［自由移動］・［回転］の間の右クリックのメニュー</td><td></td><td>［自由移動］・［回転］を終了します（Enter と同じ）</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-copy_components"><th scope="row">コピー<span class="cid"><code>asm.copy_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>選んだコンポーネントをクリップボードにコピーします</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-paste_components"><th scope="row">貼り付け<span class="cid"><code>asm.paste_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>クリップボードのコンポーネントの写しを配置します。置く位置をクリックします</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-copy_components"><th scope="row">コピー<span class="cid"><code>asm.copy_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>選んだコンポーネントをクリップボードにコピーします。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-paste_components"><th scope="row">貼り付け<span class="cid"><code>asm.paste_components</code></span></th><td>右クリックのメニュー</td><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>クリップボードのコンポーネントの写しを配置します。置く位置をクリックします。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-suppress_element"><th scope="row">要素を抑制<span class="cid"><code>asm.suppress_element</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのこの要素を外します</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-unsuppress_element"><th scope="row">要素の抑制を解除<span class="cid"><code>asm.unsuppress_element</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのこの要素を戻します</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-make_independent"><th scope="row">独立<span class="cid"><code>asm.make_independent</code></span></th><td>右クリックのメニュー</td><td></td><td>この要素を同じ位置の普通のコンポーネントにします。パターンの要素は抑制のまま残ります</td><td>アセンブリ</td></tr>
@@ -741,21 +779,50 @@
 <tr id="cmd-asm-unsuppress"><th scope="row">コンポーネントの抑制を解除<span class="cid"><code>asm.unsuppress</code></span></th><td>右クリックのメニュー</td><td></td><td>抑制したコンポーネントを戻します</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-rename_component"><th scope="row">コンポーネントの名前を変更<span class="cid"><code>asm.rename_component</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコンポーネントの名前を変えます（ブラウザで F2 を押すと、その場で変えられます）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete"><th scope="row">コンポーネントを削除<span class="cid"><code>asm.delete</code></span></th><td>右クリックのメニュー</td><td><kbd>Del</kbd></td><td>選んだコンポーネントをアセンブリから削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_in_place"><th scope="row">編集<span class="cid"><code>asm.edit_in_place</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ部品をこのアセンブリの中で編集します。ほかのコンポーネントは半透明に表示されます。［戻る］か Esc で戻ります</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-open_part"><th scope="row">開く<span class="cid"><code>asm.open_part</code></span></th><td>右クリックのメニュー</td><td></td><td>部品・サブアセンブリを専用のタブで表示します</td><td>パーツ・アセンブリ</td></tr>
-<tr id="cmd-asm-edit_constraint"><th scope="row">拘束を編集<span class="cid"><code>asm.edit_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束の部品とオフセット・角度を変更します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_constraint"><th scope="row">拘束を編集<span class="cid"><code>asm.edit_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束の部品とオフセット・角度を変更します。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-suppress_constraint"><th scope="row">拘束を抑制<span class="cid"><code>asm.suppress_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を解から外します（部品はまた動けるようになります）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-unsuppress_constraint"><th scope="row">拘束の抑制を解除<span class="cid"><code>asm.unsuppress_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束をまた解に使います</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete_constraint"><th scope="row">拘束を削除<span class="cid"><code>asm.delete_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を削除します</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-edit_joint"><th scope="row">ジョイントを編集<span class="cid"><code>asm.edit_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントの原点・設定・制限を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_joint"><th scope="row">ジョイントを編集<span class="cid"><code>asm.edit_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントの原点・設定・制限を変えます。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-suppress_joint"><th scope="row">ジョイントを抑制<span class="cid"><code>asm.suppress_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントを解から外します（部品はまた動けるようになります）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-unsuppress_joint"><th scope="row">ジョイントの抑制を解除<span class="cid"><code>asm.unsuppress_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントをまた解に使います</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete_joint"><th scope="row">ジョイントを削除<span class="cid"><code>asm.delete_joint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだジョイントを削除します</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-edit_connector"><th scope="row">コネクタを編集<span class="cid"><code>asm.edit_connector</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコネクタの面・反転・回転・オフセットを変更します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_connector"><th scope="row">コネクタを編集<span class="cid"><code>asm.edit_connector</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコネクタの面・反転・回転・オフセットを変更します。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete_connector"><th scope="row">コネクタを削除<span class="cid"><code>asm.delete_connector</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだコネクタを削除します（それを使う拘束は参照が切れた状態で残ります）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-flip_constraint"><th scope="row">解の切替<span class="cid"><code>asm.flip_constraint</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ拘束を別の解に切り替えます（メイトとフラッシュ、反対と位置揃え、外側と内側、角度の解）</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-rename_constraint"><th scope="row">名前の変更<span class="cid"><code>asm.rename_constraint</code></span></th><td>右クリックのメニュー</td><td><kbd>F2</kbd></td><td>選んだ拘束またはコネクタの名前を変えます</td><td>アセンブリ</td></tr>
-<tr id="cmd-asm-edit_pattern"><th scope="row">パターンを編集<span class="cid"><code>asm.edit_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのコンポーネント・方向・個数・間隔を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_pattern"><th scope="row">パターンを編集<span class="cid"><code>asm.edit_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンのコンポーネント・方向・個数・間隔を変えます。分解図の表示中は使えません（［分解なし］に切り替えてください）。</td><td>アセンブリ</td></tr>
 <tr id="cmd-asm-delete_pattern"><th scope="row">パターンを削除<span class="cid"><code>asm.delete_pattern</code></span></th><td>右クリックのメニュー</td><td></td><td>パターンを削除します。元のコンポーネント（シード）は残ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-explode_done"><th scope="row">完了<span class="cid"><code>asm.explode_done</code></span></th><td>右クリックのメニュー</td><td></td><td>微調整を終了します（Esc と同じです）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-display_state_create"><th scope="row">新しいビュー<span class="cid"><code>asm.display_state_create</code></span></th><td>右クリックのメニュー</td><td></td><td>表示するコンポーネントと、その色・透明度を保つビュー（表現）を作って表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-position_create"><th scope="row">新しいポジション<span class="cid"><code>asm.position_create</code></span></th><td>右クリックのメニュー</td><td></td><td>今のコンポーネントとジョイントの位置を、名前付きのポジションとして残します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-activate_view"><th scope="row">ビューをアクティブ化<span class="cid"><code>asm.activate_view</code></span></th><td>右クリックのメニュー</td><td></td><td>このビュー（表現）または分解図を表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-activate_master"><th scope="row">マスターをアクティブ化<span class="cid"><code>asm.activate_master</code></span></th><td>右クリックのメニュー</td><td></td><td>このビュー（表現）または分解図を表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-activate_explode"><th scope="row">分解図をアクティブ化<span class="cid"><code>asm.activate_explode</code></span></th><td>右クリックのメニュー</td><td></td><td>このビュー（表現）または分解図を表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-activate_no_explode"><th scope="row">分解なしをアクティブ化<span class="cid"><code>asm.activate_no_explode</code></span></th><td>右クリックのメニュー</td><td></td><td>このビュー（表現）または分解図を表示します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-apply_position"><th scope="row">ポジションを適用<span class="cid"><code>asm.apply_position</code></span></th><td>右クリックのメニュー</td><td></td><td>このポジションが保っている位置に、コンポーネントとジョイントを戻します（元に戻すで戻せます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-update_position"><th scope="row">現在の位置で更新<span class="cid"><code>asm.update_position</code></span></th><td>右クリックのメニュー</td><td></td><td>今のコンポーネントとジョイントの位置を、このポジションに残します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-copy_view"><th scope="row">ビューをコピー<span class="cid"><code>asm.copy_view</code></span></th><td>右クリックのメニュー</td><td></td><td>写しを作ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-copy_explode"><th scope="row">分解図をコピー<span class="cid"><code>asm.copy_explode</code></span></th><td>右クリックのメニュー</td><td></td><td>写しを作ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-copy_position"><th scope="row">ポジションをコピー<span class="cid"><code>asm.copy_position</code></span></th><td>右クリックのメニュー</td><td></td><td>写しを作ります</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-rename_view"><th scope="row">ビューの名前を変更<span class="cid"><code>asm.rename_view</code></span></th><td>右クリックのメニュー</td><td></td><td>名前を変えます（ブラウザでは F2 でも変えられます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-rename_explode"><th scope="row">分解図の名前を変更<span class="cid"><code>asm.rename_explode</code></span></th><td>右クリックのメニュー</td><td></td><td>名前を変えます（ブラウザでは F2 でも変えられます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-rename_position"><th scope="row">ポジションの名前を変更<span class="cid"><code>asm.rename_position</code></span></th><td>右クリックのメニュー</td><td></td><td>名前を変えます（ブラウザでは F2 でも変えられます）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_view"><th scope="row">ビューを削除<span class="cid"><code>asm.delete_view</code></span></th><td>右クリックのメニュー</td><td></td><td>削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_explode"><th scope="row">分解図を削除<span class="cid"><code>asm.delete_explode</code></span></th><td>右クリックのメニュー</td><td></td><td>削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_position"><th scope="row">ポジションを削除<span class="cid"><code>asm.delete_position</code></span></th><td>右クリックのメニュー</td><td></td><td>削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-edit_explode_step"><th scope="row">微調整を編集<span class="cid"><code>asm.edit_explode_step</code></span></th><td>右クリックのメニュー</td><td></td><td>この微調整の距離・角度・軌跡・名前を変えます</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-explode_step_up"><th scope="row">微調整を上へ移動<span class="cid"><code>asm.explode_step_up</code></span></th><td>右クリックのメニュー</td><td></td><td>この微調整を前に行います。方向は、その時点のコンポーネントの状態に従います</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-explode_step_down"><th scope="row">微調整を下へ移動<span class="cid"><code>asm.explode_step_down</code></span></th><td>右クリックのメニュー</td><td></td><td>この微調整を後に行います。方向は、その時点のコンポーネントの状態に従います</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-delete_explode_step"><th scope="row">微調整を削除<span class="cid"><code>asm.delete_explode_step</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ微調整を削除します</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-context_update_rows"><th scope="row">コンテキストを更新<span class="cid"><code>asm.context_update_rows</code></span></th><td>右クリックのメニュー</td><td></td><td>選んだ写しを、ほかのコンポーネントの面・エッジ・頂点が今ある位置へ動かします</td><td>パーツ</td></tr>
+<tr id="cmd-asm-context_done"><th scope="row">完了<span class="cid"><code>asm.context_done</code></span></th><td>右クリックのメニュー</td><td></td><td>ほかのコンポーネントの参照を終了します（Esc と同じ）</td><td>パーツ</td></tr>
+<tr id="cmd-asm-external_update"><th scope="row">更新<span class="cid"><code>asm.external_update</code></span></th><td>右クリックのメニュー</td><td></td><td>参照先のファイルの最新の版をこの部品に使います（配置を解き直します）。拘束を解く［管理］パネルの［更新］とは違います。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-external_repair"><th scope="row">ファイルを選び直す<span class="cid"><code>asm.external_repair</code></span></th><td>右クリックのメニュー</td><td></td><td>部品のファイルを選び直します（移動した・名前を変えたとき）</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-external_load"><th scope="row">参照先を読み込む<span class="cid"><code>asm.external_load</code></span></th><td>右クリックのメニュー</td><td></td><td>参照している部品のファイルを読んで、変わったかどうかを確かめます。アセンブリは開くときに別のファイルを読みません。</td><td>アセンブリ</td></tr>
+<tr id="cmd-asm-external_load_all"><th scope="row">参照先を読み込む<span class="cid"><code>asm.external_load_all</code></span></th><td>右クリックのメニュー</td><td></td><td>参照している部品のファイルを読んで、変わったかどうかを確かめます。アセンブリは開くときに別のファイルを読みません。</td><td>アセンブリ</td></tr>
 <tr id="cmd-drawing-create_view"><th scope="row">図面を作成<span class="cid"><code>drawing.create_view</code></span></th><td>右クリックのメニュー</td><td></td><td>この部品の図面を作成します（表題欄に部品のプロパティが入ります）</td><td>パーツ</td></tr>
 <tr id="cmd-drawing-open"><th scope="row">図面を開く<span class="cid"><code>drawing.open</code></span></th><td>右クリックのメニュー</td><td></td><td>図面を専用のタブで表示します</td><td>パーツ・アセンブリ・図面</td></tr>
 <tr id="cmd-drawing-delete"><th scope="row">図面を削除<span class="cid"><code>drawing.delete</code></span></th><td>右クリックのメニュー</td><td></td><td>図面とそのシートを削除します（部品は残ります）</td><td>パーツ・アセンブリ・図面</td></tr>
@@ -835,13 +902,13 @@
 <tr id="cmd-view-rotate-up-fine"><th scope="row">上へオービット<span class="cid"><code>view.rotate.up.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Up</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-view-rotate-down-fine"><th scope="row">下へオービット<span class="cid"><code>view.rotate.down.fine</code></span></th><td>キーかコマンド検索から</td><td><kbd>Ctrl</kbd>+<kbd>Down</kbd></td><td>画面の軸のまわりにビューを 5° 回す</td><td>パーツ・スケッチ・アセンブリ</td></tr>
 <tr id="cmd-engine-cancel"><th scope="row">再計算を中断<span class="cid"><code>engine.cancel</code></span></th><td>キーかコマンド検索から</td><td></td><td>実行中の計算を停止します。モデルは元のままです</td><td>パーツ・スケッチ・アセンブリ・図面</td></tr>
-<tr id="cmd-qat-material"><th scope="row">材料<span class="cid"><code>qat.material</code></span></th><td>キーかコマンド検索から</td><td></td><td>パーツか選択したボディに材料を割り当てます</td><td>パーツ</td></tr>
-<tr id="cmd-qat-appearance"><th scope="row">外観<span class="cid"><code>qat.appearance</code></span></th><td>キーかコマンド検索から</td><td></td><td>選択した面かボディの色と透明度を上書きします</td><td>パーツ</td></tr>
+<tr id="cmd-qat-material"><th scope="row">材料<span class="cid"><code>qat.material</code></span></th><td>キーかコマンド検索から</td><td></td><td>パーツか選択したボディに材料を割り当てます。アセンブリのタブでは使えません。［開く］で部品を開くか、［編集］でその場で編集してください</td><td>パーツ</td></tr>
+<tr id="cmd-qat-appearance"><th scope="row">外観<span class="cid"><code>qat.appearance</code></span></th><td>キーかコマンド検索から</td><td></td><td>選択した面かボディの色と透明度を上書きします。アセンブリのタブでは使えません。［開く］で部品を開くか、［編集］でその場で編集してください</td><td>パーツ</td></tr>
 </tbody>
 </table></div>
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="20_troubleshooting.html"><span class="dir">前の章</span>第 20 章 困ったとき</a><a class="next" rel="next" href="appendix_b_shortcuts.html"><span class="dir">次の章</span>付録 B ショートカット一覧</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

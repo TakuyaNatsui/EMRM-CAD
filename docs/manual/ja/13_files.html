@@ -148,7 +148,7 @@
 <h2 id="import"><span class="secno">13.6</span> インポート</h2>
 <p>他の CAD のデータは、<strong>インポート</strong>でドキュメントに取り込みます。ファイルは一度だけ読まれ、形状はドキュメントの中に保存されます。取り込んだあとは、元のファイルを消しても、開き直せて再計算もできます。</p>
 <ol class="steps">
-  <li><p>開いているパーツに取り込むときは、<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［インポート］</span></span>をクリックします。<span class="ui">［インポート］</span>のダイアログが出ます。</p></li>
+  <li><p>開いているパーツかアセンブリに取り込むときは、<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［インポート］</span></span>をクリックします。<span class="ui">［インポート］</span>のダイアログが出ます。</p></li>
   <li><p><span class="ui">［ファイル］</span>に取り込むファイルを入力するか、<span class="ui">［参照］</span>で選びます。<span class="ui">［形式］</span>は拡張子で自動で選ばれます。</p>
     <figure id="fig-13_import_dialog"><a class="zoom" href="images/13_import_dialog.png"><img src="images/13_import_dialog.png" alt="［インポート］のダイアログ。［インポート先］は今のパーツです。［オプション］は形式によって変わります。" width="480" height="339" loading="lazy"></a><figcaption><span class="figno">図 13-4</span> <span class="ui">［インポート］</span>のダイアログ。<span class="ui">［インポート先］</span>は今のパーツです。<span class="ui">［オプション］</span>は形式によって変わります。</figcaption></figure></li>
   <li><p><span class="ui">［オプション］</span>を決めます（次の表）。<span class="ui">［インポート］</span>を押します。</p></li>
@@ -163,7 +163,8 @@
   <caption>形式ごとのオプション</caption>
   <thead><tr><th>形式</th><th>オプション</th></tr></thead>
   <tbody>
-    <tr><th scope="row">STEP・IGES</th><td><span class="ui">［ボディ］</span>（<span class="ui">［ボディごとに分ける］</span> / <span class="ui">［ソリッドを 1 つのボディにまとめる］</span>）、<span class="ui">［修復］</span>（<span class="ui">［なし］</span> / <span class="ui">［自動で修復］</span>）</td></tr>
+    <tr><th scope="row">STEP</th><td><span class="ui">［構造］</span>（<span class="ui">［1 つの部品にまとめる］</span> / <span class="ui">［アセンブリ（階層を保つ）］</span>。アセンブリのタブでは<span class="ui">［アセンブリ（階層を保つ）］</span>から始まります）、<span class="ui">［ボディ］</span>（<span class="ui">［構造］</span>が<span class="ui">［1 つの部品にまとめる］</span>のときだけ。<span class="ui">［ボディごとに分ける］</span> / <span class="ui">［ソリッドを 1 つのボディにまとめる］</span>）、<span class="ui">［修復］</span>（<span class="ui">［なし］</span> / <span class="ui">［自動で修復］</span>）</td></tr>
+    <tr><th scope="row">IGES</th><td><span class="ui">［ボディ］</span>（<span class="ui">［ボディごとに分ける］</span> / <span class="ui">［ソリッドを 1 つのボディにまとめる］</span>）、<span class="ui">［修復］</span>（<span class="ui">［なし］</span> / <span class="ui">［自動で修復］</span>）</td></tr>
     <tr><th scope="row">BREP</th><td>上の 2 つと、<span class="ui">［単位］</span>（<span class="ui">［ミリメートル］</span>・<span class="ui">［センチメートル］</span>・<span class="ui">［メートル］</span>・<span class="ui">［インチ］</span>）。BREP には単位が書かれていません</td></tr>
     <tr><th scope="row">STL・OBJ・PLY</th><td><span class="ui">［単位］</span>と<span class="ui">［ファセット角］</span>（既定 <code>1 deg</code>。0〜45°）</td></tr>
     <tr><th scope="row">3MF</th><td><span class="ui">［ファセット角］</span>（単位はファイルに書かれています）</td></tr>
@@ -172,7 +173,7 @@
 <figure id="fig-13_import_dialog_stl"><a class="zoom" href="images/13_import_dialog_stl.png"><img src="images/13_import_dialog_stl.png" alt="STL のオプション。メッシュには［単位］と［ファセット角］があります。" width="480" height="339" loading="lazy"></a><figcaption><span class="figno">図 13-7</span> STL のオプション。メッシュには<span class="ui">［単位］</span>と<span class="ui">［ファセット角］</span>があります。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［ファセット角］</span>は、法線の差がこの角度より小さい隣り合う三角形を 1 つの面にまとめる角度です。箱なら 6 つの面になります。</p></li>
-  <li><p>STEP のアセンブリは、配置済みの部品を平らにしたボディとして取り込みます。名前・色・レイヤー（層）も取り込みます。名前はブラウザの<span class="ui">［ソリッド ボディ］</span>のボディ名になります（<kbd>F2</kbd> で変えられます）。IGES の色と層は読みません。</p></li>
+  <li><p>STEP のアセンブリは、既定（<span class="ui">［1 つの部品にまとめる］</span>）では、配置済みの部品を平らにしたボディとして取り込みます。<span class="ui">［アセンブリ（階層を保つ）］</span>にすると、部品・サブアセンブリ・コンポーネントの木のまま、アセンブリに取り込みます（<a href="19_assembly.html#step-import">第 19 章</a>。アセンブリのタブと、<span class="ui">［開く］</span>から使えます）。部品のタブでは<span class="ui">［構造］</span>は灰色です。名前・色・レイヤー（層）も取り込みます（複数のソリッドの製品は、ソリッドごとの色・層・名前も取り込みます）。名前はブラウザの<span class="ui">［ソリッド ボディ］</span>のボディ名になります（<kbd>F2</kbd> で変えられます）。IGES の色と層は読みません。</p></li>
   <li><p>メッシュのボディは<span class="ui">［メッシュ ボディ］</span>に入ります。体積は三角形から計算します。閉じていないメッシュは、体積が信頼できないと知らせます。メッシュのボディには、フィレットなどの編集はできません。STEP・IGES・BREP にも書き出せません（STL・OBJ・PLY・3MF には書き出せます）。</p></li>
   <li><p>形状として妥当でないボディは、警告付きで取り込まれます（知らせに「…は正しくありません。エラーを検索して修復してください」と出ます）。</p></li>
 </ul>
@@ -210,6 +211,7 @@
     <figure id="fig-13_export_named"><a class="zoom" href="images/13_export_named.png"><img src="images/13_export_named.png" alt="STEP のエクスポート。［範囲と座標系］でボディを選び、［名前付き STEP（部品名 = 領域名）］の表で、STEP に書かれる部品名を確かめます。" width="520" height="724" loading="lazy"></a><figcaption><span class="figno">図 13-12</span> STEP のエクスポート。<span class="ui">［範囲と座標系］</span>でボディを選び、<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の表で、STEP に書かれる部品名を確かめます。</figcaption></figure></li>
   <li><p>下の<span class="ui">［エクスポートする前の確認］</span>を見ます。問題がなければ<span class="ui">［エクスポート］</span>を押します。</p></li>
 </ol>
+<p>アセンブリのタブでは、<span class="ui">［形式］</span>は<span class="ui">［STEP］</span>・PNG・JPEGだけです。STEP は、アセンブリの全体を階層のまま書きます（<a href="19_assembly.html#step-export">第 19 章</a>）。<span class="ui">［範囲と座標系］</span>は出ず、代わりに<span class="ui">［アセンブリ］</span>の欄に、コンポーネントと部品の数が出ます。</p>
 <p>書き出しは別のプロセスで行うので、ウィンドウは止まりません。終わると「…にエクスポートしました」と知らせが出ます。同じ名前のファイルがあると、「…は既にあります。置き換えますか?」と確認します。スケッチを編集している間は、エクスポートできません（スケッチを終了するかキャンセルします）。</p>
 
 <h3 id="export-options">形式ごとのオプション</h3>
@@ -296,7 +298,7 @@
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="12_inspect.html"><span class="dir">前の章</span>第 12 章 検査</a><a class="next" rel="next" href="14_drawing_basics.html"><span class="dir">次の章</span>第 14 章 図面の基本</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

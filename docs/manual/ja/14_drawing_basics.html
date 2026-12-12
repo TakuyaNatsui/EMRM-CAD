@@ -234,7 +234,7 @@
 <h3 id="base-view">ベース ビューと投影ビューを置く</h3>
 <ol class="steps">
   <li><p>図面のタブで、リボンの<span class="ui">［ビューを配置］</span>タブ →<span class="ui">［作成］</span>パネル →<span class="ui">［ベース］</span>を押します。<span class="ui">［図面ビュー］</span>のダイアログが開き、用紙の上でカーソルにビューのプレビューが付いて動きます。</p>
-    <figure id="fig-14_base_dialog"><a class="zoom" href="images/14_base_dialog.png"><img src="images/14_base_dialog.png" alt="［図面ビュー］のダイアログ。ベース ビューを置くまで［OK］は押せません。" width="295" height="272" loading="lazy"></a><figcaption><span class="figno">図 14-7</span> <span class="ui">［図面ビュー］</span>のダイアログ。ベース ビューを置くまで<span class="ui">［OK］</span>は押せません。</figcaption></figure></li>
+    <figure id="fig-14_base_dialog"><a class="zoom" href="images/14_base_dialog.png"><img src="images/14_base_dialog.png" alt="［図面ビュー］のダイアログ。ベース ビューを置くまで［OK］は押せません。" width="295" height="435" loading="lazy"></a><figcaption><span class="figno">図 14-7</span> <span class="ui">［図面ビュー］</span>のダイアログ。ベース ビューを置くまで<span class="ui">［OK］</span>は押せません。</figcaption></figure></li>
   <li><p>ダイアログで、<span class="ui">［モデル］</span>（図面にする部品。アセンブリも選べます）・<span class="ui">［構成］</span>・<span class="ui">［向き］</span>・<span class="ui">［尺度］</span>・<span class="ui">［スタイル］</span>を決めます。値を変えると、プレビューもすぐに変わります。</p></li>
   <li><p>用紙をクリックして、ベース ビューを置きます。</p>
     <figure id="fig-14_place_base"><a class="zoom" href="images/14_place_base.png"><img src="images/14_place_base.png" alt="カーソルに付いてきたベース ビュー（正面図）のプレビュー。薄く表示されます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 14-8</span> カーソルに付いてきたベース ビュー（正面図）のプレビュー。薄く表示されます。</figcaption></figure></li>
@@ -277,6 +277,8 @@
     <tr><th scope="row">ビュー ラベルを表示</th><td>ビューの下に、ビューの名前と尺度（<code>ビュー1 (1:2)</code>）を書きます。既定は書きません。</td></tr>
   </tbody>
 </table></div>
+
+<p>アセンブリのベース ビューのダイアログには、<span class="ui">［表現］</span>の欄が出ます。<span class="ui">［ビュー］</span>・<span class="ui">［ポジション］</span>・<span class="ui">［分解図］</span>・<span class="ui">［重ね合わせ］</span>を選ぶと、分解した形や、一部のコンポーネントを隠した形、別のポジションの想像線を、そのビューに描けます。部品のビューでは使えません（<a href="19_assembly.html#asmdwg-presentation">第 19 章</a>）。</p>
 
 <h3 id="move-views">ビューを動かす</h3>
 <p>ビューの上にカーソルを重ねると、破線の枠が出ます。クリックすると、実線の枠で選ばれます。ビューの中の線は寸法を付けるために選べるので、ビューは<strong>枠の縁</strong>（枠の線の上）をドラッグして動かします。枠の中のドラッグは、画面移動です。</p>
@@ -1103,7 +1105,16 @@
   <li><p>図面のファイルを<span class="ui">［名前を付けて保存］</span>で別のフォルダに保存すると、部品への相対パスを書き換えます。部品がそのフォルダの下に無いときは保存できません。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>参照先のパスは、図面のファイルのフォルダからの相対パスだけです。ネットワークのパス（<code>\\server\share</code>）・ドライブ（<code>C:</code>）・フォルダの外（<code>..</code>）を指すファイルは、安全のため開かずに<span class="ui">［見つかりません］</span>にします。部品のファイルの中の、さらに別のファイルへの参照はたどりません。</p></aside>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の図面ファイル（.idw・.dwg）と部品ファイル（.ipt）の関係に当たります。Inventor は部品を変えると図面が更新されますが、EMRM-CAD は<span class="ui">［更新］</span>を押すまで前の版のまま表示します。構成（iPart のメンバーに当たるもの）を指すビューのある図面は、まだ外部化できません。組立図（アセンブリのビューのある図面と、<span class="ui">［表題欄のモデル］</span>がアセンブリの図面）も、まだ外部化できません。アセンブリのタブで作った図面は表題欄のモデルがアセンブリになるので、部品のビューだけの図面は<span class="ui">［シートを編集］</span>で表題欄のモデルを部品にしてから外部化します。</p></aside>
+<p>アセンブリの図面も外部化できます。アセンブリのビュー（正面図など）・部品表・バルーン・分解図・表示状態（ビューのビュー）を選んだビュー・サブアセンブリのビュー・<span class="ui">［表題欄のモデル］</span>がアセンブリの図面は、図面のファイルがアセンブリのファイルを参照します（ブラウザの<span class="ui">［モデルの参照］</span>の行は、アセンブリを指します）。構成を指すビュー（構成の違う部品を別々に描いた図面）も、その構成を指す参照になります。部品の基本の構成のビューだけの図面は、今までどおりです。</p>
+<ul>
+  <li><p><strong>先に一度描いておきます</strong>: 外部化の前に図面のタブで一度描いてから外部化します（部品表・バルーン・寸法の付く先は、描いたときに解けるためです）。保存した控えで、開き直した図面は、参照先を読まずに（隠線処理も計算し直さずに）描きます。</p></li>
+  <li><p>アセンブリのファイルが変わると、図面の参照の行が<span class="ui">［更新可能］</span>になり、図面は前の版のまま表示します。<span class="ui">［更新］</span>で今のアセンブリにします。参照先を読み込む前（<span class="ui">［未読み込み］</span>・<span class="ui">［更新可能］</span>・<span class="ui">［見つかりません］</span>）の部品表は、保存したときの言語と列で出ます。</p></li>
+  <li><p>アセンブリの中に外部のサブアセンブリや外部部品があるときは、図面のファイルを開いて<span class="ui">［参照先を読み込む］</span>を押すと、アセンブリを読みます（アセンブリの中の参照先も、同じ許可で 8 階層まで読みます）。アセンブリの参照の状態の文は「参照するアセンブリは最新です」のように、アセンブリと言います。</p></li>
+  <li><p>アセンブリのドキュメントの図面のビューには、外部部品や外部のサブアセンブリを選べません。参照先のファイルの図面は、そのファイルで作ります。</p></li>
+  <li><p>外部化した図面でビューの<span class="ui">［編集］</span>を押して<span class="ui">［OK］</span>しても、分解図・ビューの選択は保たれます。</p></li>
+  <li><p>外部化した図面には、画面から新しい部品表・バルーンを置けません（<span class="ui">［部品表］</span>・<span class="ui">［バルーン］</span>・<span class="ui">［自動バルーン］</span>は、アセンブリのドキュメントの図面だけで使えます）。部品表・バルーンは外部化の前に置いてください。外部化の前に置いたものは、そのまま描けます。部品表の項目番号はアセンブリのファイルにあるので、<span class="ui">［番号の振り直し］</span>は「この部品表の項目番号は参照先のアセンブリのファイルにあります。番号を振り直すには、そのファイルを開いてください」と案内します（振り直しはアセンブリのファイルを開いて行います）。</p></li>
+</ul>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の図面ファイル（.idw・.dwg）と部品ファイル（.ipt）・アセンブリファイル（.iam）の関係に当たります。Inventor は部品を変えると図面が更新されますが、EMRM-CAD は<span class="ui">［更新］</span>を押すまで前の版のまま表示します。構成（iPart のメンバーに当たるもの）を指すビューも外部化できます。アセンブリのタブで作った図面は表題欄のモデルがアセンブリになるので、部品のビューだけの図面は<span class="ui">［シートを編集］</span>で表題欄のモデルを部品にしてから外部化しても、そのままアセンブリを指す図面にしてもかまいません。</p></aside>
 
 <h2 id="limits"><span class="secno">14.29</span> この版でできないこと</h2>
 <ul>
@@ -1122,7 +1133,7 @@
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="13_files.html"><span class="dir">前の章</span>第 13 章 ファイル</a><a class="next" rel="next" href="15_dimensions.html"><span class="dir">次の章</span>第 15 章 寸法と注記</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

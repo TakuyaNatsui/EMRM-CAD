@@ -145,6 +145,7 @@
   <li><p>書き出されるのは、チェックを付けたボディだけです。ヨークを除くなどの範囲指定は、チェックの付け外しで行います。ボディの色も STEP に書かれます。</p></li>
   <li><p>座標は、<span class="ui">［座標系］</span>の選び方で変わります。受け取る側の軸に合わせたいときは、UCS を作って選びます（<a href="05_work_features.html">第 5 章</a>）。</p></li>
 </ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>アセンブリのタブの<span class="ui">［エクスポート］</span>が書く構造付きの STEP（<a href="19_assembly.html#step">第 19 章</a>）は、解析のプログラムには向きません。ボディが複数ある部品を 1 つの部品として書くので、受け取る側が 1 つの領域にまとめることがあります。解析に渡すときは、部品のタブの名前付き STEP を使います。</p></aside>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>エクスポートのダイアログの<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の下の説明には、部品名の付け方が書いてあります。名前を付けたボディは、その名前で書き出されます。名前のないボディは、パーツの名前（パーツにボディが複数あるときは <code>パーツ名_1</code>・<code>パーツ名_2</code>…）で書き出されます（上の表のとおりです）。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/split_bodies.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
   <p>題材を開きます。ブラウザの<span class="ui">［ソリッド ボディ］</span>に、<span class="ui doc">［Cavity］</span>・<span class="ui doc">［Core］</span>・<span class="ui doc">［Coil］</span> の 3 つがあります。<span class="ui">［エクスポート］</span>を開いて、<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の表に同じ名前が並ぶことを確かめます。<span class="ui doc">［Coil］</span> のチェックを外すと、表から消えます。ボディの名前を <code>真空</code> に変えると、警告が出ます。</p>
@@ -226,7 +227,7 @@ result: OK</code></pre>
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="15_dimensions.html"><span class="dir">前の章</span>第 15 章 寸法と注記</a><a class="next" rel="next" href="17_customize.html"><span class="dir">次の章</span>第 17 章 カスタマイズ</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

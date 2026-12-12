@@ -197,6 +197,29 @@
     <tr><th scope="row"><span class="ui">［バルーン］</span></th><td>Balloon</td><td>バルーン</td><td>コンポーネントの辺から引き出す、部品表の項目番号の丸です（<a href="19_assembly.html#asmdwg-balloon">第 19 章</a>）。Inventor の日本語版の語は確かめていません</td></tr>
     <tr><th scope="row"><span class="ui">［自動バルーン］</span></th><td>Auto Balloon</td><td>自動バルーン</td><td>ビューの全部のコンポーネントに、バルーンをまとめて付けます（<a href="19_assembly.html#asmdwg-autoballoon">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
     <tr><th scope="row"><span class="ui">［改訂タグ］</span></th><td>Revision Tag</td><td>—</td><td>改訂表の行の記号を三角の中に入れた印です（<a href="14_drawing_basics.html#revision-tag">第 14 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［分解図］</span></th><td>Explode View（Presentation）</td><td>分解ビュー</td><td>組み立てたアセンブリを、部品を引き離した形で見せる表示です。表示だけで、組み立ての位置は変えません（<a href="19_assembly.html#explode">第 19 章</a>）。日本語版の Inventor の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［微調整］</span></th><td>Tweak（Tweak Components）</td><td>—</td><td>分解図の 1 回の動き（移動か回転）です。ブラウザの分解図の下に 1 行ずつ並びます（<a href="19_assembly.html#explode-create">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［軌跡］</span></th><td>Trail</td><td>—</td><td>微調整で動かす前の位置から動かした先へ引く、3D の細い線です（<a href="19_assembly.html#explode-create">第 19 章</a>）。図面には出ません。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［表現］</span></th><td>Representations</td><td>—</td><td>ブラウザのアセンブリの行の下にある、ビュー・ポジション・分解図の入れ物です（<a href="19_assembly.html#representations">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［ビュー］</span>（表現）</th><td>Design View Representation</td><td>表示状態（Display State）</td><td>コンポーネントごとの表示・色・透明度を覚えておく記録です。3D のカメラの向きの「ビュー」とは別です（<a href="19_assembly.html#rep-views">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［ポジション］</span></th><td>Positional Representation</td><td>—</td><td>コンポーネントの位置とジョイントの角度を、名前を付けて覚えておく記録です。<span class="ui">［ポジションを適用］</span>で書き戻します（<a href="19_assembly.html#rep-positions">第 19 章</a>）。Inventor のポジション リプレゼンテーションは拘束の値を上書きしますが、EMRM-CAD は位置の控えです。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［重ね合わせ］</span></th><td>Overlay View</td><td>—</td><td>図面のビューに、別のポジションの位置のコンポーネントを重ねて描く機能です（<a href="19_assembly.html#asmdwg-overlay">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row">想像線</th><td>Phantom Line</td><td>想像線</td><td>重ね合わせの線に使う細い二点鎖線です。JIS B 0001 の線の種類で、可動部分の別の位置を表します（<a href="19_assembly.html#asmdwg-overlay">第 19 章</a>）。線の長さの並びは推測の値です</td></tr>
+    <tr><th scope="row">インプレース編集</th><td>Edit（in place）</td><td>—</td><td>アセンブリのタブのまま、コンポーネントの部品を編集する機能です。ほかのコンポーネントは半透明で、選べません（<a href="19_assembly.html#in-place">第 19 章</a>）。日本語版の Inventor の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［編集］</span>（コンポーネント）</th><td>Edit</td><td>部品を編集</td><td>右クリックで、コンポーネントのインプレース編集に入ります。部品のタブを開くのは<span class="ui">［開く］</span>です（<a href="19_assembly.html#in-place-enter">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［コンテキストの参照］</span></th><td>Reference Component</td><td>—</td><td>インプレース編集の間に、ほかのコンポーネントの面・エッジ・頂点を、編集する部品の固定の作業平面・軸・点として写します（<a href="19_assembly.html#context">第 19 章</a>）。日本語版の Inventor の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［コンテキストを更新］</span></th><td>Update Context</td><td>—</td><td>写した作業フィーチャを、写し元の今の位置に取り直します（<a href="19_assembly.html#context-update">第 19 章</a>）。日本語版の Inventor の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［戻る］</span></th><td>Return</td><td>—</td><td>インプレース編集を終えて、アセンブリの表示に戻ります（<a href="19_assembly.html#in-place-return">第 19 章</a>）</td></tr>
+    <tr><th scope="row">外部部品</th><td>—</td><td>—</td><td>部品のファイルを、アセンブリの中に写さずに参照して置いたコンポーネントです。元のファイルを直すと<span class="ui">［更新可能］</span>になります（<a href="19_assembly.html#external-parts">第 19 章</a>）</td></tr>
+    <tr><th scope="row">参照する（配置の方法）</th><td>—</td><td>—</td><td>［配置］の<span class="ui">［配置の方法］</span>の既定です。もう 1 つの<span class="ui">［ドキュメントに写す］</span>は、部品をアセンブリの中に写します（<a href="19_assembly.html#external-place">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［更新可能］</span></th><td>—</td><td>—</td><td>外部部品の参照先のファイルが変わっている状態です。<span class="ui">［更新］</span>を選ぶまで、形は前の版のままです（名前・プロパティ・材料は参照先の今の値です）（<a href="19_assembly.html#external-update">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［未読み込み］</span></th><td>—</td><td>—</td><td>アセンブリを開いただけで、参照先のファイルをまだ読んでいない状態です。形は保存したときのものです（<a href="19_assembly.html#external-browser">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［見つかりません］</span></th><td>—</td><td>—</td><td>外部部品の参照先のファイルがない状態です。形は前の版のまま表示します（<a href="19_assembly.html#external-missing">第 19 章</a>）</td></tr>
+    <tr><th scope="row">外部のサブアセンブリ</th><td>—</td><td>—</td><td>アセンブリのファイルを、アセンブリの中に写さずに参照して置いたサブアセンブリです。中の行は読み取り専用で、<span class="ui">［開く］</span>で参照先のファイルを編集します。拘束の解では 1 つの剛体です（<a href="19_assembly.html#external-subassembly">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［外部参照］</span></th><td>—</td><td>—</td><td>このアセンブリが参照している部品のファイルの一覧のダイアログです（<a href="19_assembly.html#external-dialog">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［フォルダの下を UUID で探す］</span></th><td>—</td><td>—</td><td>移したり名前を変えたりした参照先のファイルを、同じ部品を含むファイルとして、アセンブリのフォルダの下から探します（<a href="19_assembly.html#external-missing">第 19 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［コンポーネントを作成］</span></th><td>Create Component</td><td>新規部品</td><td>アセンブリの中で、新しい部品かサブアセンブリを作るダイアログです（<a href="19_assembly.html#create-part">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
+    <tr><th scope="row"><span class="ui">［スケッチ平面を選択した面に拘束］</span></th><td>Constrain sketch plane to selected face</td><td>—</td><td>新しい部品の XY 平面を、クリックした面に拘束します。日本語版の語は確かめていません</td></tr>
     <tr><th scope="row"><span class="ui">［断面にしないコンポーネント］</span></th><td>Section Participation（Component）</td><td>—</td><td>断面図で切らずに、そのままの形で描くコンポーネントです（<a href="19_assembly.html#asmdwg-section">第 19 章</a>）。日本語版の語は確かめていません</td></tr>
     <tr><th scope="row"><span class="ui">［エラーを検索］</span></th><td>—</td><td>—</td><td>取り込んだ形状の欠陥や、自己交差を調べます</td></tr>
     <tr><th scope="row"><span class="ui">［抑制］</span></th><td>Suppress</td><td>抑制</td><td></td></tr>
@@ -228,6 +251,7 @@
   <thead><tr><th>EMRM-CAD（Inventor 日本語版）</th><th>Inventor（英語版）</th><th>SOLIDWORKS（日本語版）</th><th>備考</th></tr></thead>
   <tbody>
     <tr><th scope="row">名前付き STEP</th><td>—</td><td>—</td><td>ボディの名前を部品名（領域名）にした STEP です（<a href="16_em_solver.html">第 16 章</a>）</td></tr>
+    <tr><th scope="row">構造付き STEP</th><td>—</td><td>—</td><td>アセンブリの部品・サブアセンブリ・配置を木のまま書いた STEP です。名前・色・層も入ります（<a href="19_assembly.html#step">第 19 章</a>）</td></tr>
     <tr><th scope="row">ボディ名</th><td>Solid body name</td><td>ボディ名</td><td>ブラウザで <kbd>F2</kbd> を押して付けます</td></tr>
     <tr><th scope="row">同梱キャッシュ</th><td>—</td><td>—</td><td>計算結果を .mcad に保存する仕組みです（<a href="13_files.html#storage">第 13 章</a>）</td></tr>
     <tr><th scope="row"><span class="ui">［プロジェクト］</span></th><td>Project（.ipj）</td><td>—</td><td>EMRM-CAD にはありません。ドキュメントは単独のファイルです</td></tr>
@@ -237,7 +261,7 @@
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="appendix_c_feature_params.html"><span class="dir">前の章</span>付録 C フィーチャのパラメータ一覧</a><span class="next"></span></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.1.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>
