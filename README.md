@@ -26,9 +26,10 @@ source code. EMRM-CAD is **free of charge** and there is no restriction on the p
   groove ball bearings), interference analysis (thread engagements and contacts classified) and clearance, bills of
   materials (structured and parts-only, CSV export), exploded views, view representations (visibility, color,
   transparency) and positions, in-place editing of parts with references to other components, external part and
-  subassembly files with update and relink, transparent components, smooth display of 1,000-component assemblies
-- **Drawings**: projected, section, detail, break-out, auxiliary, broken and shaded views; dimensions, tolerances and
-  fits; hole notes, hole tables and thread representation; text, leaders, surface texture, geometric tolerances and
+  subassembly files with update and relink, saving parts made in the assembly to their own files, transparent
+  components (marked in the browser), smooth display of 1,000-component assemblies
+- **Drawings**: projected, section, detail, break-out, auxiliary, broken and shaded views; dimensions (pitch circle
+  diameters included), tolerances and fits; hole notes, hole tables and thread representation; text, leaders, surface texture, geometric tolerances and
   weld symbols; borders and title blocks; assembly drawings (sections that do not cut bolts and nuts, parts lists,
   balloons, revision tags); PDF / DXF / SVG export and printing; DXF import
 - **Inspection**: measurement (distance, angle), mass properties (mass, center of gravity, inertia), shape check,

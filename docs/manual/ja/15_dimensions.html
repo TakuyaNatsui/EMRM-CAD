@@ -87,6 +87,7 @@
 <li class="sub"><a href="#hole-note-edit">書式を直す</a></li>
 <li><a href="#thread"><span class="secno">15.18</span> ねじの図示</a></li>
 <li><a href="#pitch"><span class="secno">15.19</span> ピッチ円と並びの中心線</a></li>
+<li class="sub"><a href="#pitch-dim">ピッチ円の寸法（PCD）</a></li>
 <li><a href="#model-dims"><span class="secno">15.20</span> モデル寸法を取得</a></li>
 <li><a href="#hole-table"><span class="secno">15.21</span> 穴テーブル</a></li>
 <li><a href="#features-export"><span class="secno">15.22</span> 穴の注記・表の書き出し</a></li>
@@ -356,7 +357,7 @@
 <p>穴・ねじの注記は、部品の<b>穴フィーチャ</b>の値（穴の数・径・深さ・ザグリ・ねじ）から文字を作ります。図面に値を打つのではなく、部品から読むので、穴を直すと注記も変わります。コマンドは、<span class="ui">［注釈］</span>タブの<span class="ui">［フィーチャ注釈］</span>（穴/ねじ注記）・<span class="ui">［表］</span>（穴テーブル）・<span class="ui">［取得］</span>（モデル寸法を取得）の各パネルと、<span class="ui">［記号］</span>パネルの<span class="ui">［中心線パターン］</span>にあります。</p>
 <figure id="fig-15_features_ribbon"><a class="zoom" href="images/15_features_ribbon.png"><img src="images/15_features_ribbon.png" alt="［注釈］タブ。［フィーチャ注釈］に［穴/ねじ注記］、［表］に［穴テーブル］、［取得］に［モデル寸法を取得］が並びます。パートのタブでは使えません。" width="772" height="122" loading="lazy"></a><figcaption><span class="figno">図 15-26</span> <span class="ui">［注釈］</span>タブ。<span class="ui">［フィーチャ注釈］</span>に<span class="ui">［穴/ねじ注記］</span>、<span class="ui">［表］</span>に<span class="ui">［穴テーブル］</span>、<span class="ui">［取得］</span>に<span class="ui">［モデル寸法を取得］</span>が並びます。パートのタブでは使えません。</figcaption></figure>
 <p>この章の例は、フランジの見本 <code>drawing_flange.mcad</code>（円板 φ100・厚さ 12 に、中心穴 φ20・ザグリ付きのボルト穴 M6 を 6 個・タップ穴 M5 を 4 個）の図面です。</p>
-<figure id="fig-15_flange_sheet"><a class="zoom" href="images/15_flange_sheet.png"><img src="images/15_flange_sheet.png" alt="見本のフランジの図面。ピッチ円・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-27</span> 見本のフランジの図面。ピッチ円・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。</figcaption></figure>
+<figure id="fig-15_flange_sheet"><a class="zoom" href="images/15_flange_sheet.png"><img src="images/15_flange_sheet.png" alt="見本のフランジの図面。ピッチ円（ボルト穴のピッチ円に寸法 PCD φ70）・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-27</span> 見本のフランジの図面。ピッチ円（ボルト穴のピッチ円に寸法 <code>PCD φ70</code>）・穴注記 3 つ・穴テーブル・モデル寸法（φ100）が付いています。</figcaption></figure>
 <figure id="fig-15_flange_view"><a class="zoom" href="images/15_flange_view.png"><img src="images/15_flange_view.png" alt="平面図の拡大。ボルト穴（A）・タップ穴（B）・中心穴（C）の隣の記号は、穴テーブルの行に対応します。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 15-28</span> 平面図の拡大。ボルト穴（A）・タップ穴（B）・中心穴（C）の隣の記号は、穴テーブルの行に対応します。</figcaption></figure>
 
 <h3 id="hole-note">穴/ねじ注記</h3>
@@ -402,6 +403,23 @@
   <li><p>右クリックの<span class="ui">［作成］</span>（または <kbd>Enter</kbd>）を押します。</p></li>
 </ol>
 <figure id="fig-15_pitch_done"><a class="zoom" href="images/15_pitch_done.png"><img src="images/15_pitch_done.png" alt="ボルト穴の円（半径 35）のピッチ円。穴の中心から放射状に中心マークが出ます。パターンの穴が円周に乗らないとき（形が作れないとき）は作りません。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-33</span> ボルト穴の円（半径 35）のピッチ円。穴の中心から放射状に中心マークが出ます。パターンの穴が円周に乗らないとき（形が作れないとき）は作りません。</figcaption></figure>
+
+<h3 id="pitch-dim">ピッチ円の寸法（PCD）</h3>
+<p>ピッチ円には、モデルの円と同じように直径（半径）の寸法を付けられます。ボルト穴の中心の円の径（PCD）を図面にはっきり書くのに使います。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［寸法］</span></span>をクリックします。</p></li>
+  <li><p>ピッチ円の円周（穴と穴の間）をクリックします。カーソルのすぐ近くに穴の中心や穴の縁があると、そちらが選ばれます（穴の中心どうしの距離は、今までどおり穴の中心をクリックして測ります）。</p></li>
+  <li><p>寸法を置く位置へカーソルを動かし、クリックします。半径にするときは、置く前に右クリックの<span class="ui">［半径］</span>を選びます。</p></li>
+</ol>
+<figure id="fig-15_pitch_dim"><a class="zoom" href="images/15_pitch_dim.png"><img src="images/15_pitch_dim.png" alt="ピッチ円の直径の寸法（φ70）。値は、ピッチ円の今の形（中心から穴の中心まで）から測ります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-34</span> ピッチ円の直径の寸法（φ70）。値は、ピッチ円の今の形（中心から穴の中心まで）から測ります。</figcaption></figure>
+<ul>
+  <li><p><b>文字</b>: モデルの円の直径と同じ <code>φ70</code> です。<code>PCD</code> や <code>P.C.D.</code> と書くときは、寸法をダブルクリックして<span class="ui">［寸法を編集］</span>の<span class="ui">［前の文字］</span>に入れます（<code>PCD φ70</code>）。公差・参考寸法・桁数・値の上書きも、ふつうの直径の寸法と同じに直せます。引出線の向きと長さは、寸法をドラッグして変えます。</p></li>
+  <li><p><b>付いていく</b>: 部品のボルト穴の位置（ピッチ円の半径）を変えると、寸法の値も変わります。</p></li>
+  <li><p><b>見つからない</b>: ピッチ円を消したとき、ピッチ円が作れなくなったとき（穴が 1 つの円に乗らない・中心の円が無い・ビューの向きを変えて穴が円に見えない）は、寸法は赤い<span class="ui">［見つかりません］</span>になります（理由は「この寸法が付いていたピッチ円が無くなったか、描けません」）。別のピッチ円・円には自動では付きません。Undo で戻すか、右クリックの<span class="ui">［参照を修復］</span>で付けるピッチ円をクリックし直します。ピッチ円を消しても、付いていた寸法は消えません（ビューを消すと両方消えます）。</p></li>
+  <li><p><b>書き出し</b>: PDF・SVG・PNG・印刷は画面と同じです。DXF では、ほかの直径の寸法と同じ DXF の寸法（層 <code>DIMENSION</code>）です。ピッチ円の線は今までどおり <code>CENTER</code> 層です。</p></li>
+  <li><p><b>古い版</b>: ピッチ円の寸法のある図面を 0.2.0 までの版で開くと、その寸法は描かれず、「このバージョンのアプリが知らない設定」の理由が出ます（変えずに保ち、保存し直しても残ります）。</p></li>
+</ul>
+<p>ピッチ円の放射状の中心マーク・中心マーク・中心線・並びの中心線に長さ・角度の寸法（穴と穴の間の 60° など）を付けることは、まだできません。</p>
 <p>直線状（矩形状）のパターンには、並びの中心線（行・列の穴の中心を通る線）を<span class="ui">［中心線］</span>で付けます。<span class="ui">［ツール］</span> → <span class="ui">［オプション］</span>の<span class="ui">［図面］</span>で<span class="ui">［パターンにもピッチ円と並びの中心線を付ける］</span>を入れると、<span class="ui">［自動中心線］</span>がパターンの穴にも付けます（既定は付けません）。</p>
 
 <h2 id="model-dims"><span class="secno">15.20</span> モデル寸法を取得</h2>
@@ -409,9 +427,9 @@
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［取得］</span>パネル → <span class="ui">［モデル寸法を取得］</span></span>をクリックします。ビューを選んでいないときは、取り出せる寸法のある最初のビューが対象です（ビューの右クリックからは、そのビュー）。</p></li>
   <li><p>一覧から、図面に出すスケッチの寸法を選びます。</p>
-    <figure id="fig-15_model_dims_dialog"><a class="zoom" href="images/15_model_dims_dialog.png"><img src="images/15_model_dims_dialog.png" alt="［モデル寸法を取得］。名前（d0 など）と値の一覧です。" width="278" height="296" loading="lazy"></a><figcaption><span class="figno">図 15-34</span> <span class="ui">［モデル寸法を取得］</span>。名前（<code>d0</code> など）と値の一覧です。</figcaption></figure></li>
+    <figure id="fig-15_model_dims_dialog"><a class="zoom" href="images/15_model_dims_dialog.png"><img src="images/15_model_dims_dialog.png" alt="［モデル寸法を取得］。名前（d0 など）と値の一覧です。" width="278" height="296" loading="lazy"></a><figcaption><span class="figno">図 15-35</span> <span class="ui">［モデル寸法を取得］</span>。名前（<code>d0</code> など）と値の一覧です。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>を押すと、選んだ寸法が 1 つの Undo の項目で図面に付きます。</p>
-    <figure id="fig-15_model_dims_done"><a class="zoom" href="images/15_model_dims_done.png"><img src="images/15_model_dims_done.png" alt="板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-35</span> 板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。</figcaption></figure></li>
+    <figure id="fig-15_model_dims_done"><a class="zoom" href="images/15_model_dims_done.png"><img src="images/15_model_dims_done.png" alt="板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-36</span> 板の幅 100・奥行き 60 を取り出したところ。値を直すと図面の寸法も変わります。</figcaption></figure></li>
 </ol>
 <ul>
   <li><p>取り出せるのは、スケッチが図面のビューの向きと同じ平面（平行）にある、長さ（水平・鉛直・2 点間）・半径・直径・角度の寸法です。向きが違うスケッチ、参照用（従動）の寸法、長さ 0 の寸法は取り出しません。</p></li>
@@ -425,11 +443,11 @@
   <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［表］</span>パネル → <span class="ui">［穴テーブル］</span></span>をクリックします。</p></li>
   <li><p>原点にする点（板の角の頂点）か円（その円の中心が原点になります）をクリックします。</p></li>
   <li><p>表に載せる穴の円を順にクリックします（もう一度クリックすると外れます）。ビューの穴を全部載せるときは、右クリックの<span class="ui">［すべての穴］</span>です。<span class="ui">［配置］</span>（または <kbd>Enter</kbd>）で、置く段になります。</p>
-    <figure id="fig-15_hole_table_pick"><a class="zoom" href="images/15_hole_table_pick.png"><img src="images/15_hole_table_pick.png" alt="左下の穴を原点に選び、［すべての穴］にしたところ。表の下書きがカーソルに付いてきます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-36</span> 左下の穴を原点に選び、<span class="ui">［すべての穴］</span>にしたところ。表の下書きがカーソルに付いてきます。</figcaption></figure></li>
+    <figure id="fig-15_hole_table_pick"><a class="zoom" href="images/15_hole_table_pick.png"><img src="images/15_hole_table_pick.png" alt="左下の穴を原点に選び、［すべての穴］にしたところ。表の下書きがカーソルに付いてきます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-37</span> 左下の穴を原点に選び、<span class="ui">［すべての穴］</span>にしたところ。表の下書きがカーソルに付いてきます。</figcaption></figure></li>
   <li><p>表を置く位置をクリックします。</p>
-    <figure id="fig-15_hole_table_done"><a class="zoom" href="images/15_hole_table_done.png"><img src="images/15_hole_table_done.png" alt="置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-37</span> 置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。</figcaption></figure></li>
+    <figure id="fig-15_hole_table_done"><a class="zoom" href="images/15_hole_table_done.png"><img src="images/15_hole_table_done.png" alt="置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 15-38</span> 置いたあと。穴の隣に記号（A1…）が付き、表の行と対応します。</figcaption></figure></li>
 </ol>
-<figure id="fig-15_flange_table"><a class="zoom" href="images/15_flange_table.png"><img src="images/15_flange_table.png" alt="フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 15-38</span> フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。</figcaption></figure>
+<figure id="fig-15_flange_table"><a class="zoom" href="images/15_flange_table.png"><img src="images/15_flange_table.png" alt="フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 15-39</span> フランジの穴テーブル。同じサイズの穴は、同じ文字の記号（ボルト穴 A、タップ穴 B、中心穴 C）にまとまります。</figcaption></figure>
 <ul>
   <li><p><b>列</b>は、記号・X・Y・説明です。説明は穴注記と同じ書き方（<code>φ6.6 キリ ザグリ φ15 深さ 6</code>）の、数を除いた文字です。</p></li>
   <li><p><b>行の並び</b>は、サイズ（説明）ごとにまとめ、まとまりの中は X → Y の順です。記号は A1、A2、…、B1、…です。</p></li>
@@ -474,7 +492,7 @@
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="14_drawing_basics.html"><span class="dir">前の章</span>第 14 章 図面の基本</a><a class="next" rel="next" href="16_em_solver.html"><span class="dir">次の章</span>第 16 章 電磁場解析で使うとき</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.0 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>
