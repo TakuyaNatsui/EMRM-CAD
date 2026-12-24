@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
-<li class="current"><a href="03_first_part.html" aria-current="page"><span class="chno">第 3 章</span> はじめての部品</a><ol class="toc-sections"><li><a href="03_first_part.html#goal"><span class="secno">3.1</span> 作るもの</a></li><li><a href="03_first_part.html#new"><span class="secno">3.2</span> 新しいドキュメントを作る</a></li><li><a href="03_first_part.html#sketch"><span class="secno">3.3</span> 板のスケッチを描く</a></li><li><a href="03_first_part.html#extrude"><span class="secno">3.4</span> 押し出して板にする</a></li><li><a href="03_first_part.html#hole"><span class="secno">3.5</span> 穴を開ける</a></li><li><a href="03_first_part.html#pattern"><span class="secno">3.6</span> 穴を 4 つに増やす</a></li><li><a href="03_first_part.html#fillet"><span class="secno">3.7</span> 縦の角を丸める</a></li><li><a href="03_first_part.html#chamfer"><span class="secno">3.8</span> 上面の外周を面取りする</a></li><li><a href="03_first_part.html#material"><span class="secno">3.9</span> 材料を割り当てる</a></li><li><a href="03_first_part.html#mass"><span class="secno">3.10</span> 質量を確かめる</a></li><li><a href="03_first_part.html#save"><span class="secno">3.11</span> 保存する</a></li><li><a href="03_first_part.html#export"><span class="secno">3.12</span> STEP に書き出す</a></li><li><a href="03_first_part.html#next"><span class="secno">3.13</span> 次に読む章</a></li></ol></li>
+<li class="current"><a href="03_first_part.html" aria-current="page"><span class="chno">第 3 章</span> はじめての部品</a><ol class="toc-sections"><li><a href="03_first_part.html#goal"><span class="secno">3.1</span> 作るもの</a></li><li><a href="03_first_part.html#new"><span class="secno">3.2</span> 新しいドキュメントを作る</a></li><li><a href="03_first_part.html#sketch"><span class="secno">3.3</span> 板のスケッチを描く</a></li><li><a href="03_first_part.html#extrude"><span class="secno">3.4</span> 押し出して板にする</a></li><li><a href="03_first_part.html#hole"><span class="secno">3.5</span> 穴を開ける</a></li><li><a href="03_first_part.html#pattern"><span class="secno">3.6</span> 穴を 4 つに増やす</a></li><li><a href="03_first_part.html#fillet"><span class="secno">3.7</span> 縦の角を丸める</a></li><li><a href="03_first_part.html#chamfer"><span class="secno">3.8</span> 上面の外周を面取りする</a></li><li><a href="03_first_part.html#material"><span class="secno">3.9</span> 材料を割り当てる</a></li><li><a href="03_first_part.html#mass"><span class="secno">3.10</span> 質量を確かめる</a></li><li><a href="03_first_part.html#change"><span class="secno">3.11</span> 寸法を変えてみる</a></li><li><a href="03_first_part.html#save"><span class="secno">3.12</span> 保存する</a></li><li><a href="03_first_part.html#export"><span class="secno">3.13</span> STEP に書き出す</a></li><li><a href="03_first_part.html#next"><span class="secno">3.14</span> 次に読む章</a></li></ol></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -61,6 +64,7 @@
 <p class="pagetoc-title">この章の内容</p>
 <ol>
 <li><a href="#goal"><span class="secno">3.1</span> 作るもの</a></li>
+<li class="sub"><a href="#view-basics">先に覚える操作</a></li>
 <li><a href="#new"><span class="secno">3.2</span> 新しいドキュメントを作る</a></li>
 <li><a href="#sketch"><span class="secno">3.3</span> 板のスケッチを描く</a></li>
 <li class="sub"><a href="#sketch-plane">平面を選んでスケッチを始める</a></li>
@@ -76,174 +80,237 @@
 <li><a href="#chamfer"><span class="secno">3.8</span> 上面の外周を面取りする</a></li>
 <li><a href="#material"><span class="secno">3.9</span> 材料を割り当てる</a></li>
 <li><a href="#mass"><span class="secno">3.10</span> 質量を確かめる</a></li>
-<li><a href="#save"><span class="secno">3.11</span> 保存する</a></li>
-<li><a href="#export"><span class="secno">3.12</span> STEP に書き出す</a></li>
-<li><a href="#next"><span class="secno">3.13</span> 次に読む章</a></li>
+<li><a href="#change"><span class="secno">3.11</span> 寸法を変えてみる</a></li>
+<li><a href="#save"><span class="secno">3.12</span> 保存する</a></li>
+<li><a href="#export"><span class="secno">3.13</span> STEP に書き出す</a></li>
+<li><a href="#next"><span class="secno">3.14</span> 次に読む章</a></li>
 </ol>
 </nav>
-<p>この章では、穴付きの板を一から作ります。スケッチ → 押し出し → 穴 → パターン → フィレットと面取り → 材料 → 保存 → STEP の書き出し、という部品づくりの一通りの流れを、写真を見ながら順に操作します。所要時間は 20〜30 分です。</p>
+<p>この章では、穴付きの板を一から作ります。スケッチ → 押し出し → 穴 → パターン → フィレットと面取り → 材料 → 保存 → STEP の書き出し、という部品づくりの一通りの流れを、写真を見ながら順に操作します。所要時間は 20〜30 分です。3D CAD が初めての方は、先に<a href="start_concepts.html">3D CAD の考え方</a>（5 分）を読むと、手順の意味が分かりやすくなります。途中で分からない言葉が出たら、<a href="appendix_d_glossary.html#words">付録 D</a>で調べられます。</p>
 
 <h2 id="goal"><span class="secno">3.1</span> 作るもの</h2>
-<p>100 × 60 × 10 mm の板に、φ10 の貫通穴を 4 つ開け、外周の縦の角を R5 で丸め、上面の外周を C1 で面取りします。材料は鋼です。<code>samples/plate_with_holes.mcad</code> と同じ形になります。</p>
+<p>100 × 60 × 10 mm の板に、直径 10 mm の穴（図面では φ10 と書きます）を、裏まで通して（<strong>貫通</strong>と呼びます）4 つ開けます。縦の 4 つの角は、半径 5 mm で丸めます（R5）。上面のふちは、角を 1 mm だけ斜めに落とします（<strong>面取り</strong>と呼び、C1 と書きます）。材料は鋼です。</p>
 <figure id="fig-03_result"><a class="zoom" href="images/03_result.png"><img src="images/03_result.png" alt="できあがりの形。次の手順で、この板を作ります。" width="700" height="433" loading="lazy"></a><figcaption><span class="figno">図 3-1</span> できあがりの形。次の手順で、この板を作ります。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>使うコマンド（この順に操作します）</caption>
   <thead><tr><th>節</th><th>コマンド</th><th>キー</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><a href="#sketch">スケッチ</a>・<a href="#extrude">押し出し</a></th><td>スケッチ、長方形、寸法、スケッチを終了、押し出し</td><td><kbd>S</kbd>・<kbd>E</kbd></td></tr>
-    <tr><th scope="row"><a href="#hole">穴</a>・<a href="#pattern">パターン</a></th><td>点のスケッチ、穴、矩形状パターン</td><td><kbd>H</kbd></td></tr>
+    <tr><th scope="row"><a href="#sketch">スケッチ</a>・<a href="#extrude">押し出し</a></th><td>スケッチ、2 点長方形、寸法、2D スケッチを終了、押し出し</td><td><kbd>S</kbd>・<kbd>D</kbd>・<kbd>E</kbd></td></tr>
+    <tr><th scope="row"><a href="#hole">穴</a>・<a href="#pattern">パターン</a></th><td>点、穴、矩形状パターン</td><td><kbd>H</kbd></td></tr>
     <tr><th scope="row"><a href="#fillet">フィレット</a>・<a href="#chamfer">面取り</a></th><td>フィレット、面取り</td><td><kbd>F</kbd>・<kbd>C</kbd></td></tr>
     <tr><th scope="row"><a href="#material">材料</a>〜<a href="#export">エクスポート</a></th><td>材料、物理プロパティ、保存、エクスポート</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
   </tbody>
 </table></div>
-<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>途中で間違えたら、<kbd>Ctrl</kbd>+<kbd>Z</kbd>（元に戻す）で 1 つ前に戻れます。やり直しは <kbd>Ctrl</kbd>+<kbd>Y</kbd> です。ブラウザの行をダブルクリックすると、できたフィーチャを編集し直せます。</p></aside>
+
+<h3 id="view-basics">先に覚える操作</h3>
+<p>板を回したり、間違いを戻したりする操作です。この章の途中で、いつ使ってもかまいません。</p>
+<div class="table-wrap"><table>
+  <caption>視点の動かし方と、困ったときのキー（<span class="ui">［Inventor 風］</span>のとき）</caption>
+  <thead><tr><th>したいこと</th><th>操作</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">大きく・小さく見る</th><td>ホイールを回す（前（奥）へ回すと小さく、手前へ回すと大きくなります）</td></tr>
+    <tr><th scope="row">上下左右にずらす</th><td>ホイールを<strong>押し込んだまま</strong>動かす</td></tr>
+    <tr><th scope="row">回して見る</th><td><kbd>F4</kbd> を押したまま、左ボタンを押して動かす（<kbd>Shift</kbd> を押したまま、ホイールを押し込んで動かしても同じ）</td></tr>
+    <tr><th scope="row">板が画面から消えた</th><td><kbd>Home</kbd> を押す（板の全体が見えます。最初のスケッチの間は、描いた線の全体が見えます）。効かないときは、ビューの何もない所を 1 回クリックしてから押します</td></tr>
+    <tr><th scope="row">斜め上からの向きに戻す</th><td><kbd>F6</kbd> を押す（ビューの右上のキューブの、左上の家のボタンでも同じ）</td></tr>
+    <tr><th scope="row">間違えた</th><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> で 1 つ前に戻る（戻しすぎたら <kbd>Ctrl</kbd>+<kbd>Y</kbd>）</td></tr>
+    <tr><th scope="row">途中でやめる</th><td><kbd>Esc</kbd> を押す</td></tr>
+  </tbody>
+</table></div>
+<p>初回起動でほかの CAD を選んだときは、マウスの操作が少し違います。ステータスバー（画面のいちばん下）の中ほどに、今の操作がいつも出ています。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>左下のステータスバーには、次に何をするかの案内が出ます。迷ったら、まずここを見てください。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/plate_with_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>先に完成した板を開き、ブラウザのフィーチャを上から順に選んで、どのフィーチャがどの形を作っているかを確かめます。</p>
+  <p>完成した同じ形の板です。開いて、上の操作で回したり、大きくしたりしてみます。この題材は、4 つの穴を 1 つのスケッチから一度に開けています。ブラウザに並ぶ名前と数が、この章で作るものとは少し違います。</p>
 </aside>
 
 <h2 id="new"><span class="secno">3.2</span> 新しいドキュメントを作る</h2>
-<p>アプリを起動すると、空のドキュメント（<span class="ui doc">［無題 1］</span>）が開いています。別のドキュメントが開いているときは、<span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span></span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）で新しく作ります。単位は mm です（変えるときは<span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［単位と精度］</span></span>）。</p>
-<p>ブラウザの<span class="ui">［原点］</span>の左の三角をクリックして開き、<span class="ui">［XY 平面（上面）］</span>・<span class="ui">［XZ 平面（正面）］</span>・<span class="ui">［YZ 平面（右側面）］</span>の 3 つの平面があることを確かめます。</p>
+<p>アプリを起動すると、空のドキュメント（<span class="ui doc">［無題 1］</span>）が開いています。このまま使います。別のドキュメントが開いているときは、<span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span></span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）で新しく作ります。単位は mm です。</p>
+<ol class="steps">
+  <li><p>画面の左上の<span class="ui">［モデル］</span>の一覧を見ます。これを<strong>ブラウザ</strong>と呼びます。作ったものが、作った順にここへ並びます。</p></li>
+  <li><p>ブラウザの<span class="ui">［原点］</span>の左の三角をクリックして開きます。点が 1 つ、軸が 3 本、平面が 3 つ並びます。スケッチは、この平面のどれかに描きます。</p></li>
+</ol>
 
 <h2 id="sketch"><span class="secno">3.3</span> 板のスケッチを描く</h2>
+<p>板を真上から見た形（100 × 60 の長方形）を、平面に描きます。これを<strong>スケッチ</strong>と呼びます。</p>
 <h3 id="sketch-plane">平面を選んでスケッチを始める</h3>
 <ol class="steps">
-  <li><p>ブラウザの<span class="ui">［XY 平面（上面）］</span>をクリックして選びます。ビューに半透明の平面が出ます。</p></li>
-  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックします（<kbd>S</kbd> でも始められます）。先にスケッチを始めてから平面を選んでもかまいません。</p>
+  <li><p>ブラウザの<span class="ui">［XY 平面（上面）］</span>の<strong>名前</strong>をクリックして選びます（左の四角は、表示・非表示の切り替えです）。行に色が付き、ビューに半透明の平面が出ます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックします（<kbd>S</kbd> でも始められます）。</p>
     <figure id="fig-03_select_plane"><a class="zoom" href="images/03_select_plane.png"><img src="images/03_select_plane.png" alt="平面を選んでから、［スケッチ］を押します（枠のボタン）。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-2</span> 平面を選んでから、<span class="ui">［スケッチ］</span>を押します（枠のボタン）。</figcaption></figure></li>
-  <li><p>スケッチのモードに入ります。ビューが平面に正対し、グリッドが出て、リボンに緑色の<span class="ui">［スケッチ］</span>タブが出ます。右に<span class="ui">［スケッチの診断］</span>と<span class="ui">［拘束マネージャ］</span>のドックも出ます。</p>
-    <figure id="fig-03_sketch_mode"><a class="zoom" href="images/03_sketch_mode.png"><img src="images/03_sketch_mode.png" alt="スケッチのモード。ビューの右上の［OK］がスケッチの終了です。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-3</span> スケッチのモード。ビューの右上の<span class="ui">［OK］</span>がスケッチの終了です。</figcaption></figure></li>
 </ol>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>平面が 3 枚出て、左下に<span class="ui doc">［選択: 平面］</span>と出たときは、まだ平面が選ばれていません。そのまま、ブラウザの<span class="ui">［XY 平面（上面）］</span>の名前をクリックすると、スケッチが始まります。</p></aside>
+<p>スケッチのモードに入ります。平面を真上から見る向きに変わり、方眼（グリッド）が出ます。リボンには、緑色の<span class="ui">［スケッチ］</span>タブが出ます。</p>
+<figure id="fig-03_sketch_mode"><a class="zoom" href="images/03_sketch_mode.png"><img src="images/03_sketch_mode.png" alt="スケッチのモード。中央の点が原点です。右には、［スケッチの診断］と［拘束マネージャ］が出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-3</span> スケッチのモード。中央の点が原点です。右には、<span class="ui">［スケッチの診断］</span>と<span class="ui">［拘束マネージャ］</span>が出ます。</figcaption></figure>
 
 <h3 id="sketch-rect">長方形を描く</h3>
+<p>左下の角が<strong>原点</strong>に付いた長方形を描きます。原点は、横と縦の橙色の線が交わる所にある、小さな丸い点です。</p>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［作成］</span>パネル →<span class="ui">［長方形］</span>▼ の<span class="ui">［2 点長方形］</span>をクリックします。</p></li>
-  <li><p>ビューで、原点（座標軸が交わる点）の近くをクリックします。原点に吸い付いて、一致の拘束が付きます。</p></li>
-  <li><p>右上の離れた所（板の対角）をクリックします。長方形ができます。<kbd>Esc</kbd> でツールを終えます。</p>
-    <figure id="fig-03_sketch_rect"><a class="zoom" href="images/03_sketch_rect.png"><img src="images/03_sketch_rect.png" alt="長方形。線の横の H・V・C は、水平・垂直・一致の拘束の印です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-4</span> 長方形。線の横の <code>H</code>・<code>V</code>・<code>C</code> は、水平・垂直・一致の拘束の印です。</figcaption></figure></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［2 点長方形］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックします。</p></li>
+  <li><p>カーソルを原点に合わせます。点が大きくなって明るい橙色に光り、ステータスバーに<span class="ui doc">［スケッチの点: スケッチの原点］</span>と出ます。</p>
+    <figure id="fig-03_snap_origin"><a class="zoom" href="images/03_snap_origin.png"><img src="images/03_snap_origin.png" alt="カーソルを原点に合わせたところ。点が大きく光っているときにクリックすると、角が原点に付きます。" width="560" height="260" loading="lazy"></a><figcaption><span class="figno">図 3-4</span> カーソルを原点に合わせたところ。点が大きく光っているときにクリックすると、角が原点に付きます。</figcaption></figure></li>
+  <li><p>光っている間にクリックします。長方形の 1 つ目の角が、原点に付きます。</p></li>
+  <li><p>右上に離れた所（板の反対側の角）をクリックします。長方形ができます。大きさは後で決めるので、だいたいでかまいません。</p></li>
+  <li><p><kbd>Esc</kbd> を押して、長方形のツールを終えます。</p>
+    <figure id="fig-03_sketch_rect"><a class="zoom" href="images/03_sketch_rect.png"><img src="images/03_sketch_rect.png" alt="描いた長方形。線の横の H・V は水平・垂直の印、C は一致（2 つの点がくっついていること）の印です。原点の角には C が 2 つ並びます。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-5</span> 描いた長方形。線の横の <code>H</code>・<code>V</code> は水平・垂直の印、<code>C</code> は一致（2 つの点がくっついていること）の印です。原点の角には <code>C</code> が 2 つ並びます。</figcaption></figure></li>
 </ol>
-<p>長方形の線は青色の細い線です。青は、寸法がまだ決まっていない（動かせる）線を表します。</p>
+<p>線は青色です。青は、まだ大きさや位置が決まっていない（動かせる）という意味です。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>原点の角の <code>C</code> が 1 つだけのときは、角が原点に付いていません。このまま寸法を入れても、線は青いままです。<kbd>Ctrl</kbd>+<kbd>Z</kbd> で長方形を消して、描き直してください。</p></aside>
 
 <h3 id="sketch-dim">寸法で大きさを決める</h3>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［拘束］</span>パネル → <span class="ui">［寸法］</span></span>をクリックします（<kbd>D</kbd>）。</p></li>
-  <li><p>下の線をクリックし、寸法を置く位置（線の下）をクリックします。ビューに値の欄（HUD）が出るので、<code>100</code> と入力します。</p>
-    <figure id="fig-03_sketch_dim_hud"><a class="zoom" href="images/03_sketch_dim_hud.png"><img src="images/03_sketch_dim_hud.png" alt="寸法の欄。［種類］は自動で決まります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-5</span> 寸法の欄。<span class="ui">［種類］</span>は自動で決まります。</figcaption></figure></li>
-  <li><p><kbd>Enter</kbd> で確定します。続けて右の線をクリックし、線の右に置いて <code>60</code> と入力し、<kbd>Enter</kbd> を押します。<kbd>Esc</kbd> でツールを終えます。</p></li>
+  <li><p>下の横線をクリックし、続けて、線の少し下の空いた所をクリックします。そこに寸法と、値を入れる小さな欄が出ます。</p></li>
+  <li><p>そのまま <code>100</code> と打って、<kbd>Enter</kbd> を押します。横幅が 100 mm になります。長方形の右側が画面の外へ出たときは、<kbd>Home</kbd> を押すと全体が見えます。</p>
+    <figure id="fig-03_sketch_dim_hud"><a class="zoom" href="images/03_sketch_dim_hud.png"><img src="images/03_sketch_dim_hud.png" alt="寸法の欄。初めから入っている値は、打った数字に置き換わります。［種類］はそのままにします。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-6</span> 寸法の欄。初めから入っている値は、打った数字に置き換わります。<span class="ui">［種類］</span>はそのままにします。</figcaption></figure></li>
+  <li><p>左の縦線をクリックし、続けて、線の少し左の空いた所をクリックします。<code>60</code> と打って、<kbd>Enter</kbd> を押します。</p></li>
+  <li><p><kbd>Esc</kbd> を押して、寸法のツールを終えます。</p></li>
 </ol>
-<p>2 つの寸法が付くと、線が黒い太線になります。黒は「完全定義」（形が全部決まった）という意味です。ステータスバーにも<span class="ui">［完全定義］</span>と出ます。</p>
-<figure id="fig-03_sketch_dims"><a class="zoom" href="images/03_sketch_dims.png"><img src="images/03_sketch_dims.png" alt="完全定義の長方形。寸法 100.00 mm と 60.00 mm が付きました。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-6</span> 完全定義の長方形。寸法 <code>100.00 mm</code> と <code>60.00 mm</code> が付きました。</figcaption></figure>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>寸法の欄に、数値のほかに式（<code>W / 2</code>）も書けます。パラメータの名前も使えます（<a href="10_parameters.html">第 10 章</a>）。</p></aside>
+<p>2 つの寸法が付くと、線が黒い太線になります。黒は<strong>完全定義</strong>（大きさも位置も、全部決まった）という意味です。ステータスバーにも<span class="ui">［完全定義］</span>と出ます。</p>
+<figure id="fig-03_sketch_dims"><a class="zoom" href="images/03_sketch_dims.png"><img src="images/03_sketch_dims.png" alt="完全定義の長方形。寸法 100.00 mm と 60.00 mm が付き、線が黒くなりました。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-7</span> 完全定義の長方形。寸法 <code>100.00 mm</code> と <code>60.00 mm</code> が付き、線が黒くなりました。</figcaption></figure>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>寸法が 2 つ付いているのに線が青いままで、<span class="ui doc">［未定義（自由度 1）］</span>や<span class="ui doc">［未定義（自由度 2）］</span>と出るときは、長方形の角が原点に付いていません（自由度は、まだ決まっていない動き方の数です）。<kbd>Ctrl</kbd>+<kbd>Z</kbd> を、線が全部消えるまで押し（寸法 2 つと長方形で、3 回です）、<a href="#sketch-rect">長方形を描く</a>からやり直します。</p></aside>
 
 <h3 id="sketch-finish">スケッチを終了する</h3>
-<p>リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［終了］</span>パネル →<span class="ui">［2D スケッチを終了］</span>をクリックします（ビュー右上の<span class="ui">［OK］</span>でも終了します）。パーツのモードに戻り、ブラウザに<span class="ui">［スケッチ1］</span>ができます。</p>
+<p>リボンの<span class="ui">［スケッチ］</span>タブの右端にある、緑色のチェックの<span class="ui">［2D スケッチを終了］</span>をクリックします。ビューの右上の<span class="ui">［OK］</span>でも同じです。斜め上からの向きに戻り、描いた長方形がビューの中央に見えます。ブラウザに<span class="ui">［スケッチ1］</span>ができます。</p>
 
 <h2 id="extrude"><span class="secno">3.4</span> 押し出して板にする</h2>
+<p>スケッチの形に厚みを付けて、立体にします。これを<strong>押し出し</strong>と呼びます。</p>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>をクリックします（<kbd>E</kbd>）。スケッチの閉領域が 1 つだけなので、<span class="ui">［プロファイル］</span>には自動で入ります。</p></li>
-  <li><p>プロパティ パネルの<span class="ui">［距離 A］</span>に <code>10</code> と入力します。ビューに、結果のプレビューが半透明で出ます。</p>
-    <figure id="fig-03_extrude_form"><a class="zoom" href="images/03_extrude_form.png"><img src="images/03_extrude_form.png" alt="押し出しのフォーム。［入力ジオメトリ］・［動作］・［出力］の順に並びます。最初の押し出しなので、出力は［新規ソリッド］です。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-7</span> 押し出しのフォーム。<span class="ui">［入力ジオメトリ］</span>・<span class="ui">［動作］</span>・<span class="ui">［出力］</span>の順に並びます。最初の押し出しなので、出力は<span class="ui">［新規ソリッド］</span>です。</figcaption></figure></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>をクリックします（<kbd>E</kbd>）。画面の左下の<span class="ui">［プロパティ］</span>に、入力欄が並びます。長方形は 1 つだけなので、<span class="ui">［プロファイル］</span>（押し出す形）には自動で入ります。</p></li>
+  <li><p><span class="ui">［距離 A］</span>の欄を <code>10</code> にします。ビューには、できあがりの見本（プレビュー）が半透明で出ます。</p>
+    <figure id="fig-03_extrude_form"><a class="zoom" href="images/03_extrude_form.png"><img src="images/03_extrude_form.png" alt="押し出しの入力欄は、左下の［プロパティ］に出ます。［距離 A］が板の厚さです。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-8</span> 押し出しの入力欄は、左下の<span class="ui">［プロパティ］</span>に出ます。<span class="ui">［距離 A］</span>が板の厚さです。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>（<kbd>Enter</kbd>）で確定します。</p>
-    <figure id="fig-03_extrude_done"><a class="zoom" href="images/03_extrude_done.png"><img src="images/03_extrude_done.png" alt="板ができました。ブラウザに［押し出し1］が増えました。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-8</span> 板ができました。ブラウザに<span class="ui">［押し出し1］</span>が増えました。</figcaption></figure></li>
+    <figure id="fig-03_extrude_done"><a class="zoom" href="images/03_extrude_done.png"><img src="images/03_extrude_done.png" alt="板ができました。ブラウザに［押し出し1］が増えました。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-9</span> 板ができました。ブラウザに<span class="ui">［押し出し1］</span>が増えました。</figcaption></figure></li>
 </ol>
-<p>ブラウザの<span class="ui">［ソリッド ボディ］</span>に、新しいボディができます。<span class="ui">［状態］</span>が<span class="ui">［OK］</span>になっていることを確かめます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>板が上の図のように寝ておらず、<strong>立っている</strong>ときは、XY 平面でない平面に描いています。<kbd>Ctrl</kbd>+<kbd>Z</kbd> を 2 回押すと、<span class="ui">［押し出し1］</span>と<span class="ui">［スケッチ1］</span>が消えます。<a href="#sketch-plane">平面を選んでスケッチを始める</a>からやり直してください。</p></aside>
+<p>作った順に並んだ<span class="ui">［スケッチ1］</span>と<span class="ui">［押し出し1］</span>を、板の<strong>履歴</strong>と呼びます。押し出しや穴のような 1 つ 1 つの加工を、<strong>フィーチャ</strong>と呼びます。</p>
 
 <h2 id="hole"><span class="secno">3.5</span> 穴を開ける</h2>
-<p>穴は「位置を決めるスケッチ」と「穴のフィーチャ」の 2 段階で作ります。ここでは穴を 1 つ開け、パターンで 4 つに増やします。</p>
+<p>ここでは、位置を決めるスケッチを先に描き、その点に穴を開けます。穴を 1 つ開け、次の節で 4 つに増やします。</p>
 <h3 id="hole-sketch">穴の位置のスケッチ</h3>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックし、板の上面をクリックします。上面にスケッチが始まります（上面の外周は自動で投影されます）。</p></li>
-  <li><p>リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［作成］</span>パネル →<span class="ui">［点］</span>で、板の左下の近くをクリックして点を置き、<kbd>Esc</kbd> で終えます。</p></li>
-  <li><p><span class="ui">［寸法］</span>で、原点と点を順にクリックし、置く位置をクリックします。HUD の<span class="ui">［種類］</span>を<span class="ui">［水平距離］</span>にして <code>15</code> と入力し、<kbd>Enter</kbd> を押します。同じように、<span class="ui">［垂直距離］</span>で <code>15</code> を入れます。</p>
-    <figure id="fig-03_hole_sketch"><a class="zoom" href="images/03_hole_sketch.png"><img src="images/03_hole_sketch.png" alt="穴の位置のスケッチ。点が原点から横 15・縦 15 の位置に決まりました。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-9</span> 穴の位置のスケッチ。点が原点から横 15・縦 15 の位置に決まりました。</figcaption></figure></li>
-  <li><p><span class="ui">［2D スケッチを終了］</span>をクリックします。ブラウザに<span class="ui">［スケッチ2］</span>ができます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックし、続けてビューで板の<strong>上面</strong>をクリックします。上面を真上から見る向きに変わり、板のふちの線が自動で入ります。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［点］</span></span>をクリックします。板の左下の角の近く（角から少し離れた、板の内側）をクリックして、点を置きます。<kbd>Esc</kbd> で終えます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［拘束］</span>パネル → <span class="ui">［寸法］</span></span>をクリックします（<kbd>D</kbd>）。原点（板の左下の角）、点の順にクリックします。</p></li>
+  <li><p>点の<strong>真上</strong>の空いた所をクリックします。横の距離の寸法になります。<code>15</code> と打って、<kbd>Enter</kbd> を押します。</p></li>
+  <li><p>もう一度、原点、点の順にクリックします。今度は点の<strong>真右</strong>の空いた所をクリックします。縦の距離の寸法になります。<code>15</code> と打って、<kbd>Enter</kbd> を押します。</p>
+    <figure id="fig-03_hole_sketch"><a class="zoom" href="images/03_hole_sketch.png"><img src="images/03_hole_sketch.png" alt="穴の位置のスケッチ。点が、板の角から横 15・縦 15 の位置に決まりました。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-10</span> 穴の位置のスケッチ。点が、板の角から横 15・縦 15 の位置に決まりました。</figcaption></figure></li>
+  <li><p><kbd>Esc</kbd> で寸法のツールを終え、<span class="ui">［2D スケッチを終了］</span>をクリックします。ブラウザに<span class="ui">［スケッチ2］</span>ができます。</p></li>
 </ol>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>寸法の向きは、置いた場所で決まります。値の欄の<span class="ui">［種類］</span>に<span class="ui">［水平］</span>（横）・<span class="ui">［垂直］</span>（縦）・<span class="ui">［平行（長さ）］</span>（斜めの長さ）のどれかが出ます。違う向きになったときは、<kbd>Enter</kbd> を押す前にここで選び直し、値の欄をクリックして <code>15</code> に直します。<kbd>Enter</kbd> を押した後なら、<kbd>Ctrl</kbd>+<kbd>Z</kbd> で消して置き直します。</p></aside>
 <h3 id="hole-feature">穴のフィーチャ</h3>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［穴］</span></span>をクリックします（<kbd>H</kbd>）。</p></li>
-  <li><p>ビューで、さっきの点をクリックします。<span class="ui">［位置］</span>の欄に入ります（ブラウザでスケッチを選んでも、そのスケッチの全部の点が入ります）。</p></li>
-  <li><p><span class="ui">［直径］</span>に <code>10</code> と入力し、<span class="ui">［終了条件］</span>を<span class="ui">［貫通］</span>にします。<span class="ui">［穴の種類］</span>は<span class="ui">［単純穴］</span>のままにします。</p>
-    <figure id="fig-03_hole_form"><a class="zoom" href="images/03_hole_form.png"><img src="images/03_hole_form.png" alt="穴のフォーム。プレビューは、穴を開ける位置を上から見たところです。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-10</span> 穴のフォーム。プレビューは、穴を開ける位置を上から見たところです。</figcaption></figure></li>
+  <li><p>ビューで、さっきの点をクリックします。<span class="ui">［位置］</span>の欄に、点が入ります。</p></li>
+  <li><p><span class="ui">［直径］</span>を <code>10</code> に、<span class="ui">［終了条件］</span>を<span class="ui">［貫通］</span>にします。<span class="ui">［穴の種類］</span>は<span class="ui">［単純穴］</span>のままです。</p>
+    <figure id="fig-03_hole_form"><a class="zoom" href="images/03_hole_form.png"><img src="images/03_hole_form.png" alt="穴の入力欄。ビューの赤い円柱が、これから削られる所です。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-11</span> 穴の入力欄。ビューの赤い円柱が、これから削られる所です。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>で確定します。ブラウザに<span class="ui">［穴1］</span>が増えます。</p></li>
 </ol>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>穴が 1 つだけなら、スケッチは要りません。<span class="ui">［穴］</span>を始めて上面をクリックすると、そこに穴が付きます。端からの距離は<span class="ui">［距離 1］</span>・<span class="ui">［距離 2］</span>で決めます（<a href="06_features_basic.html#hole-position">第 6 章</a>）。</p></aside>
 
 <h2 id="pattern"><span class="secno">3.6</span> 穴を 4 つに増やす</h2>
+<p>同じ穴を、横に 2 つ・縦に 2 つ並べます。並べる向きは、ブラウザの<span class="ui">［原点］</span>にある軸で教えます。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>コマンドを始めると、入力欄が場所を取るので、ブラウザが低くなります。目当ての行が見えないときは、ブラウザの上でホイールを回します。ブラウザと入力欄の境目を下へドラッグして、広げてもかまいません。</p></aside>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［3D モデル］</span>タブ →<span class="ui">［パターン］</span>パネル →<span class="ui">［矩形状パターン］</span>をクリックします。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［矩形状パターン］</span></span>をクリックします。</p></li>
   <li><p>ブラウザの<span class="ui">［穴1］</span>をクリックします。<span class="ui">［フィーチャ］</span>の欄に入ります。</p></li>
-  <li><p><span class="ui">［方向 1］</span>の欄をクリックし、ブラウザの<span class="ui">［原点］</span>の<span class="ui">［X 軸］</span>をクリックします。<span class="ui">［個数］</span>に <code>2</code>、<span class="ui">［長さ］</span>に <code>70</code> と入力します（<span class="ui">［長さの種類］</span>は<span class="ui">［間隔］</span>のままです）。</p></li>
-  <li><p><span class="ui">［方向 2］</span>の欄をクリックし、<span class="ui">［Y 軸］</span>を選びます。<span class="ui">［個数］</span>に <code>2</code>、<span class="ui">［長さ］</span>に <code>30</code> と入力します。</p>
-    <figure id="fig-03_pattern_form"><a class="zoom" href="images/03_pattern_form.png"><img src="images/03_pattern_form.png" alt="矩形状パターンのフォーム。ビューに、4 つ分のプレビューが出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-11</span> 矩形状パターンのフォーム。ビューに、4 つ分のプレビューが出ます。</figcaption></figure></li>
+  <li><p>見出しの<span class="ui">［方向 1］</span>の下にある空の欄をクリックし、ブラウザの<span class="ui">［X 軸］</span>をクリックします。横の向きが入ります。</p></li>
+  <li><p>すぐ下の<span class="ui">［個数］</span>を <code>2</code>、<span class="ui">［長さ］</span>を <code>70</code> にします。穴と穴の間が 70 mm という意味です。</p></li>
+  <li><p>見出しの<span class="ui">［方向 2］</span>の下にある空の欄をクリックし、ブラウザの<span class="ui">［Y 軸］</span>をクリックします。その下の<span class="ui">［個数］</span>を <code>2</code>、<span class="ui">［長さ］</span>を <code>30</code> にします（見えないときは、入力欄を下へスクロールします）。</p>
+    <figure id="fig-03_pattern_form"><a class="zoom" href="images/03_pattern_form.png"><img src="images/03_pattern_form.png" alt="矩形状パターンの入力欄。ビューに、増える穴が赤く出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-12</span> 矩形状パターンの入力欄。ビューに、増える穴が赤く出ます。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>で確定します。</p>
-    <figure id="fig-03_holes_done"><a class="zoom" href="images/03_holes_done.png"><img src="images/03_holes_done.png" alt="穴が 4 つになりました。" width="700" height="433" loading="lazy"></a><figcaption><span class="figno">図 3-12</span> 穴が 4 つになりました。</figcaption></figure></li>
+    <figure id="fig-03_holes_done"><a class="zoom" href="images/03_holes_done.png"><img src="images/03_holes_done.png" alt="穴が 4 つになりました。" width="700" height="433" loading="lazy"></a><figcaption><span class="figno">図 3-13</span> 穴が 4 つになりました。</figcaption></figure></li>
 </ol>
-<p>穴は (15, 15)・(85, 15)・(15, 45)・(85, 45) の位置にできます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>プレビューが出ないときは、<span class="ui">［フィーチャ］</span>・<span class="ui">［方向 1］</span>・<span class="ui">［方向 2］</span>の欄に、<span class="ui">［穴1］</span>・<span class="ui">［X 軸］</span>・<span class="ui">［Y 軸］</span>が入っているかを見ます。空の欄か、違うものが入った欄をクリックしてから、選び直してください。</p></aside>
 
 <h2 id="fillet"><span class="secno">3.7</span> 縦の角を丸める</h2>
+<p>立体の角の線を<strong>エッジ</strong>、エッジを丸めることを<strong>フィレット</strong>と呼びます。</p>
 <ol class="steps">
+  <li><p><kbd>F6</kbd> を押して、斜め上からの向きにします。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［フィレット］</span></span>をクリックします（<kbd>F</kbd>）。</p></li>
-  <li><p>板の縦のエッジ（角の稜線）を、1 本ずつクリックします。奥のエッジは見えないので、ViewCube などでビューを回しながら、4 本とも選びます。選んだエッジは色が付きます。</p></li>
-  <li><p><span class="ui">［半径］</span>に <code>5</code> と入力します。</p>
-    <figure id="fig-03_fillet_form"><a class="zoom" href="images/03_fillet_form.png"><img src="images/03_fillet_form.png" alt="フィレットのフォーム。選んだ 4 本のエッジと、半径 5 のプレビューです。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-13</span> フィレットのフォーム。選んだ 4 本のエッジと、半径 5 のプレビューです。</figcaption></figure></li>
+  <li><p>板の縦のエッジを、1 本ずつクリックします。左・手前・右の 3 本が見えています。クリックしたエッジは緑色になります。</p></li>
+  <li><p>残りの 1 本は、奥に隠れています。ビューの右上のキューブ（ViewCube）の、<strong>右上の角</strong>をクリックします。板が回って、奥のエッジが見えるようになります。</p></li>
+  <li><p>4 本目のエッジをクリックします。右に見えている縦のエッジで、まだ緑色になっていない 1 本です。</p></li>
+  <li><p><span class="ui">［半径］</span>を <code>5</code> にします。</p>
+    <figure id="fig-03_fillet_form"><a class="zoom" href="images/03_fillet_form.png"><img src="images/03_fillet_form.png" alt="フィレットの入力欄。選んだ 4 本のエッジと、半径 5 のプレビューです。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-14</span> フィレットの入力欄。選んだ 4 本のエッジと、半径 5 のプレビューです。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>で確定します。ブラウザに<span class="ui">［フィレット1］</span>が増えます。</p></li>
 </ol>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>半径が大きすぎるなどで失敗する値にすると、パネルの上に理由が赤く出て、失敗したエッジがビューで赤くなります。値を直せば戻ります。</p></aside>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>エッジではなく面をクリックすると、その面のまわりのエッジが全部入ります。同じ面をもう一度クリックすると外れます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>大きすぎる半径を入れると、入力欄の上に理由が赤い字で出ます。値を直せば消えます。</p></aside>
 
 <h2 id="chamfer"><span class="secno">3.8</span> 上面の外周を面取りする</h2>
+<p>角を斜めに落とすことを<strong>面取り</strong>と呼びます。</p>
 <ol class="steps">
+  <li><p><kbd>F6</kbd> を押して、向きを戻します。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［面取り］</span></span>をクリックします（<kbd>C</kbd>）。</p></li>
-  <li><p>上面の手前のエッジを 1 本クリックします。接線でつながるエッジ（外周のすべて）が、自動でまとめて選ばれます。</p></li>
-  <li><p><span class="ui">［距離］</span>に <code>1</code> と入力し、<span class="ui">［OK］</span>で確定します。</p>
-    <figure id="fig-03_chamfer_form"><a class="zoom" href="images/03_chamfer_form.png"><img src="images/03_chamfer_form.png" alt="面取りのフォーム。1 本をクリックすると、上面の外周が全部選ばれます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-14</span> 面取りのフォーム。1 本をクリックすると、上面の外周が全部選ばれます。</figcaption></figure></li>
+  <li><p>上面のふちを 1 か所クリックします。なめらかにつながったふちが、1 周まとめて選ばれます。</p></li>
+  <li><p><span class="ui">［距離］</span>を <code>1</code> にして、<span class="ui">［OK］</span>で確定します。</p>
+    <figure id="fig-03_chamfer_form"><a class="zoom" href="images/03_chamfer_form.png"><img src="images/03_chamfer_form.png" alt="面取りの入力欄。1 か所をクリックすると、上面のふちが 1 周とも選ばれます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3-15</span> 面取りの入力欄。1 か所をクリックすると、上面のふちが 1 周とも選ばれます。</figcaption></figure></li>
 </ol>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>穴のふちまで緑色になったときは、ふちではなく上面をクリックしています。もう一度上面をクリックして外し、ふちの線の上でクリックし直してください。</p></aside>
+<p>形はこれで完成です。</p>
 
 <h2 id="material"><span class="secno">3.9</span> 材料を割り当てる</h2>
+<p>材料を決めると、質量が計算できます。</p>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［材料と外観］</span>パネル →<span class="ui">［材料］</span>をクリックします。</p></li>
-  <li><p>一覧から<span class="ui">［鋼］</span>を選び、<span class="ui">［選択範囲に割り当て］</span>を押します。何も選んでいないので、パーツに割り当てられます（ボディを選んでいれば、そのボディだけです）。ダイアログは開いたまま、ブラウザやビューを操作できます。ボディを選ぶと、割り当て先がそのボディに替わります。</p>
-    <figure id="fig-03_material_dialog"><a class="zoom" href="images/03_material_dialog.png"><img src="images/03_material_dialog.png" alt="材料のダイアログ。左の一覧で選ぶと、右に密度などの物性が出ます。" width="474" height="380" loading="lazy"></a><figcaption><span class="figno">図 3-15</span> 材料のダイアログ。左の一覧で選ぶと、右に密度などの物性が出ます。</figcaption></figure></li>
-  <li><p><span class="ui">［閉じる］</span>でダイアログを閉じます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［材料と外観］</span>パネル → <span class="ui">［材料］</span></span>をクリックします。材料のダイアログが開きます。</p></li>
+  <li><p>一覧の上の検索の欄に <code>鋼</code> と打ちます。残った行から、名前が<span class="ui doc">［鋼］</span>だけの行をクリックします。</p></li>
+  <li><p><span class="ui">［選択範囲に割り当て］</span>を押します。上に<span class="ui doc">［パーツに割り当て（現在の材料: 鋼）］</span>と出れば、割り当てができています。</p>
+    <figure id="fig-03_material_dialog"><a class="zoom" href="images/03_material_dialog.png"><img src="images/03_material_dialog.png" alt="材料のダイアログ。左の一覧で選ぶと、右に密度などの値が出ます。" width="502" height="428" loading="lazy"></a><figcaption><span class="figno">図 3-16</span> 材料のダイアログ。左の一覧で選ぶと、右に密度などの値が出ます。</figcaption></figure></li>
+  <li><p><span class="ui">［閉じる］</span>を押します。</p></li>
 </ol>
 
 <h2 id="mass"><span class="secno">3.10</span> 質量を確かめる</h2>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［検査］</span>タブ →<span class="ui">［計測］</span>パネル →<span class="ui">［物理プロパティ］</span>をクリックします。</p></li>
-  <li><p>質量・面積・体積・重心・慣性が出ます。値が古いときは<span class="ui">［更新］</span>を押します。</p>
-    <figure id="fig-03_mass_dialog"><a class="zoom" href="images/03_mass_dialog.png"><img src="images/03_mass_dialog.png" alt="物理プロパティ。鋼（密度 7.85 g/cm³）の板で、質量は約 0.443 kg、体積は約 56 489 mm³ です。" width="364" height="713" loading="lazy"></a><figcaption><span class="figno">図 3-16</span> 物理プロパティ。鋼（密度 7.85 g/cm³）の板で、質量は約 0.443 kg、体積は約 56 489 mm³ です。</figcaption></figure></li>
+  <li><p><span class="path">リボンの<span class="ui">［検査］</span>タブ → <span class="ui">［計測］</span>パネル → <span class="ui">［物理プロパティ］</span></span>をクリックします。</p></li>
+  <li><p><span class="ui">［更新］</span>を押します。質量・体積・重心などが出ます。</p>
+    <figure id="fig-03_mass_dialog"><a class="zoom" href="images/03_mass_dialog.png"><img src="images/03_mass_dialog.png" alt="物理プロパティ。質量は約 0.443 kg、体積は約 56 489 mm³ です。" width="377" height="713" loading="lazy"></a><figcaption><span class="figno">図 3-17</span> 物理プロパティ。質量は約 0.443 kg、体積は約 56 489 mm³ です。</figcaption></figure></li>
+  <li><p><span class="ui">［閉じる］</span>を押します。</p></li>
 </ol>
-<p>重心は X = 50 mm・Y = 30 mm です（板の中央）。Z は、面取りの分だけ板の厚さの半分（5 mm）より少し下になります。</p>
+<p>体積が 56 489 mm³ になっていれば、形も寸法も、この章のとおりにできています。違うときは、ブラウザの行をダブルクリックして、入れた値を見直します。</p>
 
-<h2 id="save"><span class="secno">3.11</span> 保存する</h2>
+<h2 id="change"><span class="secno">3.11</span> 寸法を変えてみる</h2>
+<p>作った後でも、寸法は変えられます。板の幅を 100 mm から 120 mm にして、形がどう付いてくるかを見ます。</p>
 <ol class="steps">
-  <li><p><span class="path">クイック アクセス ツールバーの<span class="ui">［保存］</span></span>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）を押します。初めての保存なので、保存先とファイル名（拡張子は <code>.mcad</code>）を決めるダイアログが出ます。<code>my_plate</code> と入力して保存します。</p></li>
-  <li><p>保存すると、ドキュメントのタブの名前が <span class="ui doc">［my_plate］</span> になり、未保存の印（<code>*</code>）が消えます。右下に保存の知らせが出ます。</p>
-    <figure id="fig-03_saved"><a class="zoom" href="images/03_saved.png"><img src="images/03_saved.png" alt="保存したあとのタブ。名前が変わり、* が消えました。" width="254" height="32" loading="lazy"></a><figcaption><span class="figno">図 3-17</span> 保存したあとのタブ。名前が変わり、<code>*</code> が消えました。</figcaption></figure></li>
+  <li><p>ブラウザの<span class="ui">［スケッチ1］</span>をダブルクリックします。最初に描いたスケッチが開きます。</p></li>
+  <li><p>寸法の <code>100.00 mm</code> の文字をダブルクリックします。値の欄が出ます。</p></li>
+  <li><p><code>120</code> と打って、<kbd>Enter</kbd> を押します。</p>
+    <figure id="fig-03_change_dim"><a class="zoom" href="images/03_change_dim.png"><img src="images/03_change_dim.png" alt="寸法の文字をダブルクリックして、120 と打ったところ。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 3-18</span> 寸法の文字をダブルクリックして、120 と打ったところ。</figcaption></figure></li>
+  <li><p><span class="ui">［2D スケッチを終了］</span>をクリックします。</p>
+    <figure id="fig-03_change_done"><a class="zoom" href="images/03_change_done.png"><img src="images/03_change_done.png" alt="幅が 120 mm になった板。角の丸みと面取りは、新しい大きさに付いてきます。" width="700" height="433" loading="lazy"></a><figcaption><span class="figno">図 3-19</span> 幅が 120 mm になった板。角の丸みと面取りは、新しい大きさに付いてきます。</figcaption></figure></li>
+  <li><p>板を見たら、<kbd>Ctrl</kbd>+<kbd>Z</kbd> を 1 回押します。100 mm に戻ります。</p></li>
 </ol>
-<p>保存したドキュメントは、リボンの<span class="ui">［ファイル］</span>の<span class="ui">［最近使ったドキュメント］</span>に入ります。次に開くときは、そこから選べます（<a href="01_screen.html#qat-recent">第 1 章</a>）。編集中の内容は、一定の間隔で自動回復用にも書かれます（<a href="13_files.html">第 13 章</a>）。</p>
+<p>スケッチを直すと、押し出しから面取りまでが、順に作り直されます。これが、履歴のある CAD の便利な所です。穴の位置は、左下の角から 15 mm・間隔 70 mm と決めたので、動きません。板の幅に合わせて穴も動くようにするには、寸法を式でつなぎます（<a href="10_parameters.html">第 10 章</a>）。</p>
 
-<h2 id="export"><span class="secno">3.12</span> STEP に書き出す</h2>
-<p>他の CAD や解析のソフトに渡すときは、STEP に書き出します。</p>
+<h2 id="save"><span class="secno">3.12</span> 保存する</h2>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［管理］</span>タブ →<span class="ui">［挿入］</span>パネル →<span class="ui">［エクスポート］</span>をクリックします。</p></li>
-  <li><p><span class="ui">［形式］</span>が<span class="ui">［STEP］</span>のまま、<span class="ui">［ファイル］</span>の欄に保存先を入れるか、<span class="ui">［参照］</span>で選びます。</p></li>
-  <li><p><span class="ui">［アプリケーション プロトコル］</span>（<span class="ui">［AP 214 - 自動車設計］</span>が既定）と<span class="ui">［単位］</span>（<span class="ui">［ミリメートル］</span>）を確かめ、<span class="ui">［エクスポート］</span>を押します。</p>
-    <figure id="fig-03_export_dialog"><a class="zoom" href="images/03_export_dialog.png"><img src="images/03_export_dialog.png" alt="エクスポートのダイアログ。下の［名前付き STEP（部品名 = 領域名）］の表に、書き出す部品の名前が出ます。" width="520" height="724" loading="lazy"></a><figcaption><span class="figno">図 3-18</span> エクスポートのダイアログ。下の<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の表に、書き出す部品の名前が出ます。</figcaption></figure></li>
+  <li><p><span class="path">クイック アクセス ツールバーの<span class="ui">［保存］</span></span>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）を押します。初めて保存するときは、場所と名前を決めるダイアログが出ます。</p></li>
+  <li><p>自分のフォルダを選び、<code>my_plate</code> という名前で保存します。ファイルの名前は <code>my_plate.mcad</code> になります。</p></li>
+  <li><p>ビューの上のタブの名前が<span class="ui doc">［my_plate］</span>になり、未保存の印（<code>*</code>）が消えます。</p>
+    <figure id="fig-03_saved"><a class="zoom" href="images/03_saved.png"><img src="images/03_saved.png" alt="保存した後のタブ。名前が変わり、* が消えました。" width="254" height="32" loading="lazy"></a><figcaption><span class="figno">図 3-20</span> 保存した後のタブ。名前が変わり、<code>*</code> が消えました。</figcaption></figure></li>
 </ol>
-<p>書き出しは別のプロセスで行うので、大きな部品でもウィンドウは止まりません。終わると、右下に知らせが出ます。名前付き STEP の使い方は<a href="16_em_solver.html">第 16 章</a>にあります。</p>
+<p>次に開くときは、リボンの<span class="ui">［ファイル］</span>の<span class="ui">［最近使ったドキュメント］</span>から選べます（<a href="01_screen.html#qat-recent">第 1 章</a>）。</p>
 
-<h2 id="next"><span class="secno">3.13</span> 次に読む章</h2>
+<h2 id="export"><span class="secno">3.13</span> STEP に書き出す</h2>
+<p>ほかの CAD や解析のソフトに渡すときは、<strong>STEP</strong>（多くの CAD が読める形式）のファイルに書き出します。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［エクスポート］</span></span>をクリックします。</p></li>
+  <li><p><span class="ui">［形式］</span>が<span class="ui">［STEP］</span>になっていることを確かめます。<span class="ui">［参照］</span>を押して、保存する場所と名前を決めます。</p></li>
+  <li><p>ほかの欄はそのままで、<span class="ui">［エクスポート］</span>を押します。終わると、右下に知らせが出ます。</p>
+    <figure id="fig-03_export_dialog"><a class="zoom" href="images/03_export_dialog.png"><img src="images/03_export_dialog.png" alt="エクスポートのダイアログ。［単位］が［ミリメートル］なら、そのまま渡せます。" width="520" height="724" loading="lazy"></a><figcaption><span class="figno">図 3-21</span> エクスポートのダイアログ。<span class="ui">［単位］</span>が<span class="ui">［ミリメートル］</span>なら、そのまま渡せます。</figcaption></figure></li>
+</ol>
+<p>ダイアログの設定は<a href="13_files.html#export">第 13 章</a>に、下の<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の表の使い方は<a href="16_em_solver.html">第 16 章</a>にあります。</p>
+
+<h2 id="next"><span class="secno">3.14</span> 次に読む章</h2>
+<p>まず、作った板を使って、図面とアセンブリを試してみてください。どちらも、この章と同じように順に操作できます。</p>
 <ul>
-  <li><p>スケッチの描き方・拘束・寸法をもっと知りたいとき: <a href="04_sketch.html">第 4 章 スケッチ</a></p></li>
-  <li><p>押し出し・穴・フィレットの設定を知りたいとき: <a href="06_features_basic.html">第 6 章 フィーチャ</a></p></li>
-  <li><p>寸法を変えると形が付いてくる様子を見たいとき: <a href="10_parameters.html">第 10 章 パラメータと式</a></p></li>
+  <li><p>板を 1 枚の図面にする: <a href="start_drawing.html">はじめての図面</a></p></li>
+  <li><p>板にボルトを取り付ける: <a href="start_assembly.html">はじめてのアセンブリ</a></p></li>
+  <li><p>自分の部品を作る: 線・円や拘束は<a href="04_sketch.html">第 4 章 スケッチ</a>、軸のような丸い形（<span class="ui">［回転］</span>）や、押し出しで形を切り取る方法（<span class="ui">［カット］</span>）は<a href="06_features_basic.html">第 6 章 フィーチャ</a>にあります</p></li>
 </ul>
-<aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/plate_with_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>ブラウザの<span class="ui">［フィレット1］</span>をダブルクリックし、半径の矢印をドラッグします。ビューのプレビューが、半径に合わせて更新されます。<kbd>Esc</kbd> で取り消します。</p>
-</aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="02_view.html"><span class="dir">前の章</span>第 2 章 視点の操作</a><a class="next" rel="next" href="04_sketch.html"><span class="dir">次の章</span>第 4 章 スケッチ</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="02_view.html"><span class="dir">前の章</span>第 2 章 視点の操作</a><a class="next" rel="next" href="start_drawing.html"><span class="dir">次のページ</span>はじめての図面</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

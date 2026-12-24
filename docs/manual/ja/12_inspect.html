@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -69,6 +72,8 @@
 <li><a href="#mass"><span class="secno">12.3</span> 物理プロパティ</a></li>
 <li class="sub"><a href="#mass-density">密度を上書きする</a></li>
 <li><a href="#material"><span class="secno">12.4</span> 材料</a></li>
+<li class="sub"><a href="#material-new">新しい材料を作る・複製する</a></li>
+<li class="sub"><a href="#material-mine">自分の材料（どのドキュメントでも使う）</a></li>
 <li class="sub"><a href="#material-edit">ドキュメントの材料を編集する</a></li>
 <li><a href="#appearance"><span class="secno">12.5</span> 外観（色と透明度）</a></li>
 <li><a href="#errors"><span class="secno">12.6</span> エラーを検索</a></li>
@@ -94,16 +99,17 @@
   </tbody>
 </table></div>
 <p>クイック アクセス ツールバーの<span class="ui">［材料］</span>・<span class="ui">［外観］</span>は、<span class="ui">［ツール］</span>タブの同じダイアログを開きます。断面で内側を確かめるには、<a href="02_view.html#section">第 2 章の断面図</a>を使います。</p>
-<p><span class="ui">［物理プロパティ］</span>・<span class="ui">［エラーを検索］</span>・<span class="ui">［領域のプロパティ］</span>・<span class="ui">［材料］</span>・<span class="ui">［外観］</span>のダイアログは、開いたまま、3D ビューとブラウザを操作できます（モードレス）。同じダイアログをもう一度開くと、新しくは開かず、開いているダイアログが前に出ます。複数のダイアログを同時に開くこともできます。</p>
+<p><span class="ui">［物理プロパティ］</span>・<span class="ui">［エラーを検索］</span>・<span class="ui">［領域のプロパティ］</span>・<span class="ui">［材料］</span>・<span class="ui">［外観］</span>のダイアログは、開いたまま、3D ビューとブラウザを操作できます。同じダイアログをもう一度開くと、新しくは開かず、開いているダイアログが前に出ます。複数のダイアログを同時に開くこともできます。</p>
+<p>ダイアログは、開いたときのドキュメントのものです。別のドキュメントのタブに替えると隠れ、元のタブに戻ると同じ所に出ます。別のドキュメントで使うときは、そのタブで、もう一度コマンドを選びます。ドキュメントを閉じると、そのダイアログも閉じます。</p>
 <h3 id="quick">ステータスバーの簡易測定</h3>
-<p>何も計測のコマンドを使わなくても、ビューで要素を選ぶと、ステータスバーの右に値が出ます。面なら面積、エッジなら長さ、頂点を 2 つ選ぶと距離、複数の面やエッジを選ぶと合計です。</p>
+<p>何も計測のコマンドを使わなくても、ビューで要素を選ぶと、ステータスバーの右に値が出ます。面なら面積、エッジなら長さ、頂点を 2 つ選ぶと距離、複数の面やエッジを選ぶと合計です。円や円筒を 1 つだけ選ぶと、直径か半径も出ます。一周する円のエッジと、穴や丸棒の面（丸棒を横に貫通する穴も）は<code>直径: 10 mm</code>、円弧やフィレットの面は<code>半径: 8 mm</code>です。2 つ以上選んだときと、円すい・球・自由曲面では出ません。</p>
 <figure id="fig-12_status_quick"><a class="zoom" href="images/12_status_quick.png"><img src="images/12_status_quick.png" alt="板の上面を選んだところ。選択: 1 | 面積: 1199.8 mm² と出ます。" width="820" height="28" loading="lazy"></a><figcaption><span class="figno">図 12-1</span> 板の上面を選んだところ。<code>選択: 1 | 面積: 1199.8 mm²</code> と出ます。</figcaption></figure>
 <p>ステータスバーの値は目安です。正確な値は、<a href="#measure">計測</a>で測ります。</p>
 
 <h2 id="measure"><span class="secno">12.2</span> 計測</h2>
 <p>計測のツールで、面・エッジ・頂点・作業フィーチャを 1 つか 2 つ選び、値を調べます。</p>
 <ol class="steps">
-  <li><p>リボンの<span class="ui">［検査］</span>タブ →<span class="ui">［計測］</span>パネル →<span class="ui">［計測］</span>をクリックします。右に<span class="ui">［計測］</span>のドックが出ます。</p></li>
+  <li><p>リボンの<span class="ui">［検査］</span>タブ →<span class="ui">［計測］</span>パネル →<span class="ui">［計測］</span>をクリックします。右に<span class="ui">［計測］</span>のドックが出ます（ドックは、ウィンドウの端に付くパネルです。<a href="appendix_d_glossary.html#words">言葉の意味</a>）。</p></li>
   <li><p>ビューで、1 つ目の面・エッジ・頂点をクリックします。ドックの<span class="ui">［選択 1］</span>に名前が入り、その要素の値が出ます。</p></li>
   <li><p>2 つ目の要素をクリックします。<span class="ui">［選択 2］</span>に入り、2 つの間の値が出ます。</p>
     <figure id="fig-12_measure_view"><a class="zoom" href="images/12_measure_view.png"><img src="images/12_measure_view.png" alt="2 つの面を選んだところ。［選択 1］（左の板の上面）が緑、［選択 2］（右の箱の上面）が赤紫です。2 つの間に最小距離の線と値が出ます。" width="700" height="435" loading="lazy"></a><figcaption><span class="figno">図 12-2</span> 2 つの面を選んだところ。<span class="ui">［選択 1］</span>（左の板の上面）が緑、<span class="ui">［選択 2］</span>（右の箱の上面）が赤紫です。2 つの間に最小距離の線と値が出ます。</figcaption></figure>
@@ -125,14 +131,27 @@
   <thead><tr><th>値</th><th>内容</th></tr></thead>
   <tbody>
     <tr><th scope="row"><span class="ui">［最小距離］</span></th><td>2 つの要素の間の最短の距離</td></tr>
-    <tr><th scope="row"><span class="ui">［X の増減値］</span>・<span class="ui">［Y の増減値］</span>・<span class="ui">［Z の増減値］</span></th><td>距離の 2 点の座標の差（X・Y・Z の成分）。ビューには X が赤、Y が緑、Z が青の線で出ます</td></tr>
+    <tr><th scope="row"><span class="ui">［X の増減値］</span>・<span class="ui">［Y の増減値］</span>・<span class="ui">［Z の増減値］</span></th><td>距離の 2 点の座標の差（X・Y・Z の成分）。ビューには X が赤、Y が緑、Z が青の線で出ます。<span class="ui">［中心合わせ］</span>では、1 つ目に選んだ物の中心から、2 つ目の中心（または足の点）までの差です</td></tr>
     <tr><th scope="row"><span class="ui">［最大距離］</span></th><td>2 つの要素の間の最も離れた距離</td></tr>
     <tr><th scope="row"><span class="ui">［平行距離］</span></th><td>平行な 2 つの面（直線）の間の距離</td></tr>
     <tr><th scope="row"><span class="ui">［角度］</span>・<span class="ui">［補角］</span></th><td>2 つの要素の間の角度と、180° との差（線と線・線と面・面と面・軸）</td></tr>
   </tbody>
 </table></div>
 <h3 id="measure-modes">距離の測り方を切り替える</h3>
-<p>ドックの<span class="ui">［最小距離］</span>・<span class="ui">［中心合わせ］</span>・<span class="ui">［最大距離］</span>の切り替えで、ビューに描く距離の線と、増減値の元になる 2 点を替えます。<span class="ui">［中心合わせ］</span>は、円・円筒・球の中心どうし、<span class="ui">［最大距離］</span>は最も離れた点の組です。</p>
+<p>ドックの<span class="ui">［最小距離］</span>・<span class="ui">［中心合わせ］</span>・<span class="ui">［最大距離］</span>の切り替えで、ビューに描く距離の線と、増減値の元になる 2 点を替えます。<span class="ui">［中心合わせ］</span>は、穴や円の中心からの距離です。2 つのうち少なくとも一方が、円・円弧のエッジ（中心）、円筒・円錐の面（軸）、球・ドーナツ形の面（中心）、点のときに測れます。もう一方は、何でもかまいません。ただし、2 つの軸（円筒や円錐の面、直線のエッジ）が、ほとんど平行でわずかに傾いていて、いちばん近づく所が選んだ物からとても遠いときは、距離を出さず、理由を表示します。軸を平行に直すか、<span class="ui">［最小距離］</span>で測ります。<span class="ui">［最大距離］</span>は最も離れた点の組です。値が無いときは、ドックの下に理由が出ます。</p>
+<div class="table-wrap"><table>
+  <caption><span class="ui">［中心合わせ］</span>で測る場所</caption>
+  <thead><tr><th>選んだ 2 つ</th><th>測る場所</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">穴の縁（円）と板の辺</th><td>穴の中心から、辺の直線への垂直の距離</td></tr>
+    <tr><th scope="row">穴の縁（円）と板の側面</th><td>穴の中心から、面への垂直の距離</td></tr>
+    <tr><th scope="row">穴の壁（円筒）どうし</th><td>軸と軸の距離</td></tr>
+    <tr><th scope="row">穴の壁と側面</th><td>軸と面の距離（軸と面が平行なとき。交わるときは値がありません）</td></tr>
+    <tr><th scope="row">穴の壁と辺・作業軸</th><td>軸と直線の距離</td></tr>
+    <tr><th scope="row">点・球と何か</th><td>点（中心）からの距離</td></tr>
+    <tr><th scope="row">どちらにも中心が無い（辺と辺・辺と面・面と面）</th><td>値がありません。<span class="ui">［最小距離］</span>や<span class="ui">［平行距離］</span>で測ります</td></tr>
+  </tbody>
+</table></div>
 <figure id="fig-12_measure_max"><a class="zoom" href="images/12_measure_max.png"><img src="images/12_measure_max.png" alt="［最大距離］に切り替えたところ。線の位置と、ドックの［最大距離］の値（123.886 mm）が替わりました。" width="700" height="435" loading="lazy"></a><figcaption><span class="figno">図 12-4</span> <span class="ui">［最大距離］</span>に切り替えたところ。線の位置と、ドックの<span class="ui">［最大距離］</span>の値（<code>123.886 mm</code>）が替わりました。</figcaption></figure>
 <h3 id="measure-frame">座標系を指定する</h3>
 <p>位置と増減値は、ドックの<span class="ui">［座標系］</span>で、<span class="ui">［ワールド］</span>か、作った UCS（ユーザー座標系）の値にできます。UCS は、リボンの<span class="ui">［3D モデル］</span>タブ →<span class="ui">［作業フィーチャ］</span>パネル →<span class="ui">［UCS］</span>で作ります（<a href="05_work_features.html">第 5 章</a>）。UCS が無いときは、<span class="ui">［ワールド］</span>だけです。</p>
@@ -160,7 +179,7 @@
   <li><p><span class="ui">［すべてコピー］</span>は、ドックの内容をテキストでクリップボードに写します。</p></li>
   <li><p>値の単位は、ドキュメントの単位です（<span class="ui">［単位と精度］</span>）。</p></li>
 </ul>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>計測のツールは、パーツのモードで使います。アセンブリのタブでは、別々のコンポーネントの面どうしを測れます（<a href="19_assembly.html#assembly-measure">第 19 章</a>）。スケッチを編集している間は使えません。残した計測を、ビューに常に描く設定はありません（値はブラウザの<span class="ui">［計測］</span>に出ます）。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>計測は、パーツでもアセンブリでも使えます。アセンブリでは、別々のコンポーネントの面どうしを測れます（<a href="19_assembly.html#assembly-measure">第 19 章</a>）。スケッチを編集している間は使えないので、先にスケッチを終了します。残した計測を、ビューに常に描く設定はありません（値はブラウザの<span class="ui">［計測］</span>に出ます）。</p></aside>
 
 <h2 id="mass"><span class="secno">12.3</span> 物理プロパティ</h2>
 <p><span class="ui">［物理プロパティ］</span>は、パーツの質量・面積・体積・重心・慣性を求めます。質量は、材料の密度を掛けた値です。</p>
@@ -168,7 +187,7 @@
 <ol class="steps">
   <li><p>リボンの<span class="ui">［検査］</span>タブ →<span class="ui">［計測］</span>パネル →<span class="ui">［物理プロパティ］</span>をクリックします。ダイアログが開きます。</p></li>
   <li><p>値が古いとき（形を変えたあと）は、<span class="ui">［更新］</span>を押します。ダイアログを開いたまま形を変えると、「<code>モデルが変わりました。[更新]を押してください。</code>」と出て、値は<span class="ui">［N/A］</span>になります。</p>
-    <figure id="fig-12_mass_bodies"><a class="zoom" href="images/12_mass_bodies.png"><img src="images/12_mass_bodies.png" alt="物理プロパティ。左が鋼、右がアルミの 2 つのボディなので、［密度］はボディごとに異なると出て、下の表にボディごとの値が並びます。" width="480" height="713" loading="lazy"></a><figcaption><span class="figno">図 12-9</span> 物理プロパティ。左が鋼、右がアルミの 2 つのボディなので、<span class="ui">［密度］</span>は<code>ボディごとに異なる</code>と出て、下の表にボディごとの値が並びます。</figcaption></figure></li>
+    <figure id="fig-12_mass_bodies"><a class="zoom" href="images/12_mass_bodies.png"><img src="images/12_mass_bodies.png" alt="物理プロパティ。左が鋼、右がアルミの 2 つのボディなので、［密度］はボディごとに異なると出て、下の表にボディごとの値が並びます。" width="498" height="713" loading="lazy"></a><figcaption><span class="figno">図 12-9</span> 物理プロパティ。左が鋼、右がアルミの 2 つのボディなので、<span class="ui">［密度］</span>は<code>ボディごとに異なる</code>と出て、下の表にボディごとの値が並びます。</figcaption></figure></li>
 </ol>
 <div class="table-wrap"><table>
   <caption>ダイアログの項目</caption>
@@ -178,7 +197,7 @@
     <tr><th scope="row"><span class="ui">［要求される精度］</span></th><td>計算の精度。<code>非常に高い（相対誤差 1e-12）</code>に固定です。選べません</td></tr>
     <tr><th scope="row"><span class="ui">［質量］</span>・<span class="ui">［面積］</span>・<span class="ui">［体積］</span></th><td>パーツ全体の値</td></tr>
     <tr><th scope="row"><span class="ui">［重心］</span></th><td>ワールドの原点から見た重心の X・Y・Z</td></tr>
-    <tr><th scope="row"><span class="ui">［境界ボックス］</span>・<span class="ui">［向き付き境界ボックス］</span></th><td>軸に平行な外接箱と、最小の外接箱（向きつき）の大きさ</td></tr>
+    <tr><th scope="row"><span class="ui">［境界ボックス］</span>・<span class="ui">［向き付き境界ボックス］</span></th><td>軸に平行な外接箱と、向きを合わせた小さい外接箱の大きさ。向き付きの箱は、軸に平行な箱より大きくなることはありません。穴のある板や傾けた板でも、板の大きさが出ます</td></tr>
     <tr><th scope="row"><span class="ui">［慣性プロパティ］</span></th><td><span class="ui">［主慣性モーメント］</span>（主軸まわり）・<span class="ui">［グローバル］</span>（ワールドの原点まわり）・<span class="ui">［重心］</span>（重心まわり）を切り替えます。主軸と回転半径も出ます</td></tr>
     <tr><th scope="row"><span class="ui">［慣性プロパティの計算に負の積分を使用］</span></th><td>慣性乗積の符号の決め方です。既定はオンです</td></tr>
     <tr><th scope="row">下の表</th><td>ボディごとの材料・密度・質量・体積（ボディが複数のとき）</td></tr>
@@ -188,14 +207,17 @@
 <ol class="steps">
   <li><p>材料を選んだ状態で、<span class="ui">［密度］</span>の右の欄に密度を入力します（<code>8</code> のように単位を省くと、<code>g/cm³</code> です。<code>8000 kg/m^3</code> のような単位付きも書けます）。</p></li>
   <li><p><span class="ui">［密度を上書き］</span>を押します。<span class="ui">［更新］</span>を押すと、新しい質量になります。</p>
-    <figure id="fig-12_mass_override"><a class="zoom" href="images/12_mass_override.png"><img src="images/12_mass_override.png" alt="鋼の板の密度を 8 g/cm³ に上書きしたあと。材料の表示が鋼（変更）になり、質量は 0.451913 kg に変わりました。" width="364" height="463" loading="lazy"></a><figcaption><span class="figno">図 12-10</span> 鋼の板の密度を <code>8 g/cm³</code> に上書きしたあと。材料の表示が<code>鋼（変更）</code>になり、質量は <code>0.451913 kg</code> に変わりました。</figcaption></figure></li>
+    <figure id="fig-12_mass_override"><a class="zoom" href="images/12_mass_override.png"><img src="images/12_mass_override.png" alt="鋼の板の密度を 8 g/cm³ に上書きしたあと。材料の表示が鋼（変更）になり、質量は 0.451913 kg に変わりました。" width="377" height="463" loading="lazy"></a><figcaption><span class="figno">図 12-10</span> 鋼の板の密度を <code>8 g/cm³</code> に上書きしたあと。材料の表示が<code>鋼（変更）</code>になり、質量は <code>0.451913 kg</code> に変わりました。</figcaption></figure></li>
 </ol>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>上書きは、ドキュメントの中の材料の値を変えます（同梱のライブラリは変わりません）。材料の無いパーツでは、先に材料を選びます。ボディごとに材料が違うときは、<a href="#material">材料</a>のダイアログで変えます。</p></aside>
 <ul>
+  <li><p>失敗したフィーチャがあるときや、<span class="ui">［パーツの終端］</span>より後ろにフィーチャがあるときは、ダイアログに注意が出ます。値は、そのフィーチャを除いた形のものです。</p></li>
+  <li><p>読み込んだメッシュ（STL など）のボディも、質量・体積・重心・慣性に入ります。メッシュが閉じていないと体積が決まらないので、質量・体積・重心・慣性は <code>N/A</code> になり、どのボディかが出ます。<code>mass()</code>・<code>volume()</code>・<code>cog_x()</code> などの式もエラーになります。表面積と境界ボックスは出ます。アセンブリでは、そのコンポーネントを合計に入れず、理由を出します。面や辺でくっついた 2 つの立体が 1 つのメッシュに入っていても、それぞれが閉じていれば計算できます。</p></li>
   <li><p><span class="ui">［クリップボード］</span>は、値をテキストでコピーします。</p></li>
   <li><p>質量の単位（<code>kg</code>・<code>g</code>）は、リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［オプション］</span>パネル →<span class="ui">［単位と精度］</span>で決めます。</p></li>
   <li><p>材料や外観を替えても、形は再計算されません。質量だけが、新しい密度で求め直されます。</p></li>
   <li><p>構成のメンバーが材料を上書きしているときは、そのメンバーの材料で計算します（<a href="11_configurations.html">第 11 章</a>）。</p></li>
+  <li><p>構成の表の材料の名前が質量に効いていないときは、このダイアログの下と、構成の表のセルが知らせます。材料の名前を入力し直します。</p></li>
 </ul>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の iProperty の<span class="ui">［物理］</span>タブに当たります。要求される精度は選べません。mass() などの値を iProperties のプロパティにリンクする方法は<a href="10_parameters.html#iproperties">第 10 章</a>にあります。</p></aside>
 
@@ -204,20 +226,46 @@
 <ol class="steps">
   <li><p>パーツ全体に割り当てるときは、何も選ばない状態にします。ボディだけに割り当てるときは、ブラウザかビューでボディを選びます。ダイアログを開いたあとでも選び直せて、上の行（割り当て先）が、選択に合わせて変わります。</p></li>
   <li><p>リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［材料と外観］</span>パネル →<span class="ui">［材料］</span>をクリックします。</p></li>
-  <li><p>左の一覧で材料を選びます。右に、その材料の物性と出典が出ます。</p>
+  <li><p>左の一覧で材料を選びます。右に、その材料の物性と出典が出ます。一覧の上の<span class="ui">［検索］</span>の欄に名前の一部（例: <code>SUS</code>、<code>A50</code>）を打つと、一覧が絞られます。<code>真鍮</code>・<code>ステンレス</code>・<code>チタン</code>のような呼び名や、<code>stainless</code> のような英語でも見つかります（例: <code>真鍮</code>では C3604 と黄銅 C26000）。ひらがなとカタカナは区別しません。</p>
     <figure id="fig-12_material_dialog"><a class="zoom" href="images/12_material_dialog.png"><img src="images/12_material_dialog.png" alt="材料のダイアログ。上の行に、割り当て先（ボディに割り当て: 押し出し2 のボディ）が出ます。［黄銅 C26000］を選んだところです。" width="489" height="428" loading="lazy"></a><figcaption><span class="figno">図 12-11</span> 材料のダイアログ。上の行に、割り当て先（<code>ボディに割り当て: 押し出し2 のボディ</code>）が出ます。<span class="ui">［黄銅 C26000］</span>を選んだところです。</figcaption></figure></li>
   <li><p><span class="ui">［選択範囲に割り当て］</span>を押します。ダイアログは開いたままなので、ほかのボディを選んで続けて割り当てられます。終わったら<span class="ui">［閉じる］</span>で閉じます。</p>
     <figure id="fig-12_material_assigned"><a class="zoom" href="images/12_material_assigned.png"><img src="images/12_material_assigned.png" alt="割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの［材料］が［黄銅 C26000］になり、色も黄銅色です。" width="361" height="753" loading="lazy"></a><figcaption><span class="figno">図 12-12</span> 割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの<span class="ui">［材料］</span>が<span class="ui">［黄銅 C26000］</span>になり、色も黄銅色です。</figcaption></figure></li>
 </ol>
 <ul>
-  <li><p>一覧の分類は<span class="ui">［ドキュメント材料］</span>（このドキュメントが持つ材料）と、同梱のライブラリです。ライブラリには、<span class="ui">［一般］</span>・<span class="ui">［鋼］</span>・<span class="ui">［ステンレス鋼 304］</span>・<span class="ui">［アルミニウム 6061］</span>・<span class="ui">［銅 C11000］</span>・<span class="ui">［焼なまし銅（IACS）］</span>・<span class="ui">［黄銅 C26000］</span>・<span class="ui">［真空］</span>があります。物性の値ごとに、出典が書かれています。</p></li>
+  <li><p>一覧には、<span class="ui">［ドキュメント材料］</span>（このドキュメントが持つ材料）、<span class="ui">［自分の材料］</span>、同梱の JIS の材料、同梱の基本の材料の順に出ます。基本の材料は<span class="ui">［一般］</span>・<span class="ui">［鋼］</span>・<span class="ui">［ステンレス鋼 304］</span>・<span class="ui">［アルミニウム 6061］</span>・<span class="ui">［銅 C11000］</span>・<span class="ui">［焼なまし銅（IACS）］</span>・<span class="ui">［黄銅 C26000］</span>・<span class="ui">［真空］</span>です。物性の値ごとに、出典が書かれています。</p></li>
+  <li><p>JIS の材料は、SS400、S45C、SUS304、SUS316L、SUS430、純鉄、A5052、A6061、A7075、A2017、C1020、C1100、C3604、TP340、Ti-6Al-4V、タングステン、PEEK、PTFE、POM、MC ナイロン、アルミナ 99.5% です。値は公開された資料の代表値で、持っていない物性がある材料もあります（例: TP340 は密度だけ）。設計の保証値が必要なときは、材料の供給元の値を確かめます。</p></li>
   <li><p>割り当てると、ライブラリの材料の値がドキュメントに写されます。ライブラリが後で変わっても、ドキュメントの値は変わりません。「<code>ライブラリにこの材料の新しい値があります。</code>」と知らせます。</p></li>
   <li><p><span class="ui">［割り当てを解除］</span>は、ボディの材料を外してパーツの材料に戻し、パーツの材料を外して既定の材料（<span class="ui">［一般］</span>、1 g/cm³）に戻します。</p></li>
   <li><p>密度の優先順位は、ボディの材料 → パーツの材料 → 既定の材料です。</p></li>
 </ul>
+<h3 id="material-new">新しい材料を作る・複製する</h3>
+<p>同梱に無い材料は、自分で作れます。</p>
+<ol class="steps">
+  <li><p>材料のダイアログで<span class="ui">［新規］</span>（値を入れる）か、もとにする材料を選んで<span class="ui">［複製］</span>を押します。右の欄が<span class="ui">［新しい材料］</span>になります。</p></li>
+  <li><p>名前と密度を入れます。密度は必ず入れます。空のままにしたヤング率とポアソン比は、値なしになります。複製では、空の欄はもとの値（薄く出ている値）になります。</p></li>
+  <li><p><span class="ui">［作成］</span>を押します。このドキュメントの材料になり、一覧の<span class="ui">［ドキュメント材料］</span>に出ます。<kbd>Ctrl</kbd>+<kbd>Z</kbd> で消せます。</p></li>
+</ol>
+<p>作成の途中で一覧の材料を選ぶと、作成をやめます。作成をやめるか<span class="ui">［作成］</span>を押すまで、<span class="ui">［選択範囲に割り当て］</span>は押せません。同梱の材料・自分の材料・このドキュメントの材料と同じ名前は使えません。</p>
+
+<h3 id="material-mine">自分の材料（どのドキュメントでも使う）</h3>
+<p>よく使う材料は、保存しておくと、ほかのドキュメントでも選べます。</p>
+<ol class="steps">
+  <li><p><span class="ui">［ドキュメント材料］</span>の行を選び、<span class="ui">［自分の材料に保存］</span>を押します。欄に打った値があれば、先にこのドキュメントの材料に入れてから保存します。下に<code>自分の材料に保存しました: 名前</code>と出ます。</p></li>
+  <li><p>別のドキュメントでは、<span class="ui">［自分の材料］</span>の行として一覧に出ます。割り当て方は同梱の材料と同じです。</p></li>
+  <li><p>値を直して同じ名前でもう一度保存すると、置き換えるかを聞かれます。</p></li>
+  <li><p>消すときは<span class="ui">［自分の材料］</span>の行を選び、<span class="ui">［自分の材料から削除］</span>を押します。元に戻せません。ドキュメントで使っている材料は残ります。</p></li>
+</ol>
+<ul>
+  <li><p>保存先は、このパソコンの設定のフォルダの <code>materials</code> フォルダです（材料 1 つがファイル 1 つ）。別のパソコンには自動で移りません。ドキュメントは材料の値を持つので、別のパソコンでも質量は同じです。そのパソコンでもう一度保存すれば、自分の材料に入ります。</p></li>
+  <li><p>読めないファイルや、値の単位が合わないファイルがあると、ダイアログの下に名前が出ます。そのファイルは使わず、直しも消しもしません。</p></li>
+  <li><p>EMRM-CAD を 2 つ起動していて、もう一方で自分の材料の値を変えたときは、<span class="ui">［選択範囲に割り当て］</span>を押しても割り当てず、新しい値を表示します。値を確かめて、もう一度押します。</p></li>
+  <li><p>同じ名前の材料が 2 つ以上あるときは、<code>Alloy (m5, 3 g/cm³)</code> のように、名前の後に番号と密度が付きます。</p></li>
+</ul>
+
 <h3 id="material-edit">ドキュメントの材料を編集する</h3>
 <p>右下の<span class="ui">［ドキュメント材料の編集］</span>で、ドキュメントが持つ材料の<span class="ui">［名前］</span>・<span class="ui">［密度］</span>・<span class="ui">［ヤング率］</span>・<span class="ui">［ポアソン比］</span>を書き換えて、<span class="ui">［変更を適用］</span>を押します。ライブラリの材料を選んだ状態で編集すると、先にドキュメントに写されます。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>利用者のライブラリ（材料の追加・保存）はありません。値を変えたいときは、ドキュメントの材料を編集します。<span class="ui">［焼なまし銅（IACS）］</span>と<span class="ui">［真空］</span>は、電磁場解析の物性（導電率・比誘電率・比透磁率）を持ちます（<a href="16_em_solver.html">第 16 章</a>）。</p></aside>
+<p>値が近くて名前の違う材料を作るときは、もとの材料を選んで<span class="ui">［複製］</span>を押し、名前を付けて<span class="ui">［作成］</span>を押します。ドキュメントに写した材料の名前を変えると、ライブラリの同じ材料がまた一覧に出ます。同じドキュメントの材料を複数のボディに割り当てていると、名前を変えたときに全部の表示が変わります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>このドキュメントだけ値を変えるときは、ドキュメントの材料を編集します。<span class="ui">［焼なまし銅（IACS）］</span>と<span class="ui">［真空］</span>は、電磁場解析の物性（導電率・比誘電率・比透磁率）を持ちます（<a href="16_em_solver.html">第 16 章</a>）。</p></aside>
 
 <h2 id="appearance"><span class="secno">12.5</span> 外観（色と透明度）</h2>
 <p>面やボディに、色と透明度を付けます。色は、ビューの表示と、STEP のエクスポートに効きます。</p>
@@ -253,7 +301,7 @@
   <caption>調べる項目</caption>
   <thead><tr><th>重大度</th><th>出る文</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><span class="ui">［エラー］</span></th><td><code>不正なトポロジまたはジオメトリ（…）</code></td><td>形のデータが矛盾しています</td></tr>
+    <tr><th scope="row"><span class="ui">［エラー］</span></th><td><code>不正なトポロジまたはジオメトリ（…）</code></td><td>形のデータ（面・エッジ・頂点のつながり方と形）が矛盾しています</td></tr>
     <tr><th scope="row"><span class="ui">［エラー］</span></th><td><code>自己交差</code></td><td>面や稜線が自分自身と交わっています</td></tr>
     <tr><th scope="row"><span class="ui">［エラー］</span></th><td><code>エッジの曲線が面に乗っていません（…）</code></td><td>エッジと面がずれています</td></tr>
     <tr><th scope="row"><span class="ui">［エラー］</span></th><td><code>ソリッドのシェルが閉じていません</code>・<code>フリー エッジ: 1 つの面だけが使っています</code></td><td>開いた面（穴の空いたソリッド）です</td></tr>
@@ -305,8 +353,8 @@
 </aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="11_configurations.html"><span class="dir">前の章</span>第 11 章 構成</a><a class="next" rel="next" href="13_files.html"><span class="dir">次の章</span>第 13 章 ファイル</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="11_configurations.html"><span class="dir">前の章</span>第 11 章 構成</a><a class="next" rel="next" href="13_files.html"><span class="dir">次の章</span>第 13 章 ファイル</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

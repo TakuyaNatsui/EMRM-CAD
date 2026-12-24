@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -88,7 +91,7 @@
 </ul>
 <figure id="fig-08_body_menu"><a class="zoom" href="images/08_body_menu.png"><img src="images/08_body_menu.png" alt="ボディの行の右クリックのメニュー。［結合］・［分割］・［ボディを移動］・［ボディを削除］・［ボディの名前を変更］があります。" width="193" height="294" loading="lazy"></a><figcaption><span class="figno">図 8-2</span> ボディの行の右クリックのメニュー。<span class="ui">［結合］</span>・<span class="ui">［分割］</span>・<span class="ui">［ボディを移動］</span>・<span class="ui">［ボディを削除］</span>・<span class="ui">［ボディの名前を変更］</span>があります。</figcaption></figure>
 <p>ボディを操作するコマンドは、リボンの<span class="ui">［3D モデル］</span>タブの<span class="ui">［修正］</span>パネルにあります。</p>
-<figure id="fig-08_ribbon_modify"><a class="zoom" href="images/08_ribbon_modify.png"><img src="images/08_ribbon_modify.png" alt="［修正］パネル。この章で説明する 4 つのコマンドが並びます。" width="554" height="90" loading="lazy"></a><figcaption><span class="figno">図 8-3</span> <span class="ui">［修正］</span>パネル。この章で説明する 4 つのコマンドが並びます。</figcaption></figure>
+<figure id="fig-08_ribbon_modify"><a class="zoom" href="images/08_ribbon_modify.png"><img src="images/08_ribbon_modify.png" alt="［修正］パネル。この章で使うのは、この中の［結合］・［分割］・［ボディを移動］・［ボディを削除］の 4 つです。" width="554" height="90" loading="lazy"></a><figcaption><span class="figno">図 8-3</span> <span class="ui">［修正］</span>パネル。この章で使うのは、この中の<span class="ui">［結合］</span>・<span class="ui">［分割］</span>・<span class="ui">［ボディを移動］</span>・<span class="ui">［ボディを削除］</span>の 4 つです。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>ボディを操作するコマンド</caption>
   <thead><tr><th>コマンド</th><th>できること</th><th>節</th></tr></thead>
@@ -130,13 +133,13 @@
   </tbody>
 </table></div>
 <div class="figrow">
-  <figure id="fig-08_combine_cut"><a class="zoom" href="images/08_combine_cut.png"><img src="images/08_combine_cut.png" alt="［カット］。ブロックの上面に、コイルの形の溝ができます。" width="340" height="286" loading="lazy"></a><figcaption><span class="figno">図 8-5</span> <span class="ui">［カット］</span>。ブロックの上面に、コイルの形の溝ができます。</figcaption></figure>
+  <figure id="fig-08_combine_cut"><a class="zoom" href="images/08_combine_cut.png"><img src="images/08_combine_cut.png" alt="［カット］。ブロックからコイルの形が削られます。上面に見えるのは、コイルが上へ抜ける所の三日月形の溝です（残りの溝はブロックの内部にあります）。" width="340" height="286" loading="lazy"></a><figcaption><span class="figno">図 8-5</span> <span class="ui">［カット］</span>。ブロックからコイルの形が削られます。上面に見えるのは、コイルが上へ抜ける所の三日月形の溝です（残りの溝はブロックの内部にあります）。</figcaption></figure>
   <figure id="fig-08_combine_join"><a class="zoom" href="images/08_combine_join.png"><img src="images/08_combine_join.png" alt="［結合］。コイルがブロックにつながり、1 つのボディになります。" width="340" height="286" loading="lazy"></a><figcaption><span class="figno">図 8-6</span> <span class="ui">［結合］</span>。コイルがブロックにつながり、1 つのボディになります。</figcaption></figure>
   <figure id="fig-08_combine_intersect"><a class="zoom" href="images/08_combine_intersect.png"><img src="images/08_combine_intersect.png" alt="［交差］。コイルのうち、ブロックの中にある部分だけが残ります。" width="340" height="286" loading="lazy"></a><figcaption><span class="figno">図 8-7</span> <span class="ui">［交差］</span>。コイルのうち、ブロックの中にある部分だけが残ります。</figcaption></figure>
 </div>
 <p>3 つの写真は、<span class="ui">［ツール ボディを保持］</span>のチェックを外して撮っています。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>結果のボディは、ベース ボディの名前と材料を引き継ぎます。ツールがベースに触れていないときは、フィーチャが<span class="ui">［エラー］</span>になります。ブラウザのツールチップに「どのボディにも触れていません」と出ます。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>エッジや頂点だけで接している 2 つのソリッドを<span class="ui">［結合］</span>しても、1 つにはなりません。別々のソリッドのまま、<span class="ui">［警告］</span>が出ます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>結果のボディは、ベース ボディの名前と材料を引き継ぎます。<span class="ui">［カット］</span>と<span class="ui">［交差］</span>で、ツールがベースに重なっていないときは、フィーチャが<span class="ui">［エラー］</span>になり、「カットする形がボディと重なっていないため、何も削られませんでした」「形どうしが重なっていないため、共通の部分がなく、材料が残りませんでした」と出ます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>離れているソリッドや、エッジや頂点だけで接しているソリッドを<span class="ui">［結合］</span>しても、1 つにはなりません。別々のソリッドのまま、<span class="ui">［警告］</span>が出て、どちらの理由かが分かります。</p></aside>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>演算は<span class="ui">［結合］</span>・<span class="ui">［カット］</span>・<span class="ui">［交差］</span>の 3 つです。Inventor の<span class="ui">［新規ソリッド］</span>に当たる演算はありません。ツールが複数のときの<span class="ui">［交差］</span>は、ツール全体の和とベースの共通部分になります。</p></aside>
 
 <h2 id="split"><span class="secno">8.3</span> ボディを分割する</h2>
@@ -147,14 +150,17 @@
   <li><p><span class="ui">［方法］</span>を選びます。<span class="ui">［ソリッドを分割］</span>は片をそれぞれ別のボディにし、<span class="ui">［ソリッドをトリム］</span>は片側を捨てます。</p></li>
   <li><p><span class="ui">［分割ツール］</span>に、切る平面を選びます。作業平面・原点の平面・平らな面が選べます。面を選んだときは、その面を平面として無限に延ばした所で切ります。</p>
     <figure id="fig-08_split_form"><a class="zoom" href="images/08_split_form.png"><img src="images/08_split_form.png" alt="分割のフォーム。［方法］は［ソリッドを分割］です。切る平面は、題材の［分割の平面］（作業平面）で、切るボディは［Cavity］です。" width="360" height="255" loading="lazy"></a><figcaption><span class="figno">図 8-8</span> 分割のフォーム。<span class="ui">［方法］</span>は<span class="ui">［ソリッドを分割］</span>です。切る平面は、題材の<span class="ui doc">［分割の平面］</span>（作業平面）で、切るボディは<span class="ui doc">［Cavity］</span>です。</figcaption></figure></li>
-  <li><p><span class="ui">［ソリッド］</span>に、切るボディを選びます。空のままにすると、分割ツールが切るボディのすべてが対象になります。</p></li>
+  <li><p><span class="ui">［ソリッド］</span>に、対象のボディを選びます。空のままにすると、すべてのソリッドが対象になります。</p></li>
   <li><p><span class="ui">［OK］</span>で確定します。</p>
     <figure id="fig-08_split_result"><a class="zoom" href="images/08_split_result.png"><img src="images/08_split_result.png" alt="分割の結果（［分割1］の直後までロールバックしたところ）。ブロックが 2 つのボディに分かれました。青い片は［Core］です。" width="700" height="589" loading="lazy"></a><figcaption><span class="figno">図 8-9</span> 分割の結果（<span class="ui">［分割1］</span>の直後までロールバックしたところ）。ブロックが 2 つのボディに分かれました。青い片は<span class="ui doc">［Core］</span>です。</figcaption></figure></li>
 </ol>
 <p>平面の位置は、作業平面の<span class="ui">［オフセット］</span>で変えられます。位置を変えると、片の大きさが変わります。平面がボディに届かなくなると、分割は<span class="ui">［エラー］</span>になり、「分割ツールはどのボディとも交わりません」と出ます。戻すと直ります。</p>
 <h3 id="split-trim">片側を捨てる（トリム）</h3>
-<p><span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にすると、<span class="ui">［反転］</span>の欄が出ます。平面の法線の向きにある側が、既定で捨てられます。<span class="ui">［反転］</span>にチェックを入れると、捨てる側が逆になります。</p>
-<figure id="fig-08_trim_form"><a class="zoom" href="images/08_trim_form.png"><img src="images/08_trim_form.png" alt="［方法］を［ソリッドをトリム］にしたフォーム。［反転］が増えます。" width="360" height="295" loading="lazy"></a><figcaption><span class="figno">図 8-10</span> <span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にしたフォーム。<span class="ui">［反転］</span>が増えます。</figcaption></figure>
+<p><span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にすると、<span class="ui">［反転］</span>と<span class="ui">［捨てる側のソリッドも削除］</span>の欄が出ます。平面の法線の向きにある側が、既定で捨てられます。<span class="ui">［反転］</span>にチェックを入れると、捨てる側が逆になります。</p>
+<p>平面が切らないソリッドでも、全部が捨てる側にあれば、いっしょに消えます（平面に触れているだけのソリッドも同じです）。残す側にあるソリッドは、そのままです。消したくないソリッドがあるときは、<span class="ui">［ソリッド］</span>の欄で、対象のソリッドだけを選びます。</p>
+<p>対象のソリッドの全部が捨てる側にあると、分割は<span class="ui">［エラー］</span>になり、「どのソリッドも全部が捨てる側にあります」と出ます。<span class="ui">［反転］</span>で、捨てる側を変えます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>古いファイルのトリムは、保存したときと同じ形で開きます。捨てる側に全部があるソリッドが残っているときは、分割に<span class="ui">［警告］</span>が出て、残っているソリッドの名前が分かります。消すには、分割を編集して<span class="ui">［捨てる側のソリッドも削除］</span>にチェックを入れます。</p></aside>
+<figure id="fig-08_trim_form"><a class="zoom" href="images/08_trim_form.png"><img src="images/08_trim_form.png" alt="［方法］を［ソリッドをトリム］にしたフォーム。［反転］と［捨てる側のソリッドも削除］が増えます。" width="360" height="295" loading="lazy"></a><figcaption><span class="figno">図 8-10</span> <span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にしたフォーム。<span class="ui">［反転］</span>と<span class="ui">［捨てる側のソリッドも削除］</span>が増えます。</figcaption></figure>
 <div class="figrow">
   <figure id="fig-08_trim_result"><a class="zoom" href="images/08_trim_result.png"><img src="images/08_trim_result.png" alt="トリム。平面の法線の向きの片が捨てられました。" width="460" height="387" loading="lazy"></a><figcaption><span class="figno">図 8-11</span> トリム。平面の法線の向きの片が捨てられました。</figcaption></figure>
   <figure id="fig-08_trim_flip"><a class="zoom" href="images/08_trim_flip.png"><img src="images/08_trim_flip.png" alt="［反転］を入れると、反対の片が捨てられます。" width="460" height="387" loading="lazy"></a><figcaption><span class="figno">図 8-12</span> <span class="ui">［反転］</span>を入れると、反対の片が捨てられます。</figcaption></figure>
@@ -184,7 +190,7 @@
 </table></div>
 <figure id="fig-08_move_rotate_form"><a class="zoom" href="images/08_move_rotate_form.png"><img src="images/08_move_rotate_form.png" alt="［種類］を［線を中心に回転］にしたフォーム。［回転軸］に原点の［Z 軸］を選び、［角度］が 90 deg です。" width="360" height="330" loading="lazy"></a><figcaption><span class="figno">図 8-15</span> <span class="ui">［種類］</span>を<span class="ui">［線を中心に回転］</span>にしたフォーム。<span class="ui">［回転軸］</span>に原点の<span class="ui">［Z 軸］</span>を選び、<span class="ui">［角度］</span>が <code>90 deg</code> です。</figcaption></figure>
 <p><span class="ui">［コピーを作成］</span>にチェックを入れると、元のボディをそのまま残し、動かした写しが新しいボディになります。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>フリー ドラッグの回転の中心は、動かすボディ全体の外接箱の中心（トライアドの原点）です。X → Y → Z の順に、世界の軸と平行な軸のまわりに回してから、移動します。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>フリー ドラッグの回転の中心は、動かすボディ全体の外接箱（形がちょうど収まる直方体）の中心（トライアドの原点）です。X → Y → Z の順に、世界の軸と平行な軸のまわりに回してから、移動します。</p></aside>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>移動量と回転量がすべて 0 のときは、フィーチャが<span class="ui">［エラー］</span>になります（「この移動ではボディの位置が変わりません」）。</p></aside>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>移動しても、ボディの名前と面の名前は変わりません。後ろのフィーチャの参照は、そのまま動いたボディに付きます。コピーは新しいボディで、面は元の面とは別の名前になります。</p></aside>
 
@@ -205,8 +211,8 @@
 <h3 id="rename">名前を付ける</h3>
 <ol class="steps">
   <li><p>ブラウザの<span class="ui">［ソリッド ボディ］</span>の下で、ボディの行をクリックします。</p></li>
-  <li><p><kbd>F2</kbd>（<span class="ui">［名前の変更］</span>）を押します。行がその場で編集できるようになります。右クリックのメニューの<span class="ui">［ボディの名前を変更］</span>でも同じです。</p>
-    <figure id="fig-08_rename_f2"><a class="zoom" href="images/08_rename_f2.png"><img src="images/08_rename_f2.png" alt="［Core］の行を選んで &lt;kbd&gt;F2&lt;/kbd&gt; を押したところ。名前の欄が開き、全部が選ばれています。" width="360" height="302" loading="lazy"></a><figcaption><span class="figno">図 8-17</span> <span class="ui doc">［Core］</span>の行を選んで <kbd>F2</kbd> を押したところ。名前の欄が開き、全部が選ばれています。</figcaption></figure></li>
+  <li><p><kbd>F2</kbd>（<span class="ui">［名前の変更］</span>）を押します。行がその場で編集できるようになります。右クリックのメニューの<span class="ui">［ボディの名前を変更］</span>では、新しい名前を入れるダイアログが出ます。</p>
+    <figure id="fig-08_rename_f2"><a class="zoom" href="images/08_rename_f2.png"><img src="images/08_rename_f2.png" alt="［Core］の行を選んで F2 を押したところ。名前の欄が開き、全部が選ばれています。" width="360" height="302" loading="lazy"></a><figcaption><span class="figno">図 8-17</span> <span class="ui doc">［Core］</span>の行を選んで <kbd>F2</kbd> を押したところ。名前の欄が開き、全部が選ばれています。</figcaption></figure></li>
   <li><p>名前を入力して <kbd>Enter</kbd> で確定します。<kbd>Esc</kbd> で取り消します。</p></li>
 </ol>
 <p>名前を空にして確定すると、既定の名前（<span class="ui doc">［押し出し1 のボディ］</span>のように、作ったフィーチャの名前に基づく名前）に戻ります。分割で分けた片の 2 つ目以降は、分割のフィーチャの名前と片の番号が付いた名前（<span class="ui doc">［押し出し1 のボディ (分割1 の 2 番目の片)］</span>）になります。最初の片は、元のボディの名前のままです。名前の変更は、1 回が 1 つの Undo の項目です。</p>
@@ -234,12 +240,12 @@
   <li><p>名前付き STEP を書き出すとき: <a href="16_em_solver.html">第 16 章 電磁場解析で使うとき</a></p></li>
 </ul>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/split_bodies.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>ブラウザの<span class="ui">［結合1］</span>をダブルクリックし、<span class="ui">［ツール ボディを保持］</span>を外します。<span class="ui doc">［Coil］</span>が演算で使われて消えます。<span class="ui">［演算］</span>を<span class="ui">［交差］</span>にすると、<span class="ui doc">［Cavity］</span>がコイルの中の部分だけになります。<kbd>Esc</kbd> で取り消します。次に<span class="ui">［分割1］</span>をダブルクリックして<span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にします。<span class="ui doc">［Core］</span>が無くなるので、<span class="ui">［ボディを移動1］</span>がエラーになります。<span class="ui">［反転］</span>で捨てる側が替わります。最後に<span class="ui doc">［Core］</span>の行で <kbd>F2</kbd> を押して名前を変えます。</p>
+  <p>ブラウザの<span class="ui">［結合1］</span>をダブルクリックし、<span class="ui">［ツール ボディを保持］</span>を外します。<span class="ui doc">［Coil］</span>が演算で使われて消えます。<span class="ui">［演算］</span>を<span class="ui">［交差］</span>にすると、<span class="ui doc">［Cavity］</span>がコイルの中の部分だけになります。<kbd>Esc</kbd> で取り消します。次に<span class="ui">［分割1］</span>をダブルクリックし、<span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にして<span class="ui">［OK］</span>を押します。<span class="ui doc">［Core］</span>が無くなり、<span class="ui">［ボディを移動1］</span>がエラーになります。もう一度<span class="ui">［分割1］</span>を開いて<span class="ui">［反転］</span>を入れ、<span class="ui">［OK］</span>を押すと、残る側が逆になります。<kbd>Ctrl</kbd>+<kbd>Z</kbd> を 2 回押すと、<span class="ui doc">［Core］</span>が戻ります。最後に<span class="ui doc">［Core］</span>の行で <kbd>F2</kbd> を押して名前を変えます。</p>
 </aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="07_features_advanced.html"><span class="dir">前の章</span>第 7 章 フィーチャ（スイープ・ロフト・コイル・パターンなど）</a><a class="next" rel="next" href="09_browser.html"><span class="dir">次の章</span>第 9 章 ブラウザとフィーチャの管理</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="07_features_advanced.html"><span class="dir">前の章</span>第 7 章 フィーチャ（スイープ・ロフト・コイル・パターンなど）</a><a class="next" rel="next" href="09_browser.html"><span class="dir">次の章</span>第 9 章 ブラウザとフィーチャの管理</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

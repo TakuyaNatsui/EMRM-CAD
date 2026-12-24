@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li class="current"><a href="06_features_basic.html" aria-current="page"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a><ol class="toc-sections"><li><a href="06_features_basic.html#common"><span class="secno">6.1</span> フィーチャの作り方（共通）</a></li><li><a href="06_features_basic.html#extrude"><span class="secno">6.2</span> 押し出し</a></li><li><a href="06_features_basic.html#revolve"><span class="secno">6.3</span> 回転</a></li><li><a href="06_features_basic.html#hole"><span class="secno">6.4</span> 穴</a></li><li><a href="06_features_basic.html#fillet"><span class="secno">6.5</span> フィレット</a></li><li><a href="06_features_basic.html#chamfer"><span class="secno">6.6</span> 面取り</a></li><li><a href="06_features_basic.html#shell"><span class="secno">6.7</span> シェル</a></li><li><a href="06_features_basic.html#draft"><span class="secno">6.8</span> 勾配</a></li><li><a href="06_features_basic.html#rib"><span class="secno">6.9</span> リブ</a></li><li><a href="06_features_basic.html#primitives"><span class="secno">6.10</span> プリミティブ</a></li><li><a href="06_features_basic.html#next"><span class="secno">6.11</span> 次に読む章</a></li></ol></li>
@@ -75,9 +78,13 @@
 <li><a href="#revolve"><span class="secno">6.3</span> 回転</a></li>
 <li><a href="#hole"><span class="secno">6.4</span> 穴</a></li>
 <li class="sub"><a href="#hole-position">位置を決める</a></li>
+<li class="sub"><a href="#hole-face">面をクリックして穴を開ける</a></li>
+<li class="sub"><a href="#hole-circle">円のエッジをクリックして、同じ中心に開ける</a></li>
+<li class="sub"><a href="#hole-points">スケッチの点に開ける</a></li>
 <li class="sub"><a href="#hole-type">穴の種類</a></li>
 <li class="sub"><a href="#hole-standard">規格のサイズ・はめあい・等級</a></li>
 <li class="sub"><a href="#hole-shape">穴の形状（ザグリ・皿穴・スポットフェース）</a></li>
+<li class="sub"><a href="#hole-fastener">ボルトに合わせて座の寸法を入れる（締結タイプ）</a></li>
 <li class="sub"><a href="#hole-end">終了条件</a></li>
 <li class="sub"><a href="#hole-error">よくある失敗と直し方</a></li>
 <li><a href="#fillet"><span class="secno">6.5</span> フィレット</a></li>
@@ -115,17 +122,28 @@
 
 <h2 id="common"><span class="secno">6.1</span> フィーチャの作り方（共通）</h2>
 <p>この章のフィーチャは、どれも同じ流れで作ります。コマンドを押し、プロパティ パネルのフォームに入力し、ビューのプレビューを見ながら整え、<span class="ui">［OK］</span>で確定します。</p>
+<p>この章でよく出る言葉は 4 つです。くわしくは<a href="start_concepts.html">3D CAD の考え方</a>と<a href="appendix_d_glossary.html#words">用語集</a>にあります。</p>
+<div class="table-wrap"><table>
+  <caption>この章でよく出る言葉</caption>
+  <thead><tr><th>言葉</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">フィーチャ</th><td>押し出しや穴などの、形を作る操作 1 回分です。ブラウザに順に残り、後から直せます。</td></tr>
+    <tr><th scope="row">ボディ</th><td>できた立体 1 つ分です。</td></tr>
+    <tr><th scope="row">ソリッド</th><td>中身の詰まったボディです。</td></tr>
+    <tr><th scope="row">プロファイル</th><td>立体の元になる、スケッチの線で閉じた領域（断面の形）です。</td></tr>
+  </tbody>
+</table></div>
 <figure id="fig-06_extrude_screen"><a class="zoom" href="images/06_extrude_screen.png"><img src="images/06_extrude_screen.png" alt="押し出しを作っている途中の画面です。① 入力する欄のフォーム（プロパティ パネル）、② 結果のプレビュー、③ ドラッグできる矢印（ハンドル）、④ 数値の欄（HUD）、⑤ 確定のボタン（［OK］・［+］・［キャンセル］）です。" width="1000" height="786" loading="lazy"></a><figcaption><span class="figno">図 6-1</span> 押し出しを作っている途中の画面です。① 入力する欄のフォーム（プロパティ パネル）、② 結果のプレビュー、③ ドラッグできる矢印（ハンドル）、④ 数値の欄（HUD）、⑤ 確定のボタン（<span class="ui">［OK］</span>・<span class="ui">［+］</span>・<span class="ui">［キャンセル］</span>）です。</figcaption></figure>
 
 <h3 id="common-flow">作成の流れ</h3>
 <ol class="steps">
   <li><p>リボンの［3D モデル］タブのコマンドを押します（例: <span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>）。プロパティ パネルにフォームが出ます。</p></li>
-  <li><p>色付きの四角が付いた欄は、ビューやブラウザで選ぶ欄です。ビューのものをクリックすると、いま有効な欄に入り、同じ色で表示されます。必須の欄を選び終えると、次の必須の欄に進みます。</p></li>
-  <li><p>数値の欄に値を入れます。長さ・角度の欄には、式（<code>W / 2</code>）やパラメータの名前も入力できます（<a href="10_parameters.html">第 10 章</a>）。欄の右に、計算した値（<code>= 10.00 mm</code>）が出ます。</p></li>
+  <li><p>色付きの四角が付いた欄は、ビューやブラウザで選ぶ欄です。ビューのものをクリックすると、いま有効な欄に入り、同じ色で表示されます。必須の欄を選び終えると、次の必須の欄に進みます。パターンとミラーの<span class="ui">［フィーチャ］</span>のように続けて選べる欄は、選んだ後も有効なままです。次の欄をクリックしてから、続きを選びます（ブラウザの平面や軸の行は、クリックするとそのまま次の欄に入ります）。いま有効な欄は、左下の案内の<span class="ui doc">［選択］</span>で分かります。</p></li>
+  <li><p>数値の欄に値を入れます。欄をクリックすると今の値が全部選ばれるので、そのまま打つと置き換わります。長さ・角度の欄には、式（<code>W / 2</code>）やパラメータの名前も入力できます（<a href="10_parameters.html">第 10 章</a>）。欄の右に、計算した値（<code>= 10.00 mm</code>）が出ます。</p></li>
   <li><p>ビューに、結果のプレビューが半透明で出ます。値を変えるたびに、プレビューが更新されます。</p></li>
   <li><p><span class="ui">［OK］</span>（<kbd>Enter</kbd>。<kbd>Ctrl</kbd>+<kbd>Enter</kbd> でも確定します）を押します。フィーチャがブラウザに増え、ボディが更新されます。やめるときは<span class="ui">［キャンセル］</span>（<kbd>Esc</kbd>）です。</p></li>
 </ol>
-<p>ビューで選んだものを外すときは、欄の一覧の行を選んで<span class="ui">［外す］</span>を押します。プロファイルのように、もう一度クリックすると外れる欄もあります。</p>
+<p>ビューで選んだものを外すときは、もう一度クリックするか、欄の一覧の行を選んで<span class="ui">［外す］</span>を押します。続けてクリックすると、入る・外れるが切り替わります。ダブルクリックは 1 回のクリックとして数えるので、入れたものがすぐに外れることはありません。この切り替えは、エッジ・面・ボディ・領域・点など、複数を入れられる欄の動きです。枠で囲んだものと、コマンドを始める前に選んだものは、足すだけです。もう入っているものは外れません。</p>
 <p>パネルとビュー右上の確認コーナーに、<span class="ui">［OK］</span>と<span class="ui">［キャンセル］</span>の間の<span class="ui">［+］</span>（適用して新規作成）があります。いまのフィーチャを確定して、同じ種類のフィーチャの作成を、同じ値のまま続けて始めます（選ぶ欄は空から始まります）。使ったスケッチは見えたままなので、同じスケッチの別の領域を続けて押し出せます。編集のときは出ません。</p>
 
 <h3 id="common-preview">プレビュー・ハンドル・HUD</h3>
@@ -135,11 +153,11 @@
   <figure id="fig-06_preview_cut"><a class="zoom" href="images/06_preview_cut.png"><img src="images/06_preview_cut.png" alt="カットは赤です。" width="340" height="261" loading="lazy"></a><figcaption><span class="figno">図 6-3</span> カットは赤です。</figcaption></figure>
   <figure id="fig-06_preview_new"><a class="zoom" href="images/06_preview_new.png"><img src="images/06_preview_new.png" alt="新規ソリッドは青です。" width="340" height="261" loading="lazy"></a><figcaption><span class="figno">図 6-4</span> 新規ソリッドは青です。</figcaption></figure>
 </div>
-<p>距離や角度の欄があるフィーチャは、ビューに矢印（距離）か円弧（角度）のハンドルが出ます。ドラッグすると値が変わり、プレビューが追いかけます。値は、画面で約 6 ピクセルに当たる量を 1・2・5 の系列で刻みます。ズームすると刻みが細かくなります。<kbd>Shift</kbd> を押しながらドラッグすると、刻まずに動かせます。</p>
+<p>距離や角度の欄があるフィーチャは、ビューに矢印（距離）か円弧（角度）のハンドルが出ます。ドラッグすると値が変わり、プレビューが追いかけます。値は切りのよい刻みで変わり、拡大するほど刻みが細かくなります。<kbd>Shift</kbd> を押しながらドラッグすると、刻まずに動かせます。正確な値は、数字を打ち込みます。</p>
 <p>ハンドルの横に、数値の欄（HUD）が出ます。ビューで数字を打つと、最初の欄に入ります。<kbd>Tab</kbd> で次の欄、<kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で取り消しです。式も打てます。</p>
 
 <h3 id="common-edit">編集</h3>
-<p>できたフィーチャは、ブラウザの行をダブルクリックすると編集し直せます。ビューの面やエッジを右クリックして<span class="ui">［フィーチャの編集］</span>を選ぶと、その面・エッジを作ったフィーチャを編集できます。フォームとハンドルは作成のときと同じです。編集の間、そのフィーチャより後ろのフィーチャは計算されず、ブラウザで灰色の<span class="ui">［ロールバック］</span>になります。<span class="ui">［OK］</span>で確定すると、後ろのフィーチャが計算し直されます。</p>
+<p>できたフィーチャは、ブラウザの行をダブルクリックすると編集し直せます。ビューの面やエッジを右クリックして、<span class="ui doc">［押し出し1 の編集］</span>のような「（フィーチャの名前） の編集」を選ぶと、その面・エッジを作ったフィーチャを編集できます。フォームとハンドルは作成のときと同じです。編集の間、そのフィーチャより後ろのフィーチャは計算されず、ブラウザで灰色の<span class="ui">［ロールバック］</span>になります。<span class="ui">［OK］</span>で確定すると、後ろのフィーチャが計算し直されます。</p>
 
 <h3 id="common-error">失敗したとき</h3>
 <p>寸法が大きすぎるなど、結果が作れない値にすると、パネルの上に理由が赤い字で出て、プレビューが消えます。理由が欄に結び付くときは、その欄にも赤い字が出ます。値を直すとプレビューが戻ります。確定したあとで失敗したフィーチャは、ブラウザの<span class="ui">［状態］</span>に印が出て、行にマウスを置くと理由のツールチップが出ます。そのフィーチャをダブルクリックすると、パネルに理由が出ます。値を戻すか、<kbd>Ctrl</kbd>+<kbd>Z</kbd> で直前の操作を元に戻します。</p>
@@ -152,9 +170,10 @@
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>をクリックします（<kbd>E</kbd>）。見えていて、まだ使っていない最後のスケッチに閉じた領域がちょうど 1 つだけあるときは、<span class="ui">［プロファイル］</span>に自動で入ります。</p></li>
   <li><p>自動で入らないときは、ビューでスケッチの領域をクリックします。クリックした領域が選ばれ、色が付きます。複数の領域を続けて選べます。隣り合う領域は 1 つのボディになります。もう一度クリックすると外れます。</p></li>
-  <li><p>ブラウザでスケッチを選ぶか、<span class="ui">［全部の領域］</span>を押すと、そのスケッチの全部の領域が入ります。</p></li>
+  <li><p>ブラウザでスケッチを選ぶか、<span class="ui">［全部の領域］</span>を押すと、そのスケッチの全部の領域が入ります（文字の線だけで囲まれた穴は除きます）。</p></li>
 </ol>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>面の上に描いたスケッチは、面の外周が自動で投影されています。円などの領域をクリックするときは、円の中をクリックします。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>閉じた領域の無いスケッチを選んで<span class="ui">［押し出し］</span>などを始めると、プロパティの上に「このスケッチには閉じた領域がありません。…」と出て、<span class="ui">［プロファイル］</span>は空のままです。スケッチで線の端をつなぐか、別の領域をクリックします。</p></aside>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>離れた 2 つの領域を別々のボディにするときは、1 つ目の領域を選んで<span class="ui">［+］</span>を押し、続けて 2 つ目の領域を選んで<span class="ui">［OK］</span>を押します。</p></aside>
 <figure id="fig-06_extrude_form"><a class="zoom" href="images/06_extrude_form.png"><img src="images/06_extrude_form.png" alt="押し出しのフォーム。上から［入力ジオメトリ］・［動作］・［出力］の順です。［詳細］は畳まれています。［ブール演算］の［結合］の点線の枠は、予測を表します。" width="360" height="461" loading="lazy"></a><figcaption><span class="figno">図 6-5</span> 押し出しのフォーム。上から<span class="ui">［入力ジオメトリ］</span>・<span class="ui">［動作］</span>・<span class="ui">［出力］</span>の順です。<span class="ui">［詳細］</span>は畳まれています。<span class="ui">［ブール演算］</span>の<span class="ui">［結合］</span>の点線の枠は、予測を表します。</figcaption></figure>
 
@@ -207,7 +226,7 @@
   </tbody>
 </table></div>
 <figure id="fig-06_extrude_tip_extent"><a class="zoom" href="images/06_extrude_tip_extent.png"><img src="images/06_extrude_tip_extent.png" alt="ボディがまだ無いときの、［範囲］の［貫通］のツールチップです。1 行目が理由です。" width="179" height="38" loading="lazy"></a><figcaption><span class="figno">図 6-13</span> ボディがまだ無いときの、<span class="ui">［範囲］</span>の<span class="ui">［貫通］</span>のツールチップです。1 行目が理由です。</figcaption></figure>
-<p><span class="ui">［次へ］</span>の例です。箱の中ほどの作業平面にスケッチした円を、下の床まで押し出します。</p>
+<p><span class="ui">［次へ］</span>の例です。題材 <code>housing.mcad</code> の作業平面<span class="ui doc">［中間の平面］</span>にスケッチした円を、下の床まで押し出します。</p>
 <ol class="steps">
   <li><p>作業平面にスケッチして円を描き、<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>を押します。</p></li>
   <li><p><span class="ui">［ブール演算］</span>を<span class="ui">［結合］</span>、<span class="ui">［方向］</span>を<span class="ui">［反転方向］</span>、<span class="ui">［範囲］</span>を<span class="ui">［次へ］</span>にします。プレビューが、床までの柱になります。</p>
@@ -257,7 +276,7 @@
   <caption>押し出しの失敗</caption>
   <thead><tr><th>表示される文</th><th>原因と直し方</th></tr></thead>
   <tbody>
-    <tr><th scope="row">演算が体積を変えませんでした</th><td>カットが材料に届いていません（反転方向のカットなど）。<span class="ui">［方向］</span>を戻すか、距離を長くします。</td></tr>
+    <tr><th scope="row">カットする形がボディと重なっていないため、何も削られませんでした</th><td>カットが材料に届いていません（反転方向のカットなど）。<span class="ui">［方向］</span>を戻すか、距離を長くします。</td></tr>
     <tr><th scope="row">押し出しが面に届きません</th><td><span class="ui">［次へ］</span>の向きに、止める面がありません。<span class="ui">［方向］</span>を<span class="ui">［反転方向］</span>にするか、<span class="ui">［範囲］</span>を<span class="ui">［距離］</span>にします。</td></tr>
     <tr><th scope="row">「貫通」には貫くボディが要ります</th><td>貫く相手がありません。ボディのある側へ押し出します。</td></tr>
     <tr><th scope="row">結果にソリッドがありません。断面（プロファイル）を確かめてください。</th><td>内側の輪郭が外側の輪郭の外にあるか、形が自分と交差しています。スケッチを直します。</td></tr>
@@ -266,13 +285,13 @@
 <figure id="fig-06_extrude_cut_error"><a class="zoom" href="images/06_extrude_cut_error.png"><img src="images/06_extrude_cut_error.png" alt="反転方向のカットを選んだフォーム。上に理由が赤く出ています。" width="360" height="483" loading="lazy"></a><figcaption><span class="figno">図 6-20</span> 反転方向のカットを選んだフォーム。上に理由が赤く出ています。</figcaption></figure>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>フォームの並び（入力ジオメトリ・動作・出力）・方向の 4 つのボタン・ブール演算の予測・<span class="ui">［+］</span>は、Inventor に合わせてあります。Inventor の押し出しには薄肉が無く、開いたプロファイルはサーフェスになります。EMRM-CAD はサーフェスを作らないので、<span class="ui">［詳細］</span>の<span class="ui">［薄肉］</span>で厚みを付けます。Inventor の間隔（2 つの面の間）は、<span class="ui">［開始］</span>と<span class="ui">［終点］</span>で指定します。マッチ シェイプはありません。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/primitives.mcad</code> <code>samples/housing.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p><code>primitives.mcad</code>を開きます。直方体の上面の空いている所に新しいスケッチを始め、円を描いて終了します。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>で円の中をクリックし、<span class="ui">［結合］</span>が点線の枠で予測されることを確かめます。<span class="ui">［詳細］</span>の<span class="ui">［薄肉］</span>と<span class="ui">［テーパ A］</span>を試します。<code>housing.mcad</code>では、作業平面<span class="ui doc">［中間の平面］</span>の円を、<span class="ui">［反転方向］</span>と<span class="ui">［次へ］</span>で床まで押し出します。</p>
+  <p><code>primitives.mcad</code>を開きます。直方体の上面の空いている所に新しいスケッチを始め、円を描いて終了します。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>で円の中をクリックし、<span class="ui">［結合］</span>が点線の枠で予測されることを確かめます。<span class="ui">［詳細］</span>の<span class="ui">［薄肉］</span>と<span class="ui">［テーパ A］</span>を試します。<code>housing.mcad</code>では、作業平面<span class="ui doc">［中間の平面］</span>に新しいスケッチを始め、円を描いて終了します。その円を、<span class="ui">［反転方向］</span>と<span class="ui">［次へ］</span>で床まで押し出します。</p>
 </aside>
 
 <h2 id="revolve"><span class="secno">6.3</span> 回転</h2>
 <p>スケッチのプロファイルを、軸のまわりに回して、軸対称の形（軸・円板・リングなど）を作ります。</p>
 <ol class="steps">
-  <li><p>回転軸にする線（中心線）を含むスケッチを描きます。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［回転］</span></span>をクリックします（<kbd>R</kbd>）。閉領域が 1 つだけのときは、<span class="ui">［プロファイル］</span>に自動で入ります。</p></li>
+  <li><p>回転軸にする線と、回す断面を、同じスケッチに描きます。軸の線は<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［中心線］</span></span>で描き（<a href="04_sketch.html">第 4 章</a>）、断面は軸の片側に、閉じた形で描きます。軸をまたいではいけません。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［回転］</span></span>をクリックします（<kbd>R</kbd>）。閉領域が 1 つだけのときは、<span class="ui">［プロファイル］</span>に自動で入ります。</p></li>
   <li><p><span class="ui">［軸］</span>の欄で、回転軸にする直線を選びます。スケッチの線・作業軸・直線のエッジを選べます。</p></li>
   <li><p><span class="ui">［角度 A］</span>に角度を入力します。既定は 360° です。円弧のハンドルをドラッグして変えることもできます。</p>
     <figure id="fig-06_revolve_form"><a class="zoom" href="images/06_revolve_form.png"><img src="images/06_revolve_form.png" alt="回転のフォーム。［入力ジオメトリ］に［プロファイル］と［軸］があります。" width="360" height="425" loading="lazy"></a><figcaption><span class="figno">図 6-21</span> 回転のフォーム。<span class="ui">［入力ジオメトリ］</span>に<span class="ui">［プロファイル］</span>と<span class="ui">［軸］</span>があります。</figcaption></figure>
@@ -295,18 +314,68 @@
 </aside>
 
 <h2 id="hole"><span class="secno">6.4</span> 穴</h2>
-<p>スケッチの点を位置にして、穴を開けます。単純穴のほか、規格（JIS）の表から径を引くクリアランス穴、下穴を開けてねじを示すタップ穴・テーパ タップ穴を作れます。ザグリ・皿穴・スポットフェースの座も付けられます。</p>
+<p>平らな面をクリックした所、円のエッジ（丸い穴やボスの縁）の中心、またはスケッチの点に、穴を開けます。単純穴のほか、規格（JIS）の表から径を引くクリアランス穴、下穴を開けてねじを示すタップ穴・テーパ タップ穴を作れます。ザグリ・皿穴・スポットフェースの座も付けられます。</p>
 
 <h3 id="hole-position">位置を決める</h3>
-<p>穴の位置は、スケッチの点です。穴を開ける面に新しいスケッチを始めて点を置き、寸法で位置を決めて、スケッチを終了します（手順は<a href="03_first_part.html#hole">第 3 章</a>にあります）。</p>
+<p>穴の位置の決め方は 3 つあります。フォームのいちばん上の<span class="ui">［配置］</span>に、今の決め方が出ます。ふつうは<span class="ui">［配置］</span>を触らず、ビューでクリックするだけです。クリックしたものに合わせて、<span class="ui">［配置］</span>が自動で変わります。</p>
+<div class="table-wrap"><table>
+  <caption>クリックするものと穴の位置</caption>
+  <thead><tr><th>クリックするもの</th><th>配置</th><th>穴の位置</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">平らな面</th><td><span class="ui">［直線］</span></td><td>クリックした所。近くの直線のエッジ 2 本からの距離で決まります。</td></tr>
+    <tr><th scope="row">円のエッジ（丸い穴やボスの縁）</th><td><span class="ui">［同心円状］</span></td><td>その円の中心です。</td></tr>
+    <tr><th scope="row">スケッチの点・円の中心</th><td><span class="ui">［スケッチを参照］</span></td><td>その点です。いくつでも選べます。</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="hole-face">面をクリックして穴を開ける</h3>
+<p>穴が 1 つのときに、いちばん早い方法です。</p>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［穴］</span></span>をクリックします（<kbd>H</kbd>）。</p></li>
-  <li><p>ビューで、スケッチの点をクリックします。<span class="ui">［位置］</span>の欄に入ります。ブラウザでスケッチを選ぶか<span class="ui">［全部の点］</span>を押すと、そのスケッチの全部の点が入ります。あとでスケッチに足した点にも、穴が開きます。円や円弧の中心も位置に使えます。</p></li>
-  <li><p>穴の種類（次の小節）と、<span class="ui">［終了条件］</span>を選びます。</p></li>
-  <li><p><span class="ui">［OK］</span>で確定します。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［穴］</span></span>をクリックします（<kbd>H</kbd>）。画面の左下に「面・円のエッジ・スケッチの点をクリック」と出ます。</p></li>
+  <li><p>穴を開けたい平らな面を、だいたいの位置でクリックします。穴のプレビューが出ます。面が黄色に、位置を測る 2 本のエッジが水色と緑に光ります。</p>
+    <figure id="fig-06_hole_face_view"><a class="zoom" href="images/06_hole_face_view.png"><img src="images/06_hole_face_view.png" alt="上の面の右寄りをクリックしたところ。水色と緑のエッジから、穴の中心までの距離を測ります。" width="700" height="479" loading="lazy"></a><figcaption><span class="figno">図 6-24</span> 上の面の右寄りをクリックしたところ。水色と緑のエッジから、穴の中心までの距離を測ります。</figcaption></figure></li>
+  <li><p><span class="ui">［距離 1］</span>に水色のエッジ（<span class="ui">［参照 1］</span>）から、<span class="ui">［距離 2］</span>に緑のエッジ（<span class="ui">［参照 2］</span>）から、穴の中心までの距離を入力します。</p>
+    <figure id="fig-06_hole_face_form"><a class="zoom" href="images/06_hole_face_form.png"><img src="images/06_hole_face_form.png" alt="面をクリックした直後のフォーム。［配置］は［直線］です。" width="360" height="845" loading="lazy"></a><figcaption><span class="figno">図 6-25</span> 面をクリックした直後のフォーム。<span class="ui">［配置］</span>は<span class="ui">［直線］</span>です。</figcaption></figure></li>
+  <li><p>穴の種類と<span class="ui">［終了条件］</span>を選び、<span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
-<p><span class="ui">［開始面］</span>は省けます。面か作業平面を選ぶと、点を穴の向きにその平面へ移してから掘ります。材料の中のスケッチ平面から掘る穴に使います。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>穴の向きは、スケッチの面の法線の逆（材料の側）です。向きが逆のときは、<span class="ui">［終了条件］</span>の下の<span class="ui">［方向を反転］</span>にチェックを入れます。</p></aside>
+<ul>
+  <li><p>クリックした直後の距離には、切りのよい値が入ります（1 mm ごと。小さい面や縁のすぐ近くでは、もっと細かい値です）。</p></li>
+  <li><p>別のエッジから測りたいときは、その面の直線のエッジをクリックします。穴は動かず、測る元と距離だけが変わります。距離にパラメータの式を入れているときは式を残すので、穴が新しいエッジからその距離の所へ動きます（左下に知らせが出ます）。</p></li>
+  <li><p>同じ面の別の所をもう一度クリックすると、穴がそこへ動きます。</p></li>
+  <li><p>別の面や円のエッジをクリックすると、穴はそこへ移ります。先に選んだ<span class="ui">［開始面］</span>は外れます（左下に知らせが出ます）。</p></li>
+  <li><p>距離に負の値を入れると、エッジの外側（材料の無い側）へ測ります。</p></li>
+  <li><p>後で板の大きさを変えても、穴は 2 本のエッジからの距離を保って動きます。</p></li>
+  <li><p>1 回の<span class="ui">［穴］</span>で開く穴は 1 つです。続けて別の所に開けるときは、<span class="ui">［OK］</span>の代わりに<span class="ui">［+］</span>を押して、次の面をクリックします。同じ穴を並べるときは<a href="07_features_advanced.html#pattern">パターン</a>を使います。</p></li>
+  <li><p>先に面を選んでから<span class="ui">［穴］</span>を始めても、平らな面を右クリックして<span class="ui">［穴］</span>を選んでも同じです。曲面の右クリックには<span class="ui">［穴］</span>は出ません。</p></li>
+  <li><p>直線のエッジが 2 本ない面（丸いボスの上の面など）では、距離を測れないので穴を置けません。その面の円の縁をクリックすると、同じ中心に穴が開きます。</p></li>
+</ul>
+
+<h3 id="hole-circle">円のエッジをクリックして、同じ中心に開ける</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［穴］</span></span>をクリックします。</p></li>
+  <li><p>ボスの縁や、ほかの穴の縁など、円のエッジをクリックします。<span class="ui">［配置］</span>が<span class="ui">［同心円状］</span>になります。</p></li>
+  <li><p>直径と<span class="ui">［終了条件］</span>を決めて、<span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<ul>
+  <li><p>後で円の位置を変えると、穴も一緒に動きます。面取りやフィレットを後で付けても、穴の始まりは平らな面に付いていきます。</p></li>
+  <li><p>同じ中心の円なら、どれをクリックしてもかまいません。ボスの上の縁・面取りやフィレットの円・ボスの付け根の円のどれでも、穴はボスの上の平らな面から始まります。穴の縁や、面取りの奥の円、ザグリの底の円では、その穴の口の平らな面から始まります。</p></li>
+  <li><p>新しい穴が、もとの穴や筒の壁より少しでも太いときは、壁が途中に残らないように、外側の開いた面から始まります。</p></li>
+  <li><p>穴の縁をクリックして直径がもとの穴と同じままだと、削る所が無いので「カットする形がボディと重なっていないため、何も削られませんでした」と出ます。直径を大きくします。</p></li>
+</ul>
+
+<h3 id="hole-points">スケッチの点に開ける</h3>
+<p>いくつもの穴をまとめて開けるときや、寸法で位置を細かく決めたいときの方法です。穴を開ける面に新しいスケッチを始めて点を置き、寸法で位置を決めて、スケッチを終了します（手順は<a href="03_first_part.html#hole">第 3 章</a>にあります）。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［穴］</span></span>をクリックします。</p></li>
+  <li><p>ビューで、スケッチの点をクリックします。<span class="ui">［位置］</span>の欄に入ります。続けてクリックすると足され、もう一度クリックすると外れます。点と面が重なる所では、点が先に選ばれます。</p></li>
+  <li><p>穴の種類と<span class="ui">［終了条件］</span>を選び、<span class="ui">［OK］</span>で確定します。</p></li>
+</ol>
+<ul>
+  <li><p>ブラウザでスケッチの行をクリックするか<span class="ui">［全部の点］</span>を押すと、そのスケッチの全部の点が入ります。あとでスケッチに足した点にも、穴が開きます。面をクリックした後でも同じです。</p></li>
+  <li><p>円や円弧の中心も位置に使えます。円の中心は<span class="ui">［全部の点］</span>には入らないので、ビューで 1 つずつクリックします。<span class="ui">［全部の点］</span>が入っているときに円の中心を足すと、そのあとでスケッチに足した点には穴が開かなくなります。</p></li>
+</ul>
+<p><span class="ui">［開始面］</span>は省けます。面か作業平面を選ぶと、点を穴の向きにその平面へ移してから掘ります。材料の中のスケッチ平面から掘る穴に使います。スケッチの点を選んだ後で面をクリックすると、<span class="ui">［開始面］</span>に入ります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>穴は材料の側へ掘ります。面をクリックした穴はその面から、円のエッジの穴は上に材料の残らない平らな面から、スケッチの点の穴はスケッチの面から掘ります。向きが逆のときは、<span class="ui">［終了条件］</span>の下の<span class="ui">［方向を反転］</span>にチェックを入れます。このチェックは、自分で変えるまで変わりません。</p></aside>
 
 <h3 id="hole-type">穴の種類</h3>
 <p><span class="ui">［穴の種類］</span>で、穴の作り方を選びます。選ぶと、規格の欄が出入りします。</p>
@@ -315,16 +384,16 @@
   <thead><tr><th>穴の種類</th><th>径の決まり方</th><th>出る欄</th></tr></thead>
   <tbody>
     <tr><th scope="row"><span class="ui">［単純穴］</span></th><td><span class="ui">［直径］</span>に入力した値です。</td><td><span class="ui">［直径］</span></td></tr>
-    <tr><th scope="row"><span class="ui">［クリアランス穴］</span></th><td>JIS B 1001 の表から、<span class="ui">［サイズ］</span>と<span class="ui">［はめあい］</span>で決まります。</td><td><span class="ui">［サイズ］</span>・<span class="ui">［はめあい］</span></td></tr>
+    <tr><th scope="row"><span class="ui">［クリアランス穴］</span></th><td>JIS B 1001 の表から、<span class="ui">［サイズ］</span>と<span class="ui">［はめあい］</span>で決まります。</td><td><span class="ui">［サイズ］</span>・<span class="ui">［はめあい］</span>（座を付けるときは<span class="ui">［締結タイプ］</span>も）</td></tr>
     <tr><th scope="row"><span class="ui">［タップ穴］</span></th><td>JIS B 1004 の表から、ねじの呼びの下穴径で決まります。</td><td><span class="ui">［ねじの種類］</span>・<span class="ui">［指定］</span>・<span class="ui">［等級］</span>・<span class="ui">［方向］</span>・<span class="ui">［全ねじ］</span>・<span class="ui">［ねじの深さ］</span></td></tr>
     <tr><th scope="row"><span class="ui">［テーパ タップ穴］</span></th><td>Rc（管用テーパねじ）の呼びで決まります。</td><td><span class="ui">［指定］</span>・<span class="ui">［等級］</span>・<span class="ui">［方向］</span>・<span class="ui">［全ねじ］</span></td></tr>
   </tbody>
 </table></div>
 <div class="figrow">
-  <figure id="fig-06_hole_simple_form"><a class="zoom" href="images/06_hole_simple_form.png"><img src="images/06_hole_simple_form.png" alt="単純穴。［穴の形状］の［直径］に入力します。" width="360" height="570" loading="lazy"></a><figcaption><span class="figno">図 6-24</span> 単純穴。<span class="ui">［穴の形状］</span>の<span class="ui">［直径］</span>に入力します。</figcaption></figure>
-  <figure id="fig-06_hole_clearance_form"><a class="zoom" href="images/06_hole_clearance_form.png"><img src="images/06_hole_clearance_form.png" alt="クリアランス穴。［サイズ］と［はめあい］を選びます。直径の欄は出ません。" width="360" height="627" loading="lazy"></a><figcaption><span class="figno">図 6-25</span> クリアランス穴。<span class="ui">［サイズ］</span>と<span class="ui">［はめあい］</span>を選びます。直径の欄は出ません。</figcaption></figure>
-  <figure id="fig-06_hole_tapped_form"><a class="zoom" href="images/06_hole_tapped_form.png"><img src="images/06_hole_tapped_form.png" alt="タップ穴。［ねじ］の欄が出ます。" width="360" height="774" loading="lazy"></a><figcaption><span class="figno">図 6-26</span> タップ穴。<span class="ui">［ねじ］</span>の欄が出ます。</figcaption></figure>
-  <figure id="fig-06_hole_taper_form"><a class="zoom" href="images/06_hole_taper_form.png"><img src="images/06_hole_taper_form.png" alt="テーパ タップ穴。呼びは Rc です。" width="360" height="744" loading="lazy"></a><figcaption><span class="figno">図 6-27</span> テーパ タップ穴。呼びは Rc です。</figcaption></figure>
+  <figure id="fig-06_hole_simple_form"><a class="zoom" href="images/06_hole_simple_form.png"><img src="images/06_hole_simple_form.png" alt="単純穴。［穴の形状］の［直径］に入力します。" width="360" height="602" loading="lazy"></a><figcaption><span class="figno">図 6-26</span> 単純穴。<span class="ui">［穴の形状］</span>の<span class="ui">［直径］</span>に入力します。</figcaption></figure>
+  <figure id="fig-06_hole_clearance_form"><a class="zoom" href="images/06_hole_clearance_form.png"><img src="images/06_hole_clearance_form.png" alt="クリアランス穴。［サイズ］と［はめあい］を選びます。直径の欄は出ません。" width="360" height="659" loading="lazy"></a><figcaption><span class="figno">図 6-27</span> クリアランス穴。<span class="ui">［サイズ］</span>と<span class="ui">［はめあい］</span>を選びます。直径の欄は出ません。</figcaption></figure>
+  <figure id="fig-06_hole_tapped_form"><a class="zoom" href="images/06_hole_tapped_form.png"><img src="images/06_hole_tapped_form.png" alt="タップ穴。［ねじ］の欄が出ます。" width="360" height="806" loading="lazy"></a><figcaption><span class="figno">図 6-28</span> タップ穴。<span class="ui">［ねじ］</span>の欄が出ます。</figcaption></figure>
+  <figure id="fig-06_hole_taper_form"><a class="zoom" href="images/06_hole_taper_form.png"><img src="images/06_hole_taper_form.png" alt="テーパ タップ穴。呼びは Rc です。" width="360" height="776" loading="lazy"></a><figcaption><span class="figno">図 6-29</span> テーパ タップ穴。呼びは Rc です。</figcaption></figure>
 </div>
 
 <h3 id="hole-standard">規格のサイズ・はめあい・等級</h3>
@@ -341,7 +410,7 @@
   </tbody>
 </table></div>
 <p><span class="ui">［全ねじ］</span>にチェックを入れると、ねじが穴の全長に付きます。外すと<span class="ui">［ねじの深さ］</span>が出て、ねじを切る長さを指定できます。ねじの形そのものは作らず、穴の壁にらせん状の線で示します（コスメティックねじ）。この線は、確定したあとに出ます。作成中のプレビューには出ません。テーパ タップ穴は、下穴径のまっすぐな穴で作り、テーパは持ちません。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>穴の径は、規格の数値を表にして内蔵したものです。ねじの下穴径（JIS B 1004）の表は二次資料から作ったもので、規格の本文とは照合していません。製図に使うときは、お手元の規格で確かめてください。穴の寸法やねじの呼びは、穴のフィーチャの出力（<code>hole.instances</code>）と穴の面の属性として保存されます。ビューに呼びの注記（コールアウト）は出ません。スクリプトで読み出せます（<a href="18_automation.html">第 18 章</a>）。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>穴の径は、規格の数値を表にして内蔵したものです。ねじの下穴径（JIS B 1004）の表は二次資料から作ったもので、規格の本文とは照合していません。製図に使うときは、お手元の規格で確かめてください。3D の画面には呼びの文字は出ません。図面では<span class="ui">［穴/ねじ注記］</span>で書けます（<a href="15_dimensions.html">第 15 章</a>）。</p></aside>
 
 <h3 id="hole-shape">穴の形状（ザグリ・皿穴・スポットフェース）</h3>
 <p><span class="ui">［穴の形状］</span>の<span class="ui">［種類］</span>で、穴の入口の座を選びます。</p>
@@ -350,15 +419,40 @@
   <thead><tr><th>種類</th><th>出る欄</th></tr></thead>
   <tbody>
     <tr><th scope="row"><span class="ui">［単純］</span></th><td>なし</td></tr>
-    <tr><th scope="row"><span class="ui">［ザグリ］</span></th><td><span class="ui">［ザグリの直径］</span>・<span class="ui">［ザグリの深さ］</span>。クリアランス穴では、<span class="ui">［規格からザグリの直径を決める］</span>がチェックされていて、直径は JIS B 1001 の表から決まります。</td></tr>
-    <tr><th scope="row"><span class="ui">［皿穴］</span></th><td><span class="ui">［皿穴の直径］</span>・<span class="ui">［皿穴の角度］</span>（既定 90°）。</td></tr>
-    <tr><th scope="row"><span class="ui">［スポットフェース］</span></th><td><span class="ui">［スポットフェースの直径］</span>・<span class="ui">［スポットフェースの深さ］</span>（既定 1 mm）。</td></tr>
+    <tr><th scope="row"><span class="ui">［ザグリ］</span></th><td><span class="ui">［ザグリの直径］</span>・<span class="ui">［ザグリの深さ］</span>。クリアランス穴では、<span class="ui">［締結タイプ］</span>を選ぶと両方に値が入ります。</td></tr>
+    <tr><th scope="row"><span class="ui">［皿穴］</span></th><td><span class="ui">［皿穴の直径］</span>・<span class="ui">［皿穴の角度］</span>（既定 90°）。クリアランス穴では、<span class="ui">［締結タイプ］</span>を選ぶと両方に値が入ります。</td></tr>
+    <tr><th scope="row"><span class="ui">［スポットフェース］</span></th><td><span class="ui">［スポットフェースの直径］</span>・<span class="ui">［スポットフェースの深さ］</span>（既定 1 mm）。クリアランス穴では、<span class="ui">［締結タイプ］</span>を選ぶと直径に値が入ります。</td></tr>
   </tbody>
 </table></div>
-<p>ザグリの深さは規格の表にないので、自分で入力します。ザグリの直径の表（JIS B 1001）は M2〜M24 の 14 種で、M1.6・M2.5・M30 はありません。六角穴付きボルトの頭を沈める深ザグリも、<span class="ui">［ザグリの深さ］</span>をボルトの頭の高さに合わせて作ります。<span class="ui">［規格からザグリの直径を決める］</span>のチェックを外すと、<span class="ui">［ザグリの直径］</span>の欄が出て、直径を入力できます。</p>
+
+<h3 id="hole-fastener">ボルトに合わせて座の寸法を入れる（締結タイプ）</h3>
+<p>クリアランス穴では、使うボルトやねじを<span class="ui">［締結タイプ］</span>で選ぶと、頭が収まる座の寸法が自動で入ります。</p>
+<ol class="steps">
+  <li><p><span class="ui">［穴の種類］</span>を<span class="ui">［クリアランス穴］</span>にします。</p></li>
+  <li><p><span class="ui">［穴の形状］</span>の<span class="ui">［種類］</span>を<span class="ui">［ザグリ］</span>にします。<span class="ui">［締結タイプ］</span>に<span class="ui">［六角穴付きボルト］</span>が入り、<span class="ui">［ザグリの直径］</span>と<span class="ui">［ザグリの深さ］</span>に値が入ります（M6 なら 11 mm と 6.5 mm）。</p></li>
+  <li><p><span class="ui">［サイズ］</span>を選びます。M8 にすると、14 mm と 8.6 mm に変わります。</p>
+    <figure id="fig-06_hole_fastener_form"><a class="zoom" href="images/06_hole_fastener_form.png"><img src="images/06_hole_fastener_form.png" alt="M8 のクリアランス穴に六角穴付きボルトのザグリ。［締結タイプ］を選ぶと、［ザグリの直径］と［ザグリの深さ］に値が入ります（スケッチの点に開ける穴のフォーム）。" width="360" height="806" loading="lazy"></a><figcaption><span class="figno">図 6-30</span> M8 のクリアランス穴に六角穴付きボルトのザグリ。<span class="ui">［締結タイプ］</span>を選ぶと、<span class="ui">［ザグリの直径］</span>と<span class="ui">［ザグリの深さ］</span>に値が入ります（スケッチの点に開ける穴のフォーム）。</figcaption></figure></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>締結タイプと入る値</caption>
+  <thead><tr><th>締結タイプ</th><th>座の種類</th><th>入る値</th><th>サイズ</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［六角穴付きボルト］</span></th><td><span class="ui">［ザグリ］</span></td><td>ザグリの直径と深さ</td><td>M3〜M24</td></tr>
+    <tr><th scope="row"><span class="ui">［六角穴付き皿ボルト］</span></th><td><span class="ui">［皿穴］</span></td><td>皿穴の直径と角度（90°）</td><td>M3〜M12・M16・M20</td></tr>
+    <tr><th scope="row"><span class="ui">［皿小ねじ］</span></th><td><span class="ui">［皿穴］</span></td><td>皿穴の直径と角度（90°）</td><td>M2〜M10</td></tr>
+    <tr><th scope="row"><span class="ui">［六角ボルト］</span></th><td><span class="ui">［スポットフェース］</span></td><td>直径（深さは 1 mm のまま）</td><td>M2〜M24（M2.5 は無し）</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><p>入った値は、普通の欄と同じように書き換えられます。サイズ・締結タイプ・穴の種類・座の種類を変えると、表の値が入り直します。パラメータの式を入れた欄だけは、サイズを変えても式のままです。表の値に戻すには、式を消してからサイズを選び直します。</p></li>
+  <li><p>座の種類と合わない締結タイプや、表に無いサイズは灰色で、選べません。灰色の行にマウスを合わせると理由が出ます。</p></li>
+  <li><p><span class="ui">［指定なし］</span>にすると、値は残り、サイズを変えても入り直しません。自分で決めた寸法を使うときに選びます。ザグリでは<span class="ui">［規格からザグリの直径を決める］</span>の欄が出ます。チェックを入れると、直径だけを JIS B 1001 の表（M2〜M24 の 14 種。六角ボルトの座の大きさ）から決めます。深さは自分で入力します。</p></li>
+  <li><p>古いファイルの穴は<span class="ui">［指定なし］</span>です。開いて<span class="ui">［OK］</span>しただけでは、形は変わりません。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>六角穴付きボルトのザグリの寸法は、今の JIS には規定がなく、一般に使われる値を入れています。六角穴付き皿ボルトは、頭のいちばん大きい径を皿穴の直径にしています。製図に使うときは、お手元の資料で確かめてください。</p></aside>
 <div class="figrow">
-  <figure id="fig-06_hole_cbore_form"><a class="zoom" href="images/06_hole_cbore_form.png"><img src="images/06_hole_cbore_form.png" alt="単純穴にザグリを付けたフォーム。［ザグリ］の欄が出ます。" width="360" height="657" loading="lazy"></a><figcaption><span class="figno">図 6-28</span> 単純穴にザグリを付けたフォーム。<span class="ui">［ザグリ］</span>の欄が出ます。</figcaption></figure>
-  <figure id="fig-06_hole_jis_form"><a class="zoom" href="images/06_hole_jis_form.png"><img src="images/06_hole_jis_form.png" alt="クリアランス穴の M6 にザグリを付けたフォーム。径は表から決まり、［ザグリの深さ］だけを入力します。" width="360" height="711" loading="lazy"></a><figcaption><span class="figno">図 6-29</span> クリアランス穴の M6 にザグリを付けたフォーム。径は表から決まり、<span class="ui">［ザグリの深さ］</span>だけを入力します。</figcaption></figure>
+  <figure id="fig-06_hole_cbore_form"><a class="zoom" href="images/06_hole_cbore_form.png"><img src="images/06_hole_cbore_form.png" alt="単純穴にザグリを付けたフォーム。［ザグリ］の欄が出ます。" width="360" height="689" loading="lazy"></a><figcaption><span class="figno">図 6-31</span> 単純穴にザグリを付けたフォーム。<span class="ui">［ザグリ］</span>の欄が出ます。</figcaption></figure>
+  <figure id="fig-06_hole_jis_form"><a class="zoom" href="images/06_hole_jis_form.png"><img src="images/06_hole_jis_form.png" alt="クリアランス穴の M6 にザグリを付けたフォーム。［締結タイプ］は［指定なし］で、直径は規格の表から決まり、［ザグリの深さ］を入力します。" width="360" height="773" loading="lazy"></a><figcaption><span class="figno">図 6-32</span> クリアランス穴の M6 にザグリを付けたフォーム。<span class="ui">［締結タイプ］</span>は<span class="ui">［指定なし］</span>で、直径は規格の表から決まり、<span class="ui">［ザグリの深さ］</span>を入力します。</figcaption></figure>
 </div>
 
 <h3 id="hole-end">終了条件</h3>
@@ -371,24 +465,33 @@
     <tr><th scope="row"><span class="ui">［次へ］</span></th><td>次の面まで開けます。</td></tr>
   </tbody>
 </table></div>
-<p>穴の深さのハンドル（矢印）をドラッグしても、深さを変えられます。</p>
-<figure id="fig-06_jis_holes_view"><a class="zoom" href="images/06_jis_holes_view.png"><img src="images/06_jis_holes_view.png" alt="穴の例（jis_holes.mcad）。ザグリ付きのクリアランス穴、タップ穴、テーパ タップ穴と、軸のコスメティックねじ（青いらせんの線）です。" width="700" height="447" loading="lazy"></a><figcaption><span class="figno">図 6-30</span> 穴の例（<code>jis_holes.mcad</code>）。ザグリ付きのクリアランス穴、タップ穴、テーパ タップ穴と、軸のコスメティックねじ（青いらせんの線）です。</figcaption></figure>
+<p>スケッチの点に開ける穴では、深さのハンドル（矢印）をドラッグしても深さを変えられます。面や円のエッジをクリックした穴には矢印が出ないので、<span class="ui">［深さ］</span>に入力します。</p>
+<figure id="fig-06_jis_holes_view"><a class="zoom" href="images/06_jis_holes_view.png"><img src="images/06_jis_holes_view.png" alt="穴の例（jis_holes.mcad）。ザグリ付きのクリアランス穴、タップ穴、テーパ タップ穴と、軸のコスメティックねじ（青いらせんの線）です。" width="700" height="447" loading="lazy"></a><figcaption><span class="figno">図 6-33</span> 穴の例（<code>jis_holes.mcad</code>）。ザグリ付きのクリアランス穴、タップ穴、テーパ タップ穴と、軸のコスメティックねじ（青いらせんの線）です。</figcaption></figure>
 
 <h3 id="hole-error">よくある失敗と直し方</h3>
 <div class="table-wrap"><table>
   <caption>穴の失敗</caption>
   <thead><tr><th>表示される文</th><th>原因と直し方</th></tr></thead>
   <tbody>
+    <tr><th scope="row">スケッチの点・平らな面・円のエッジのどれかをクリックしてください</th><td>曲面や直線のエッジを、最初にクリックしています。直線のエッジは、面をクリックした後に、測る元を替えるときだけ使えます。</td></tr>
+    <tr><th scope="row">この面には、距離の基準にできる直線のエッジが 2 本ありません。…</th><td>丸いボスの上の面などです。中心に開けるなら円のエッジをクリックします。中心でない所なら、面にスケッチの点を置きます。</td></tr>
+    <tr><th scope="row">参照 1 と参照 2 が平行です。…</th><td>向かい合うエッジ 2 本からの距離では、位置が決まりません。片方を、向きの違うエッジに替えます。</td></tr>
+    <tr><th scope="row">参照 1 は、選んだ面のエッジではありません</th><td>穴を開ける面の縁でないエッジを選んでいます。黄色に光る面の縁をクリックします。溝などで面が分かれても、測る元のエッジが残っていれば穴は動きません。</td></tr>
+    <tr><th scope="row">（黄色）穴の始まりの上に材料が残り、穴の口の全部か一部がふさがっています。…</th><td>丸い頭のボスや、隣の壁に掛かる太い穴などです。穴は開いていますが、口が閉じています。<span class="ui">［開始面］</span>に、もっと外側の平らな面か作業平面を選びます。わざとそうするときは、そのままでかまいません。</td></tr>
+    <tr><th scope="row">座の深さ … mm に対して材料の厚さが … mm しかなく、…</th><td>座の深さが板の厚さ以上で、頭が当たる面が残りません。座を浅くするか、小さいサイズにするか、板を厚くします。角パイプの手前の壁に工具を通す穴を開け、奥の壁で頭を受けるときは、<span class="ui">［終了条件］</span>を奥の壁まで届くもの（<span class="ui">［貫通］</span>など）にすると出ません。</td></tr>
+    <tr><th scope="row">（穴が赤くなり）参照が見つかりません</th><td>前の形を直して、測る元のエッジや円が無くなっています。穴をダブルクリックし、別のエッジか面をクリックして<span class="ui">［OK］</span>します。</td></tr>
+    <tr><th scope="row">このスケッチには、穴を開ける点がありません。ビューで円の中心を 1 つずつクリックするか、スケッチに点を足してください</th><td>円や線だけのスケッチを、ブラウザで選んでいます。そのままビューで円の中心をクリックすると、その円の中心に替わります。続けて、ほかの円の中心もクリックします。</td></tr>
     <tr><th scope="row">配置点 1 で、ねじの深さ 16.0 mm が穴の壁（15.0 mm）より長くなっています</th><td>ねじの深さが穴の深さを超えています。<span class="ui">［ねじの深さ］</span>を短くするか、<span class="ui">［深さ］</span>を長くします。</td></tr>
-    <tr><th scope="row">M30 はザグリの表 ザグリの直径（JIS B 1001） にありません。ザグリの直径を自分で入力してください</th><td>規格の表にないサイズ（M1.6・M2.5・M30）です。<span class="ui">［規格からザグリの直径を決める］</span>のチェックを外し、直径を入力します。</td></tr>
-    <tr><th scope="row">ザグリの深さ は穴の深さより小さくしてください</th><td><span class="ui">［ザグリの深さ］</span>が穴の深さ以上です。<span class="ui">［ザグリの深さ］</span>を短くするか、<span class="ui">［深さ］</span>を長くします。</td></tr>
+    <tr><th scope="row">M30 はザグリの表 ザグリの直径（JIS B 1001） にありません。ザグリの直径を自分で入力してください</th><td>規格の表にないサイズ（M1.6・M2.5・M30）です。<span class="ui">［締結タイプ］</span>が<span class="ui">［指定なし］</span>で、規格から直径を決めるときに出ます。<span class="ui">［規格からザグリの直径を決める］</span>のチェックを外し、直径を入力します。</td></tr>
+    <tr><th scope="row">ザグリの深さ は穴の深さより小さくしてください</th><td><span class="ui">［ザグリの深さ］</span>が穴の深さ以上です。<span class="ui">［ザグリの深さ］</span>を短くするか、<span class="ui">［深さ］</span>を長くします。締結タイプで大きいサイズ（M10 は深さ 10.8 mm）を選ぶと、深さ 10 mm では足りずに出ます。<span class="ui">［終了条件］</span>を<span class="ui">［貫通］</span>にしてもかまいません。</td></tr>
     <tr><th scope="row">皿穴の直径 は穴の直径より大きくしてください</th><td><span class="ui">［皿穴の直径］</span>を<span class="ui">［直径］</span>より大きくします。ザグリ・スポットフェースも同じで、「ザグリの直径」「スポットフェースの直径」の文が出ます。</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-06_hole_error"><a class="zoom" href="images/06_hole_error.png"><img src="images/06_hole_error.png" alt="［ザグリ穴 M6］の［サイズ］を M30 にしたフォーム。上に理由が赤く出ます。" width="360" height="745" loading="lazy"></a><figcaption><span class="figno">図 6-31</span> <span class="ui doc">［ザグリ穴 M6］</span>の<span class="ui">［サイズ］</span>を M30 にしたフォーム。上に理由が赤く出ます。</figcaption></figure>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>穴の位置は、スケッチの点だけです。Inventor の線形・同心などの配置はありません。穴の呼びのコールアウト（注記）もありません。EMRM-CAD の<span class="ui">［終了条件］</span>は、Inventor の終端です。テーパ タップ穴の形は、まっすぐです。</p></aside>
+<figure id="fig-06_hole_error"><a class="zoom" href="images/06_hole_error.png"><img src="images/06_hole_error.png" alt="［ザグリ穴 M6］の［サイズ］を M30 にしたフォーム。上に理由が赤く出ます。" width="360" height="808" loading="lazy"></a><figcaption><span class="figno">図 6-34</span> <span class="ui doc">［ザグリ穴 M6］</span>の<span class="ui">［サイズ］</span>を M30 にしたフォーム。上に理由が赤く出ます。</figcaption></figure>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>面や円のエッジをクリックした穴は、スケッチを作らず、穴のフィーチャが面とエッジからの距離を覚えます（Inventor の<span class="ui">［直線］</span>・<span class="ui">［同心円状］</span>と同じ考え方です）。1 つのフィーチャで開く穴は 1 つで、作業点を位置にする指定はありません。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p><span class="ui">［終了条件］</span>は、Inventor の終端です。テーパ タップ穴の形は、まっすぐです。3D の画面に穴の呼びの注記は出ません（図面では付けられます）。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/jis_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>ブラウザの<span class="ui doc">［ザグリ穴 M6］</span>をダブルクリックし、<span class="ui">［サイズ］</span>を M8 に、<span class="ui">［はめあい］</span>を<span class="ui">［1 級（精級）］</span>・<span class="ui">［3 級（粗級）］</span>に切り替えます。径が表から変わります。<span class="ui doc">［タップ穴 M6×1］</span>では、<span class="ui">［ねじの種類］</span>を<span class="ui">［メートル細目（JIS B 0205）］</span>に、<span class="ui">［方向］</span>を<span class="ui">［左ねじ］</span>にします。<span class="ui">［ねじの深さ］</span>を穴の深さより長くすると、誤りになります。</p>
+  <p>ブラウザの<span class="ui doc">［ザグリ穴 M6］</span>をダブルクリックし、<span class="ui">［サイズ］</span>を M8 に、<span class="ui">［はめあい］</span>を<span class="ui">［1 級（精級）］</span>・<span class="ui">［3 級（粗級）］</span>に切り替えます。径が表から変わります。<span class="ui doc">［タップ穴 M6×1］</span>では、<span class="ui">［ねじの種類］</span>を<span class="ui">［メートル細目（JIS B 0205）］</span>に、<span class="ui">［方向］</span>を<span class="ui">［左ねじ］</span>にします。<span class="ui">［ねじの深さ］</span>を穴の深さより長くすると、誤りになります。座がザグリの穴では、<span class="ui">［締結タイプ］</span>を<span class="ui">［六角穴付きボルト］</span>にすると、直径と深さがボルトの頭に合う値に変わります。</p>
 </aside>
 
 <h2 id="fillet"><span class="secno">6.5</span> フィレット</h2>
@@ -400,12 +503,12 @@
   <li><p>ビューで、丸めるエッジをクリックします。クリックしたエッジが緑色で表示されます。続けて何本でも選べます。</p></li>
   <li><p><span class="ui">［半径］</span>に値を入力します。矢印のハンドルをドラッグしても変えられます。プレビューが黄色で出ます。</p>
     <div class="figrow">
-      <figure id="fig-06_fillet_form"><a class="zoom" href="images/06_fillet_form.png"><img src="images/06_fillet_form.png" alt="フィレットのフォーム。［種類］・［半径］・［エッジ］の一覧です。" width="360" height="276" loading="lazy"></a><figcaption><span class="figno">図 6-32</span> フィレットのフォーム。<span class="ui">［種類］</span>・<span class="ui">［半径］</span>・<span class="ui">［エッジ］</span>の一覧です。</figcaption></figure>
-      <figure id="fig-06_fillet_preview"><a class="zoom" href="images/06_fillet_preview.png"><img src="images/06_fillet_preview.png" alt="縦の 4 本のエッジを選んで半径 5 を入力した状態。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-33</span> 縦の 4 本のエッジを選んで半径 5 を入力した状態。</figcaption></figure>
+      <figure id="fig-06_fillet_form"><a class="zoom" href="images/06_fillet_form.png"><img src="images/06_fillet_form.png" alt="フィレットのフォーム。［種類］・［半径］・［エッジ］の一覧です。" width="360" height="276" loading="lazy"></a><figcaption><span class="figno">図 6-35</span> フィレットのフォーム。<span class="ui">［種類］</span>・<span class="ui">［半径］</span>・<span class="ui">［エッジ］</span>の一覧です。</figcaption></figure>
+      <figure id="fig-06_fillet_preview"><a class="zoom" href="images/06_fillet_preview.png"><img src="images/06_fillet_preview.png" alt="縦の 4 本のエッジを選んで半径 5 を入力した状態。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-36</span> 縦の 4 本のエッジを選んで半径 5 を入力した状態。</figcaption></figure>
     </div></li>
   <li><p><span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
-<p>面をクリックすると、その面の縁の全部のエッジが入ります。もう一度クリックすると外れます。</p>
+<p>面をクリックすると、その面の縁の全部のエッジが入ります。一部がもう入っているときは、残りだけを足します。全部が入っている面をもう一度クリックすると、その面のエッジが外れます。接線チェーンなどのまとまりで入った項目が面のエッジを含むときは、まとまりごと外れます。</p>
 
 <h3 id="fillet-select">エッジの選び方（選択の意図）</h3>
 <p><span class="ui">［エッジ］</span>の欄の上のコンボで、クリックしたエッジの追加のしかたを選びます。既定は<span class="ui">［エッジ（接線チェーン）］</span>です。</p>
@@ -419,10 +522,12 @@
     <tr><th scope="row"><span class="ui">［フィーチャ］</span></th><td>そのフィーチャの全エッジです。</td></tr>
   </tbody>
 </table></div>
-<p>接線チェーン・ループ・フィーチャで選んだエッジは、規則として保存されます。上流の変更でエッジが増えても、同じ規則で付いていきます。</p>
+<p>接線チェーン・ループ・フィーチャで選んだエッジは、規則として保存されます。前の形を直してエッジが増えても、同じ規則で付いていきます。</p>
+<p>溝や切り欠きで分かれた円の縁は、分かれた 1 つずつが別のエッジです。全部を選んでおくと、溝の数を変えても、新しいエッジの全部に付きます。溝を全部抑制したときは、1 周の縁に付きます。一部だけを選んだときは、選んだものだけに付いたままで、ほかには広がりません。どれに付けるか決めきれないときは、フィーチャに<span class="ui">［警告］</span>が出ます。編集して、付いているエッジを確かめます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>円の縁に大きな切り欠きもあるときは、溝の数や幅を変えると、新しいエッジに付かないことがあります。変えたあとで、付いているエッジを確かめます。</p></aside>
 <div class="figrow">
-  <figure id="fig-06_fillet_chain_form"><a class="zoom" href="images/06_fillet_chain_form.png"><img src="images/06_fillet_chain_form.png" alt="接線チェーンのフィレットの編集。" width="360" height="228" loading="lazy"></a><figcaption><span class="figno">図 6-34</span> 接線チェーンのフィレットの編集。</figcaption></figure>
-  <figure id="fig-06_fillet_chain_view"><a class="zoom" href="images/06_fillet_chain_view.png"><img src="images/06_fillet_chain_view.png" alt="エッジを 1 本クリックすると、接線でつながる外周の 7 本が入ります。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-35</span> エッジを 1 本クリックすると、接線でつながる外周の 7 本が入ります。</figcaption></figure>
+  <figure id="fig-06_fillet_chain_form"><a class="zoom" href="images/06_fillet_chain_form.png"><img src="images/06_fillet_chain_form.png" alt="接線チェーンのフィレットの編集。" width="360" height="228" loading="lazy"></a><figcaption><span class="figno">図 6-37</span> 接線チェーンのフィレットの編集。</figcaption></figure>
+  <figure id="fig-06_fillet_chain_view"><a class="zoom" href="images/06_fillet_chain_view.png"><img src="images/06_fillet_chain_view.png" alt="エッジを 1 本クリックすると、接線でつながる外周の 7 本が入ります。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-38</span> エッジを 1 本クリックすると、接線でつながる外周の 7 本が入ります。</figcaption></figure>
 </div>
 
 <h3 id="fillet-variable">可変半径</h3>
@@ -433,10 +538,10 @@
   <li><p>点の間を滑らかにつなぐときは、<span class="ui">［半径の滑らかな遷移］</span>にチェックを入れます。外すと、半径が直線的に変わります。</p></li>
 </ol>
 <div class="figrow">
-  <figure id="fig-06_fillet_variable_form"><a class="zoom" href="images/06_fillet_variable_form.png"><img src="images/06_fillet_variable_form.png" alt="可変半径のフォーム。位置 0 で 2 mm、位置 1 で 6 mm です。" width="360" height="497" loading="lazy"></a><figcaption><span class="figno">図 6-36</span> 可変半径のフォーム。位置 0 で 2 mm、位置 1 で 6 mm です。</figcaption></figure>
-  <figure id="fig-06_fillet_variable_view"><a class="zoom" href="images/06_fillet_variable_view.png"><img src="images/06_fillet_variable_view.png" alt="縦のエッジの下端が R2、上端が R6 になるプレビュー。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-37</span> 縦のエッジの下端が R2、上端が R6 になるプレビュー。</figcaption></figure>
+  <figure id="fig-06_fillet_variable_form"><a class="zoom" href="images/06_fillet_variable_form.png"><img src="images/06_fillet_variable_form.png" alt="可変半径のフォーム。位置 0 で 2 mm、位置 1 で 6 mm です。" width="360" height="497" loading="lazy"></a><figcaption><span class="figno">図 6-39</span> 可変半径のフォーム。位置 0 で 2 mm、位置 1 で 6 mm です。</figcaption></figure>
+  <figure id="fig-06_fillet_variable_view"><a class="zoom" href="images/06_fillet_variable_view.png"><img src="images/06_fillet_variable_view.png" alt="縦のエッジの下端が R2、上端が R6 になるプレビュー。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-40</span> 縦のエッジの下端が R2、上端が R6 になるプレビュー。</figcaption></figure>
 </div>
-<p>可変のときは、半径のハンドルはありません。表で直します。</p>
+<p>可変のときは、半径のハンドルはありません。表で直します。<span class="ui">［半径］</span>の欄の値は、エッジを選んだときに表へ加わる行の半径になります。</p>
 
 <h3 id="fillet-error">よくある失敗と直し方</h3>
 <div class="table-wrap"><table>
@@ -472,11 +577,11 @@
 </table></div>
 <p>2 距離と距離と角度では、<span class="ui">［面］</span>の欄が出ます。基準にする面を選びます。<span class="ui">［方向を反転］</span>にチェックを入れると、基準の面が、エッジに接するもう一方の面に替わります。</p>
 <div class="figrow">
-  <figure id="fig-06_chamfer_form"><a class="zoom" href="images/06_chamfer_form.png"><img src="images/06_chamfer_form.png" alt="等距離のフォーム。" width="360" height="228" loading="lazy"></a><figcaption><span class="figno">図 6-38</span> 等距離のフォーム。</figcaption></figure>
-  <figure id="fig-06_chamfer_two_form"><a class="zoom" href="images/06_chamfer_two_form.png"><img src="images/06_chamfer_two_form.png" alt="2 距離のフォーム。［面］の欄が出ます。" width="360" height="365" loading="lazy"></a><figcaption><span class="figno">図 6-39</span> 2 距離のフォーム。<span class="ui">［面］</span>の欄が出ます。</figcaption></figure>
-  <figure id="fig-06_chamfer_angle_form"><a class="zoom" href="images/06_chamfer_angle_form.png"><img src="images/06_chamfer_angle_form.png" alt="距離と角度のフォーム。" width="360" height="365" loading="lazy"></a><figcaption><span class="figno">図 6-40</span> 距離と角度のフォーム。</figcaption></figure>
+  <figure id="fig-06_chamfer_form"><a class="zoom" href="images/06_chamfer_form.png"><img src="images/06_chamfer_form.png" alt="等距離のフォーム。" width="360" height="228" loading="lazy"></a><figcaption><span class="figno">図 6-41</span> 等距離のフォーム。</figcaption></figure>
+  <figure id="fig-06_chamfer_two_form"><a class="zoom" href="images/06_chamfer_two_form.png"><img src="images/06_chamfer_two_form.png" alt="2 距離のフォーム。［面］の欄が出ます。" width="360" height="365" loading="lazy"></a><figcaption><span class="figno">図 6-42</span> 2 距離のフォーム。<span class="ui">［面］</span>の欄が出ます。</figcaption></figure>
+  <figure id="fig-06_chamfer_angle_form"><a class="zoom" href="images/06_chamfer_angle_form.png"><img src="images/06_chamfer_angle_form.png" alt="距離と角度のフォーム。" width="360" height="365" loading="lazy"></a><figcaption><span class="figno">図 6-43</span> 距離と角度のフォーム。</figcaption></figure>
 </div>
-<figure id="fig-06_chamfer_preview"><a class="zoom" href="images/06_chamfer_preview.png"><img src="images/06_chamfer_preview.png" alt="上面の手前のエッジを 1 本クリックすると、接線でつながる外周の全部が選ばれます（縦の角を先にフィレットした箱）。" width="700" height="479" loading="lazy"></a><figcaption><span class="figno">図 6-41</span> 上面の手前のエッジを 1 本クリックすると、接線でつながる外周の全部が選ばれます（縦の角を先にフィレットした箱）。</figcaption></figure>
+<figure id="fig-06_chamfer_preview"><a class="zoom" href="images/06_chamfer_preview.png"><img src="images/06_chamfer_preview.png" alt="上面の手前のエッジを 1 本クリックすると、接線でつながる外周の全部が選ばれます（縦の角を先にフィレットした箱）。" width="700" height="479" loading="lazy"></a><figcaption><span class="figno">図 6-44</span> 上面の手前のエッジを 1 本クリックすると、接線でつながる外周の全部が選ばれます（縦の角を先にフィレットした箱）。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>面取りの失敗</caption>
   <thead><tr><th>表示される文</th><th>原因と直し方</th></tr></thead>
@@ -499,8 +604,8 @@
   <li><p><span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
 <div class="figrow">
-  <figure id="fig-06_shell_form"><a class="zoom" href="images/06_shell_form.png"><img src="images/06_shell_form.png" alt="シェルのフォーム。" width="360" height="339" loading="lazy"></a><figcaption><span class="figno">図 6-42</span> シェルのフォーム。</figcaption></figure>
-  <figure id="fig-06_shell_preview"><a class="zoom" href="images/06_shell_preview.png"><img src="images/06_shell_preview.png" alt="上面を取り除く面にして厚さ 3 のプレビュー。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-43</span> 上面を取り除く面にして厚さ 3 のプレビュー。</figcaption></figure>
+  <figure id="fig-06_shell_form"><a class="zoom" href="images/06_shell_form.png"><img src="images/06_shell_form.png" alt="シェルのフォーム。" width="360" height="339" loading="lazy"></a><figcaption><span class="figno">図 6-45</span> シェルのフォーム。</figcaption></figure>
+  <figure id="fig-06_shell_preview"><a class="zoom" href="images/06_shell_preview.png"><img src="images/06_shell_preview.png" alt="上面を取り除く面にして厚さ 3 のプレビュー。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-46</span> 上面を取り除く面にして厚さ 3 のプレビュー。</figcaption></figure>
 </div>
 <p><span class="ui">［削除する面］</span>を選ばないと、開口の無い中空のソリッドになります。<span class="ui">［ソリッド］</span>の欄で、シェルするボディを選べます。<span class="ui">［詳細］</span>の<span class="ui">［角の種類］</span>（<span class="ui">［自動］</span>・<span class="ui">［シャープ］</span>・<span class="ui">［丸み］</span>）で、壁の角の形を選べます。</p>
 <div class="table-wrap"><table>
@@ -511,10 +616,10 @@
     <tr><th scope="row">この形はシェルできません: エッジが片方の端で尖り、もう一方の端で接線になっています…</th><td>矩形から円へのロフトの側面などです。内側の形をカットして作ります。</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-06_shell_error"><a class="zoom" href="images/06_shell_error.png"><img src="images/06_shell_error.png" alt="厚さを 30 mm にした箱（幅 50 mm）。上に理由が赤く出て、厚さの欄にも赤い字が出ます。" width="360" height="407" loading="lazy"></a><figcaption><span class="figno">図 6-44</span> 厚さを 30 mm にした箱（幅 50 mm）。上に理由が赤く出て、厚さの欄にも赤い字が出ます。</figcaption></figure>
+<figure id="fig-06_shell_error"><a class="zoom" href="images/06_shell_error.png"><img src="images/06_shell_error.png" alt="厚さを 30 mm にした箱（幅 50 mm）。上に理由が赤く出て、厚さの欄にも赤い字が出ます。" width="360" height="407" loading="lazy"></a><figcaption><span class="figno">図 6-47</span> 厚さを 30 mm にした箱（幅 50 mm）。上に理由が赤く出て、厚さの欄にも赤い字が出ます。</figcaption></figure>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の「個別の厚さ」（面ごとに厚さを変える指定）はありません。壁の厚さは全体で 1 つです。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/housing.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>ブラウザの<span class="ui">［シェル1］</span>をダブルクリックし、<span class="ui">［厚さ］</span>を 2 から 3 に、<span class="ui">［方向］</span>を<span class="ui">［外側］</span>・<span class="ui">［内側］</span>と切り替えます。<span class="ui">［厚さ］</span>を 45 にすると理由が赤く出ます。<span class="ui">［両側］</span>にすると外側の面が作り直されるので、後ろの勾配とフィレットの参照が切れて赤くなります。<span class="ui">［内側］</span>に戻すと直ります。</p>
+  <p>ブラウザの<span class="ui">［シェル1］</span>をダブルクリックし、<span class="ui">［厚さ］</span>を 2 から 3 に、<span class="ui">［方向］</span>を<span class="ui">［外側］</span>・<span class="ui">［内側］</span>と切り替えます。<span class="ui">［厚さ］</span>を 45 にすると理由が赤く出ます。<span class="ui">［両側］</span>にして<span class="ui">［OK］</span>を押すと、外側の面が作り直されるので、後ろの勾配とフィレットの参照が切れて赤くなります（編集の間は、後ろの行は灰色で、誤りはまだ出ません）。もう一度開いて<span class="ui">［内側］</span>に戻し、<span class="ui">［OK］</span>を押すと直ります。</p>
 </aside>
 
 <h2 id="draft"><span class="secno">6.8</span> 勾配</h2>
@@ -527,12 +632,12 @@
   <li><p><span class="ui">［勾配角］</span>に角度を入力します。正の角度にすると、抜き方向に沿って面が内側へ傾きます。<span class="ui">［方向を反転］</span>で、抜き方向を逆にできます。<span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
 <div class="figrow">
-  <figure id="fig-06_draft_form"><a class="zoom" href="images/06_draft_form.png"><img src="images/06_draft_form.png" alt="勾配のフォーム。" width="360" height="436" loading="lazy"></a><figcaption><span class="figno">図 6-45</span> 勾配のフォーム。</figcaption></figure>
-  <figure id="fig-06_draft_preview"><a class="zoom" href="images/06_draft_preview.png"><img src="images/06_draft_preview.png" alt="箱の底面を固定平面にして、4 側面に 5° を付けたプレビュー。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-46</span> 箱の底面を固定平面にして、4 側面に 5° を付けたプレビュー。</figcaption></figure>
+  <figure id="fig-06_draft_form"><a class="zoom" href="images/06_draft_form.png"><img src="images/06_draft_form.png" alt="勾配のフォーム。" width="360" height="436" loading="lazy"></a><figcaption><span class="figno">図 6-48</span> 勾配のフォーム。</figcaption></figure>
+  <figure id="fig-06_draft_preview"><a class="zoom" href="images/06_draft_preview.png"><img src="images/06_draft_preview.png" alt="箱の上面を固定平面にして、4 側面に 5° を付けたプレビュー。抜き方向は上向きなので、側面は上へ行くほど内側へ傾きます。上面の大きさは変わらず、底面が広がります。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-49</span> 箱の上面を固定平面にして、4 側面に 5° を付けたプレビュー。抜き方向は上向きなので、側面は上へ行くほど内側へ傾きます。上面の大きさは変わらず、底面が広がります。</figcaption></figure>
 </div>
 <h3 id="draft-analysis">勾配の確認</h3>
 <p><span class="ui">［面］</span>の欄の<span class="ui">［勾配の解析］</span>を押すと、ビューの面が、勾配の角度で色分けされます。右に凡例（<span class="ui">［勾配角（度）］</span>）が出ます。正の勾配は赤〜橙、0° は灰色、負の勾配（型から抜けないアンダーカット）は青です。±10° を超える角度は、端の色になります。抜き方向に垂直な上面・底面は、端の色です。フォームを閉じると、色は消えます。</p>
-<figure id="fig-06_draft_analysis"><a class="zoom" href="images/06_draft_analysis.png"><img src="images/06_draft_analysis.png" alt="勾配の確認の色。側面が橙（正の勾配）、上面が青です。右が凡例です。" width="700" height="621" loading="lazy"></a><figcaption><span class="figno">図 6-47</span> 勾配の確認の色。側面が橙（正の勾配）、上面が青です。右が凡例です。</figcaption></figure>
+<figure id="fig-06_draft_analysis"><a class="zoom" href="images/06_draft_analysis.png"><img src="images/06_draft_analysis.png" alt="勾配の確認の色。側面が正の勾配の色（黄色いプレビューが重なって黄土色に見えます）です。上面の濃い赤は、抜き方向に垂直な面が端の色になったものです。右が凡例です。" width="700" height="621" loading="lazy"></a><figcaption><span class="figno">図 6-50</span> 勾配の確認の色。側面が正の勾配の色（黄色いプレビューが重なって黄土色に見えます）です。上面の濃い赤は、抜き方向に垂直な面が端の色になったものです。右が凡例です。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>勾配の失敗</caption>
   <thead><tr><th>表示される文</th><th>原因と直し方</th></tr></thead>
@@ -543,7 +648,7 @@
 </table></div>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>固定平面による勾配だけです。Inventor の固定エッジとパーティング ラインはありません。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/housing.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>ブラウザの<span class="ui">［勾配1］</span>をダブルクリックし、<span class="ui">［勾配角］</span>を 2° から 5° にします。<span class="ui">［勾配の解析］</span>で面ごとの勾配角を色で見ます。<span class="ui">［方向を反転］</span>にすると壁が薄くなり、後ろのフィレットが成立しなくなって赤くなります（戻せば直ります）。</p>
+  <p>ブラウザの<span class="ui">［勾配1］</span>をダブルクリックし、<span class="ui">［勾配角］</span>を 2° から 5° にします。<span class="ui">［勾配の解析］</span>で面ごとの勾配角を色で見ます。<span class="ui">［勾配角］</span>を 2° に戻し、<span class="ui">［方向を反転］</span>にして<span class="ui">［OK］</span>を押すと、壁が薄くなって後ろのフィレットが作れず、赤くなります（5° のままでは、<span class="ui">［勾配1］</span>に警告が付くだけです）。もう一度開いてチェックを外し、<span class="ui">［OK］</span>を押すと直ります。</p>
 </aside>
 
 <h2 id="rib"><span class="secno">6.9</span> リブ</h2>
@@ -557,8 +662,8 @@
   <li><p><span class="ui">［プロファイルを延長］</span>にチェックがあると、線の両端が壁に届くまで延びます。<span class="ui">［方向を反転］</span>で、リブを立ち上げる向きを逆にします。<span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
 <div class="figrow">
-  <figure id="fig-06_rib_form"><a class="zoom" href="images/06_rib_form.png"><img src="images/06_rib_form.png" alt="リブのフォーム。" width="360" height="420" loading="lazy"></a><figcaption><span class="figno">図 6-48</span> リブのフォーム。</figcaption></figure>
-  <figure id="fig-06_rib_preview"><a class="zoom" href="images/06_rib_preview.png"><img src="images/06_rib_preview.png" alt="ハウジングの中のリブ。厚さのハンドルが出ます。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-49</span> ハウジングの中のリブ。厚さのハンドルが出ます。</figcaption></figure>
+  <figure id="fig-06_rib_form"><a class="zoom" href="images/06_rib_form.png"><img src="images/06_rib_form.png" alt="リブのフォーム。" width="360" height="420" loading="lazy"></a><figcaption><span class="figno">図 6-51</span> リブのフォーム。</figcaption></figure>
+  <figure id="fig-06_rib_preview"><a class="zoom" href="images/06_rib_preview.png"><img src="images/06_rib_preview.png" alt="ハウジングの中のリブ。厚さのハンドルが出ます。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-52</span> ハウジングの中のリブ。厚さのハンドルが出ます。</figcaption></figure>
 </div>
 <div class="table-wrap"><table>
   <caption>リブの失敗</caption>
@@ -575,14 +680,14 @@
 <h2 id="primitives"><span class="secno">6.10</span> プリミティブ</h2>
 <p>スケッチを描かずに、寸法だけで基本の形を作ります。<span class="ui">［直方体］</span>・<span class="ui">［円柱］</span>・<span class="ui">［球］</span>・<span class="ui">［トーラス］</span>・<span class="ui">［円錐］</span>・<span class="ui">［くさび］</span>の 6 つがあります。</p>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［プリミティブ］</span>の▼ → <span class="ui">［直方体］</span></span>をクリックします。同じ分割ボタンの▼から、ほかの形を選べます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［直方体］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックします。ほかの形は、このボタンの▼から選びます（ボタンの名前は、最後に使った形になります）。</p></li>
   <li><p>寸法を入力します。形によって欄が違います（下の表）。</p></li>
   <li><p>置く平面を指定するときは、<span class="ui">［平面］</span>の欄で、面か作業平面をクリックします。空のときは XY 平面です。<span class="ui">［位置 X］</span>・<span class="ui">［位置 Y］</span>で、平面の上の位置を指定します。</p></li>
   <li><p><span class="ui">［方向を反転］</span>で、平面の法線の逆向きに作れます。<span class="ui">［ブール演算］</span>は押し出しと同じです。<span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
 <div class="figrow">
-  <figure id="fig-06_primitive_form"><a class="zoom" href="images/06_primitive_form.png"><img src="images/06_primitive_form.png" alt="直方体のフォーム。［配置］の［平面］・［位置 X］・［位置 Y］があります。" width="360" height="382" loading="lazy"></a><figcaption><span class="figno">図 6-50</span> 直方体のフォーム。<span class="ui">［配置］</span>の<span class="ui">［平面］</span>・<span class="ui">［位置 X］</span>・<span class="ui">［位置 Y］</span>があります。</figcaption></figure>
-  <figure id="fig-06_primitive_preview"><a class="zoom" href="images/06_primitive_preview.png"><img src="images/06_primitive_preview.png" alt="矢印のハンドルで、寸法をドラッグできます。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-51</span> 矢印のハンドルで、寸法をドラッグできます。</figcaption></figure>
+  <figure id="fig-06_primitive_form"><a class="zoom" href="images/06_primitive_form.png"><img src="images/06_primitive_form.png" alt="直方体のフォーム。［配置］の［平面］・［位置 X］・［位置 Y］があります。" width="360" height="382" loading="lazy"></a><figcaption><span class="figno">図 6-53</span> 直方体のフォーム。<span class="ui">［配置］</span>の<span class="ui">［平面］</span>・<span class="ui">［位置 X］</span>・<span class="ui">［位置 Y］</span>があります。</figcaption></figure>
+  <figure id="fig-06_primitive_preview"><a class="zoom" href="images/06_primitive_preview.png"><img src="images/06_primitive_preview.png" alt="矢印のハンドルで、寸法をドラッグできます。" width="460" height="329" loading="lazy"></a><figcaption><span class="figno">図 6-54</span> 矢印のハンドルで、寸法をドラッグできます。</figcaption></figure>
 </div>
 <div class="table-wrap"><table>
   <caption>プリミティブの寸法と位置</caption>
@@ -596,7 +701,7 @@
     <tr><th scope="row"><span class="ui">［くさび］</span></th><td><span class="ui">［長さ］</span>・<span class="ui">［幅］</span>・<span class="ui">［高さ］</span>・<span class="ui">［上面の長さ］</span>・<span class="ui">［上面の幅］</span>（0 で稜線・頂点）</td><td>底面の中心</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-06_primitives_all"><a class="zoom" href="images/06_primitives_all.png"><img src="images/06_primitives_all.png" alt="6 つのプリミティブ。左から直方体・円柱・球・トーラス・円錐・くさびです。" width="700" height="327" loading="lazy"></a><figcaption><span class="figno">図 6-52</span> 6 つのプリミティブ。左から直方体・円柱・球・トーラス・円錐・くさびです。</figcaption></figure>
+<figure id="fig-06_primitives_all"><a class="zoom" href="images/06_primitives_all.png"><img src="images/06_primitives_all.png" alt="6 つのプリミティブ。左から直方体・円柱・球・トーラス・円錐・くさびです。" width="700" height="327" loading="lazy"></a><figcaption><span class="figno">図 6-55</span> 6 つのプリミティブ。左から直方体・円柱・球・トーラス・円錐・くさびです。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>プリミティブの失敗</caption>
   <thead><tr><th>表示される文</th><th>原因と直し方</th></tr></thead>
@@ -619,8 +724,8 @@
 </ul>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="05_work_features.html"><span class="dir">前の章</span>第 5 章 作業フィーチャ</a><a class="next" rel="next" href="07_features_advanced.html"><span class="dir">次の章</span>第 7 章 フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="05_work_features.html"><span class="dir">前の章</span>第 5 章 作業フィーチャ</a><a class="next" rel="next" href="07_features_advanced.html"><span class="dir">次の章</span>第 7 章 フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

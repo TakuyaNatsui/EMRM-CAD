@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>はじめての図面 - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li class="current"><a href="start_drawing.html" aria-current="page">はじめての図面</a><ol class="toc-sections"><li><a href="start_drawing.html#goal">作るもの</a></li><li><a href="start_drawing.html#new">新しい図面を作る</a></li><li><a href="start_drawing.html#base">上から見た図を置く</a></li><li><a href="start_drawing.html#projected">横から見た図と、立体の図を足す</a></li><li><a href="start_drawing.html#centers">中心線を付ける</a></li><li><a href="start_drawing.html#dims">寸法を付ける</a></li><li><a href="start_drawing.html#note">穴の注記を付ける</a></li><li><a href="start_drawing.html#title">表題欄を埋める</a></li><li><a href="start_drawing.html#export">保存して、PDF と DXF に書き出す</a></li><li><a href="start_drawing.html#change">部品を直して、図面がついてくるのを見る</a></li><li><a href="start_drawing.html#next">次に読む所</a></li></ol></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter ">
+<h1>はじめての図面</h1>
+<nav class="pagetoc" aria-label="このページの内容">
+<p class="pagetoc-title">このページの内容</p>
+<ol>
+<li><a href="#goal">作るもの</a></li>
+<li><a href="#new">新しい図面を作る</a></li>
+<li><a href="#base">上から見た図を置く</a></li>
+<li><a href="#projected">横から見た図と、立体の図を足す</a></li>
+<li><a href="#centers">中心線を付ける</a></li>
+<li><a href="#dims">寸法を付ける</a></li>
+<li><a href="#note">穴の注記を付ける</a></li>
+<li><a href="#title">表題欄を埋める</a></li>
+<li><a href="#export">保存して、PDF と DXF に書き出す</a></li>
+<li><a href="#change">部品を直して、図面がついてくるのを見る</a></li>
+<li><a href="#next">次に読む所</a></li>
+</ol>
+</nav>
+<p>このページでは、<a href="03_first_part.html">第 3 章</a>で作った穴付きの板を、1 枚の図面にします。図を置く → 中心線 → 寸法 → 穴の注記 → 表題欄 → PDF と DXF、という図面づくりの一通りの流れを、写真を見ながら順に操作します。所要時間は 15〜20 分です。</p>
+
+<h2 id="goal">作るもの</h2>
+<p>A3 の用紙に、板を上から見た図・横（正面）から見た図・立体の図（等角図）を 1 つずつ置きます。加工に要る寸法と、穴の注記と、表題欄を入れて、PDF と DXF に書き出します。</p>
+<figure id="fig-start_drawing_result"><a class="zoom" href="images/start_drawing_result.png"><img src="images/start_drawing_result.png" alt="できあがりの図面。左が板を上から見た図、その下が正面から見た図、右上が等角図です。右下の枠が表題欄です。" width="1000" height="694" loading="lazy"></a><figcaption><span class="figno">図 1</span> できあがりの図面。左が板を上から見た図、その下が正面から見た図、右上が等角図です。右下の枠が表題欄です。</figcaption></figure>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>途中で間違えたら、<kbd>Ctrl</kbd>+<kbd>Z</kbd>（元に戻す）で 1 つ前に戻れます。線が小さくて選びにくいときは、ホイールを回すと、カーソルの所が大きくなります。用紙を動かすときは、中ボタン（ホイール）を押したままドラッグします。</p></aside>
+
+<h2 id="new">新しい図面を作る</h2>
+<ol class="steps">
+  <li><p><kbd>Ctrl</kbd>+<kbd>O</kbd> を押して、第 3 章で保存した <code>my_plate.mcad</code> を開きます。まだ作っていなければ、<a href="00_intro.html#samples">試用の題材</a>の <code>plate_with_holes.mcad</code> を開き、<span class="ui">［名前を付けて保存］</span>で自分のフォルダに保存してから使います（同じ形の板です）。</p></li>
+  <li><p>画面の左上の<span class="ui">［ファイル］</span>を押し、<span class="ui">［新規図面］</span>を押します。</p>
+    <figure id="fig-start_drawing_window"><a class="zoom" href="images/start_drawing_window.png"><img src="images/start_drawing_window.png" alt="できたばかりの図面。白い所が A3 の用紙です。上のリボンが［ビューを配置］に替わり、部品のタブの右に図面のタブが並びます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 2</span> できたばかりの図面。白い所が A3 の用紙です。上のリボンが<span class="ui">［ビューを配置］</span>に替わり、部品のタブの右に図面のタブが並びます。</figcaption></figure></li>
+</ol>
+<p>図面は、板と同じファイルの中にできます。部品の画面に戻るときは、左のタブを押します。ファイルを閉じて開き直したときは、部品の画面だけが出ます。図面を開くには、ブラウザの下のほうの<span class="ui">［図面］</span>の中の<span class="ui">［図面1］</span>をダブルクリックします。</p>
+
+<h2 id="base">上から見た図を置く</h2>
+<p>最初に置く図を<strong>ベース ビュー</strong>といいます。形がいちばんよく分かる向きを選びます。この板は、上から見ると 4 つの穴が見えます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［ビューを配置］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［ベース］</span></span>を押します。<span class="ui">［図面ビュー］</span>という窓が出て、カーソルに図が付いてきます。</p>
+    <figure id="fig-start_drawing_front"><a class="zoom" href="images/start_drawing_front.png"><img src="images/start_drawing_front.png" alt="初めの向きは［前面］なので、板を横から見た細い帯になります。穴の丸い形が見えません。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3</span> 初めの向きは<span class="ui">［前面］</span>なので、板を横から見た細い帯になります。穴の丸い形が見えません。</figcaption></figure></li>
+  <li><p><span class="ui">［図面ビュー］</span>の窓の<span class="ui">［向き］</span>を、<span class="ui">［上面］</span>に変えます。カーソルの図が、4 つの穴の見える形に替わります。</p>
+    <figure id="fig-start_drawing_base_dialog"><a class="zoom" href="images/start_drawing_base_dialog.png"><img src="images/start_drawing_base_dialog.png" alt="向きを［上面］にしたところ。［尺度］の 1:1 は、実物と同じ大きさという意味です。" width="295" height="435" loading="lazy"></a><figcaption><span class="figno">図 4</span> 向きを<span class="ui">［上面］</span>にしたところ。<span class="ui">［尺度］</span>の <code>1:1</code> は、実物と同じ大きさという意味です。</figcaption></figure></li>
+  <li><p>用紙の左側の、上下のまん中あたりをクリックします。図がそこに置かれます。窓は開いたままにして、次に進みます。</p></li>
+</ol>
+
+<h2 id="projected">横から見た図と、立体の図を足す</h2>
+<ol class="steps">
+  <li><p>置いた図の<strong>下</strong>へカーソルを動かします。板を正面から見た図（厚さが分かる図）が付いてきます。クリックして置きます。</p>
+    <figure id="fig-start_drawing_below"><a class="zoom" href="images/start_drawing_below.png"><img src="images/start_drawing_below.png" alt="下にカーソルを動かしたところ。下の図は、カーソルに付いてきます。［作成］を押すまで、図は薄い線で出ます。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 5</span> 下にカーソルを動かしたところ。下の図は、カーソルに付いてきます。<span class="ui">［作成］</span>を押すまで、図は薄い線で出ます。</figcaption></figure></li>
+  <li><p>置いた図の<strong>右上</strong>（斜めの向き）へカーソルを動かします。立体の図が付いてきます。用紙の右上の空いた所でクリックします。</p></li>
+  <li><p>用紙の空いた所で右クリックして、<span class="ui">［作成］</span>を押します。</p>
+    <figure id="fig-start_drawing_views"><a class="zoom" href="images/start_drawing_views.png"><img src="images/start_drawing_views.png" alt="3 つの図ができました。左のブラウザに［ビュー1］〜［ビュー3］ が並び、表題欄の［尺度］に 1:1 が入ります。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 6</span> 3 つの図ができました。左のブラウザに<span class="ui doc">［ビュー1］</span>〜<span class="ui doc">［ビュー3］</span> が並び、表題欄の<span class="ui">［尺度］</span>に <code>1:1</code> が入ります。</figcaption></figure></li>
+</ol>
+<p>図を置く所で、何の図になるかが決まります。日本の図面（JIS）では、下に置くと正面から見た図、右に置くと右から見た図です。離れすぎたときは、図の枠の<strong>縁</strong>をドラッグして動かせます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p><span class="ui">［作成］</span>を押す前にほかのボタンを押すと、置いた図は作られません。「置いたビューは作成されませんでした」と出たら、もう一度置いてください。</p></aside>
+
+<h2 id="centers">中心線を付ける</h2>
+<ol class="steps">
+  <li><p>図をどれも選んでいないことを確かめます（用紙の空いた所をクリックすると外れます）。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［記号］</span>パネル → <span class="ui">［自動中心線］</span></span>を押します。窓の幅が狭いと、<span class="ui">［記号］</span>パネルは 1 つのボタンに縮んでいます。そのときは<span class="ui">［記号］</span>のボタンを押すと、中に<span class="ui">［自動中心線］</span>があります。「中心マークと中心線を 6 個付けました」と出ます。</p>
+    <figure id="fig-start_drawing_centers"><a class="zoom" href="images/start_drawing_centers.png"><img src="images/start_drawing_centers.png" alt="上の図の 4 つの穴に十字の線（中心マーク）が、下の図の穴に縦の線（中心線）が付きました。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 7</span> 上の図の 4 つの穴に十字の線（中心マーク）が、下の図の穴に縦の線（中心線）が付きました。</figcaption></figure></li>
+</ol>
+
+<h2 id="dims">寸法を付ける</h2>
+<p>寸法は、2 つの線（または円）を順にクリックし、置く所でクリックして付けます。値は部品から測るので、打つ必要はありません。まず、板の幅の <code>100</code> を付けます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［寸法］</span>パネル → <span class="ui">［寸法］</span></span>を押します。</p></li>
+  <li><p>上から見た図の、いちばん左の<strong>外側の線</strong>をクリックします。</p>
+    <p>線は 2 本並んで見えます。外側が板の端、内側は面取りの線です。ホイールで大きくしてから、外側をクリックします。</p>
+    <figure id="fig-start_drawing_outer_line"><a class="zoom" href="images/start_drawing_outer_line.png"><img src="images/start_drawing_outer_line.png" alt="左上の角を大きくしたところ。カーソルを重ねると、選べる線が橙色に光ります。いちばん外側の線が光ったらクリックします。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 8</span> 左上の角を大きくしたところ。カーソルを重ねると、選べる線が橙色に光ります。いちばん外側の線が光ったらクリックします。</figcaption></figure></li>
+  <li><p>いちばん右の外側の線をクリックします。</p></li>
+  <li><p>図の上の空いた所へカーソルを動かします。<code>100</code> と書いた寸法が付いてくるので、クリックして置きます。</p>
+    <figure id="fig-start_drawing_dim_first"><a class="zoom" href="images/start_drawing_dim_first.png"><img src="images/start_drawing_dim_first.png" alt="置く前の寸法。99 や 98 と出たら、内側の線を選んでいます。Backspace を押して、線を選び直します。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 9</span> 置く前の寸法。<code>99</code> や <code>98</code> と出たら、内側の線を選んでいます。<kbd>Backspace</kbd> を押して、線を選び直します。</figcaption></figure></li>
+  <li><p>続けて、次の表の寸法を上から順に付けます。ボタンを押し直す必要はありません。</p>
+    <div class="table-wrap"><table>
+      <caption>残りの寸法と、クリックする所</caption>
+      <thead><tr><th>寸法</th><th>1 つ目</th><th>2 つ目</th><th>置く所</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>60</code>（奥行き）</th><td>下の外側の線</td><td>上の外側の線</td><td>図の右</td></tr>
+        <tr><th scope="row"><code>15</code>（穴の横の位置）</th><td>左の外側の線</td><td>左下の穴の円</td><td>図の下</td></tr>
+        <tr><th scope="row"><code>70</code>（穴の横の間隔）</th><td>左下の穴の円</td><td>右下の穴の円</td><td>図の下。<code>15</code> と同じ高さ</td></tr>
+        <tr><th scope="row"><code>15</code>（穴の縦の位置）</th><td>下の外側の線</td><td>左下の穴の円</td><td>図の左</td></tr>
+        <tr><th scope="row"><code>30</code>（穴の縦の間隔）</th><td>左下の穴の円</td><td>左上の穴の円</td><td>図の左。<code>15</code> と同じ列</td></tr>
+        <tr><th scope="row"><code>R5</code>（角の丸み）</th><td>左上の角の、外側の丸い線</td><td>（選ばない）</td><td>図の左上</td></tr>
+        <tr><th scope="row"><code>10</code>（板の厚さ）</th><td>下の図の、下の線</td><td>下の図の、いちばん上の線</td><td>下の図の左</td></tr>
+      </tbody>
+    </table></div></li>
+  <li><p>全部付けたら、<kbd>Esc</kbd> を押して終わります。</p></li>
+  <li><p>面取り（角を斜めに落とした所）の大きさも書きます。<span class="ui">［寸法］</span>パネルの<span class="ui">［面取り寸法］</span>を押します。下の図（正面から見た図）の左上の角を、ホイールで大きくします。斜めの短い線、左の縦の線の順にクリックし、図の左上の空いた所でクリックします。<code>C1</code>（1 mm の 45° の面取り）と出ます。<kbd>Esc</kbd> を押して終わります。</p>
+    <figure id="fig-start_drawing_chamfer"><a class="zoom" href="images/start_drawing_chamfer.png"><img src="images/start_drawing_chamfer.png" alt="下の図の左上の角を大きくしたところ。斜めの線に、面取りの寸法 C1 が付きました。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 10</span> 下の図の左上の角を大きくしたところ。斜めの線に、面取りの寸法 <code>C1</code> が付きました。</figcaption></figure></li>
+</ol>
+<figure id="fig-start_drawing_dims"><a class="zoom" href="images/start_drawing_dims.png"><img src="images/start_drawing_dims.png" alt="寸法を全部付けたところ。穴の円を選ぶと、穴の中心から測ります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 11</span> 寸法を全部付けたところ。穴の円を選ぶと、穴の中心から測ります。</figcaption></figure>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>付けた後の寸法は、文字や線をドラッグすると動かせます。間違えた寸法は、クリックして選び、<kbd>Delete</kbd> で消します。</p></aside>
+
+<h2 id="note">穴の注記を付ける</h2>
+<p>穴の大きさと数は、寸法ではなく注記で書きます。同じ穴の数は、部品から数えて入ります。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［注釈］</span>タブ → <span class="ui">［フィーチャ注釈］</span>パネル → <span class="ui">［穴/ねじ注記］</span></span>を押します。</p></li>
+  <li><p>右上の穴の円をクリックします。</p></li>
+  <li><p>図の右上の空いた所をクリックします。<code>4-φ10 キリ</code> と出ます。直径 10 mm の穴をドリルで 4 つ開ける、という意味です。</p>
+    <figure id="fig-start_drawing_note"><a class="zoom" href="images/start_drawing_note.png"><img src="images/start_drawing_note.png" alt="引出線の先に、穴の注記が付きました。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 12</span> 引出線の先に、穴の注記が付きました。</figcaption></figure></li>
+  <li><p><kbd>Esc</kbd> を押して終わります。</p></li>
+</ol>
+
+<h2 id="title">表題欄を埋める</h2>
+<p>表題欄には直接打ち込みません。部品のプロパティに入れた値が、表題欄に出ます。</p>
+<ol class="steps">
+  <li><p>図面のタブのまま、<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［パラメータ］</span>パネル → <span class="ui">［iProperties］</span></span>を押します。</p></li>
+  <li><p><span class="ui">［プロジェクト］</span>のタブを押し、<span class="ui">［部品番号］</span>・<span class="ui">［リビジョン番号］</span>・<span class="ui">［説明］</span>・<span class="ui">［設計者］</span>を入れます。1 つ入れるごとに <kbd>Enter</kbd> を押します。</p>
+    <figure id="fig-start_drawing_properties"><a class="zoom" href="images/start_drawing_properties.png"><img src="images/start_drawing_properties.png" alt="入力の例。［部品番号］は図番に、［説明］は名称になります。" width="640" height="460" loading="lazy"></a><figcaption><span class="figno">図 13</span> 入力の例。<span class="ui">［部品番号］</span>は図番に、<span class="ui">［説明］</span>は名称になります。</figcaption></figure></li>
+  <li><p><span class="ui">［閉じる］</span>を押します。</p>
+    <figure id="fig-start_drawing_title"><a class="zoom" href="images/start_drawing_title.png"><img src="images/start_drawing_title.png" alt="表題欄。名称・図番・改訂・設計に、入れた値が出ました。材料は第 3 章で選んだもの、尺度は最初の図の尺度が自動で入ります。" width="700" height="303" loading="lazy"></a><figcaption><span class="figno">図 14</span> 表題欄。名称・図番・改訂・設計に、入れた値が出ました。材料は第 3 章で選んだもの、尺度は最初の図の尺度が自動で入ります。</figcaption></figure></li>
+</ol>
+
+<h2 id="export">保存して、PDF と DXF に書き出す</h2>
+<ol class="steps">
+  <li><p><kbd>Ctrl</kbd>+<kbd>S</kbd> を押して保存します。部品と図面が、1 つのファイルに入ります。</p></li>
+  <li><p>画面の左上の<span class="ui">［ファイル］</span>を押し、<span class="ui">［エクスポート］</span>を押します。</p>
+    <figure id="fig-start_drawing_export"><a class="zoom" href="images/start_drawing_export.png"><img src="images/start_drawing_export.png" alt="［形式］が［PDF］になっています。［ファイル］は、書き出す場所と名前です。" width="520" height="187" loading="lazy"></a><figcaption><span class="figno">図 15</span> <span class="ui">［形式］</span>が<span class="ui">［PDF］</span>になっています。<span class="ui">［ファイル］</span>は、書き出す場所と名前です。</figcaption></figure></li>
+  <li><p><span class="ui">［エクスポート］</span>を押します。「エクスポートしました」と知らせが出ます。PDF を開くと、画面と同じ図面が見えます。</p></li>
+  <li><p>もう一度<span class="ui">［エクスポート］</span>を押し、<span class="ui">［形式］</span>を<span class="ui">［DXF］</span>に変えて、<span class="ui">［エクスポート］</span>を押します。ほかの CAD で開けるファイルができます。</p></li>
+</ol>
+<p>これで図面は完成です。</p>
+
+<h2 id="change">部品を直して、図面がついてくるのを見る</h2>
+<p>3D CAD で図面を作るいちばんの利点です。穴を 12 mm にしてみます。</p>
+<ol class="steps">
+  <li><p>左のタブ（部品のタブ）を押します。</p></li>
+  <li><p>ブラウザの<span class="ui doc">［穴1］</span>をダブルクリックし、<span class="ui">［直径］</span>を <code>12</code> にして、<span class="ui">［OK］</span>を押します。</p></li>
+  <li><p>図面のタブに戻ります。穴が大きくなり、注記が <code>4-φ12 キリ</code> に変わっています。</p>
+    <figure id="fig-start_drawing_change"><a class="zoom" href="images/start_drawing_change.png"><img src="images/start_drawing_change.png" alt="穴を直した後の図面。寸法と注記は、何もしなくても今の値になります。" width="700" height="486" loading="lazy"></a><figcaption><span class="figno">図 16</span> 穴を直した後の図面。寸法と注記は、何もしなくても今の値になります。</figcaption></figure></li>
+  <li><p>元に戻すときは、<kbd>Ctrl</kbd>+<kbd>Z</kbd> を 1 回押します。穴も注記も、10 mm に戻ります。</p></li>
+</ol>
+
+<h2 id="next">次に読む所</h2>
+<ul>
+  <li><p><a href="14_drawing_basics.html">第 14 章 図面の基本</a>: 断面図・詳細図・シートの追加・印刷。章の頭の表から、やりたいことを引けます。</p></li>
+  <li><p><a href="15_dimensions.html">第 15 章 寸法と注記</a>: 公差・はめあい・表面粗さ・幾何公差・溶接記号。</p></li>
+  <li><p><a href="start_assembly.html">はじめてのアセンブリ</a>: この板をボルトで組み立てます。</p></li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="03_first_part.html"><span class="dir">前の章</span>第 3 章 はじめての部品</a><a class="next" rel="next" href="start_assembly.html"><span class="dir">次のページ</span>はじめてのアセンブリ</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>

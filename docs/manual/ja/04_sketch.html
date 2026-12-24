@@ -26,10 +26,13 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
-<li class="current"><a href="04_sketch.html" aria-current="page"><span class="chno">第 4 章</span> スケッチ</a><ol class="toc-sections"><li><a href="04_sketch.html#overview"><span class="secno">4.1</span> スケッチの基本</a></li><li><a href="04_sketch.html#start"><span class="secno">4.2</span> スケッチを始める・終える</a></li><li><a href="04_sketch.html#draw"><span class="secno">4.3</span> 作図ツール</a></li><li><a href="04_sketch.html#numeric"><span class="secno">4.4</span> 数値を入力する</a></li><li><a href="04_sketch.html#constraints"><span class="secno">4.5</span> 拘束</a></li><li><a href="04_sketch.html#dimensions"><span class="secno">4.6</span> 寸法</a></li><li><a href="04_sketch.html#modify"><span class="secno">4.7</span> 編集</a></li><li><a href="04_sketch.html#project"><span class="secno">4.8</span> ジオメトリの投影</a></li><li><a href="04_sketch.html#redefine"><span class="secno">4.9</span> スケッチ平面の再定義</a></li><li><a href="04_sketch.html#copy"><span class="secno">4.10</span> コピーと貼り付け</a></li><li><a href="04_sketch.html#repair"><span class="secno">4.11</span> スケッチの修復</a></li><li><a href="04_sketch.html#construction"><span class="secno">4.12</span> 構築線と中心線</a></li><li><a href="04_sketch.html#profile"><span class="secno">4.13</span> 閉じた領域（プロファイル）</a></li><li><a href="04_sketch.html#settings"><span class="secno">4.14</span> スケッチの設定</a></li><li><a href="04_sketch.html#try"><span class="secno">4.15</span> この機能を試す</a></li></ol></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
+<li class="current"><a href="04_sketch.html" aria-current="page"><span class="chno">第 4 章</span> スケッチ</a><ol class="toc-sections"><li><a href="04_sketch.html#overview"><span class="secno">4.1</span> スケッチの基本</a></li><li><a href="04_sketch.html#start"><span class="secno">4.2</span> スケッチを始める・終える</a></li><li><a href="04_sketch.html#draw"><span class="secno">4.3</span> 作図ツール</a></li><li><a href="04_sketch.html#numeric"><span class="secno">4.4</span> 数値を入力する</a></li><li><a href="04_sketch.html#constraints"><span class="secno">4.5</span> 拘束</a></li><li><a href="04_sketch.html#dimensions"><span class="secno">4.6</span> 寸法</a></li><li><a href="04_sketch.html#modify"><span class="secno">4.7</span> 編集</a></li><li><a href="04_sketch.html#dxf"><span class="secno">4.8</span> DXF ファイルを使う</a></li><li><a href="04_sketch.html#project"><span class="secno">4.9</span> ジオメトリの投影</a></li><li><a href="04_sketch.html#redefine"><span class="secno">4.10</span> スケッチ平面の再定義</a></li><li><a href="04_sketch.html#copy"><span class="secno">4.11</span> コピーと貼り付け</a></li><li><a href="04_sketch.html#repair"><span class="secno">4.12</span> スケッチの修復</a></li><li><a href="04_sketch.html#construction"><span class="secno">4.13</span> 構築線と中心線</a></li><li><a href="04_sketch.html#profile"><span class="secno">4.14</span> 閉じた領域（プロファイル）</a></li><li><a href="04_sketch.html#settings"><span class="secno">4.15</span> スケッチの設定</a></li><li><a href="04_sketch.html#limits"><span class="secno">4.16</span> できないこと・限界</a></li><li><a href="04_sketch.html#try"><span class="secno">4.17</span> この機能を試す</a></li></ol></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
 <li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
@@ -61,6 +64,7 @@
 <p class="pagetoc-title">この章の内容</p>
 <ol>
 <li><a href="#overview"><span class="secno">4.1</span> スケッチの基本</a></li>
+<li class="sub"><a href="#fix-shape">形を決める（完全定義にする）</a></li>
 <li><a href="#start"><span class="secno">4.2</span> スケッチを始める・終える</a></li>
 <li class="sub"><a href="#start-plane">平面を選んで始める</a></li>
 <li class="sub"><a href="#start-options">X 方向と法線の反転</a></li>
@@ -76,6 +80,8 @@
 <li class="sub"><a href="#draw-point-text">点・文字</a></li>
 <li class="sub"><a href="#draw-fillet">フィレット・面取り</a></li>
 <li><a href="#numeric"><span class="secno">4.4</span> 数値を入力する</a></li>
+<li class="sub"><a href="#numeric-window">入力ウィンドウとボタン</a></li>
+<li class="sub"><a href="#numeric-keys">キーだけで操作する</a></li>
 <li><a href="#constraints"><span class="secno">4.5</span> 拘束</a></li>
 <li class="sub"><a href="#constraint-list">拘束の種類</a></li>
 <li class="sub"><a href="#constraint-add">拘束を付ける</a></li>
@@ -85,10 +91,12 @@
 <li class="sub"><a href="#constraint-conflict">競合と冗長</a></li>
 <li><a href="#dimensions"><span class="secno">4.6</span> 寸法</a></li>
 <li class="sub"><a href="#dim-kinds">寸法の種類</a></li>
+<li class="sub"><a href="#dim-refused">値を変えられないとき</a></li>
 <li class="sub"><a href="#dim-fx">式とパラメータの寸法</a></li>
 <li class="sub"><a href="#dim-driven">駆動寸法と従動寸法</a></li>
 <li><a href="#modify"><span class="secno">4.7</span> 編集</a></li>
 <li class="sub"><a href="#select">要素を選ぶ・消す</a></li>
+<li class="sub"><a href="#select-flip">ドラッグしても裏返らないとき</a></li>
 <li class="sub"><a href="#modify-cut">トリム・延長・分割</a></li>
 <li class="sub"><a href="#modify-move">移動・コピー・回転・尺度・ストレッチ</a></li>
 <li class="sub"><a href="#modify-offset">オフセット</a></li>
@@ -96,24 +104,28 @@
 <li class="sub"><a href="#modify-pattern">パターン</a></li>
 <li class="sub"><a href="#modify-param">パラメータの寸法を緩めるときの確認</a></li>
 <li class="sub"><a href="#modify-projected">投影した辺は動かせない</a></li>
-<li><a href="#project"><span class="secno">4.8</span> ジオメトリの投影</a></li>
+<li><a href="#dxf"><span class="secno">4.8</span> DXF ファイルを使う</a></li>
+<li class="sub"><a href="#dxf-import">DXF をスケッチに取り込む</a></li>
+<li class="sub"><a href="#dxf-export">スケッチを DXF に書き出す</a></li>
+<li><a href="#project"><span class="secno">4.9</span> ジオメトリの投影</a></li>
 <li class="sub"><a href="#project-auto">面に置いたスケッチ</a></li>
 <li class="sub"><a href="#project-tool">投影のツール</a></li>
 <li class="sub"><a href="#project-slice">断面の線を選んで投影する（スライス表示）</a></li>
 <li class="sub"><a href="#project-lost">投影元がなくなったとき</a></li>
-<li><a href="#redefine"><span class="secno">4.9</span> スケッチ平面の再定義</a></li>
-<li><a href="#copy"><span class="secno">4.10</span> コピーと貼り付け</a></li>
-<li><a href="#repair"><span class="secno">4.11</span> スケッチの修復</a></li>
-<li><a href="#construction"><span class="secno">4.12</span> 構築線と中心線</a></li>
-<li><a href="#profile"><span class="secno">4.13</span> 閉じた領域（プロファイル）</a></li>
-<li><a href="#settings"><span class="secno">4.14</span> スケッチの設定</a></li>
-<li><a href="#try"><span class="secno">4.15</span> この機能を試す</a></li>
+<li><a href="#redefine"><span class="secno">4.10</span> スケッチ平面の再定義</a></li>
+<li><a href="#copy"><span class="secno">4.11</span> コピーと貼り付け</a></li>
+<li><a href="#repair"><span class="secno">4.12</span> スケッチの修復</a></li>
+<li><a href="#construction"><span class="secno">4.13</span> 構築線と中心線</a></li>
+<li><a href="#profile"><span class="secno">4.14</span> 閉じた領域（プロファイル）</a></li>
+<li><a href="#settings"><span class="secno">4.15</span> スケッチの設定</a></li>
+<li><a href="#limits"><span class="secno">4.16</span> できないこと・限界</a></li>
+<li><a href="#try"><span class="secno">4.17</span> この機能を試す</a></li>
 </ol>
 </nav>
 <p>この章では、スケッチの描き方を説明します。平面や面の上に図形を描き、拘束と寸法で形を決め、編集・投影・コピーで形を整えるところまでを順に操作します。読み終えると、押し出しや回転に使える、形の決まった（完全定義の）スケッチを自分で作れるようになります。</p>
 
 <h2 id="overview"><span class="secno">4.1</span> スケッチの基本</h2>
-<p>スケッチは、部品の元になる 2D の図形です。平面（または平らな面）の上に、線・円・円弧などの曲線を描き、その<strong>閉じた領域</strong>（<a href="#profile">プロファイル</a>）を押し出しや回転に使います。スケッチを編集している間は、リボンに緑色の<span class="ui">［スケッチ］</span>タブが出て、ビューが平面に正対します。</p>
+<p>スケッチは、部品の元になる 2D の図形です。平面（または平らな面）の上に、線・円・円弧などの曲線を描き、線で囲まれた部分（<strong>閉じた領域</strong>。<a href="#profile">プロファイル</a>とも呼びます）を押し出しや回転に使います。スケッチを編集している間は、リボンに緑色の<span class="ui">［スケッチ］</span>タブが出て、ビューが平面に正対（真正面から見る向きになること）します。</p>
 <figure id="fig-04_sketch_screen"><a class="zoom" href="images/04_sketch_screen.png"><img src="images/04_sketch_screen.png" alt="スケッチのモード。① 緑色の［スケッチ］タブ、② 平面に正対したビュー（グリッドと原点が出ます）、③ 右のドックの［スケッチの診断］と［拘束マネージャ］、④ ブラウザの［スケッチ1］。ビューの右上の［OK］・［キャンセル］でスケッチを終えます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 4-1</span> スケッチのモード。① 緑色の<span class="ui">［スケッチ］</span>タブ、② 平面に正対したビュー（グリッドと原点が出ます）、③ 右のドックの<span class="ui">［スケッチの診断］</span>と<span class="ui">［拘束マネージャ］</span>、④ ブラウザの<span class="ui">［スケッチ1］</span>。ビューの右上の<span class="ui">［OK］</span>・<span class="ui">［キャンセル］</span>でスケッチを終えます。</figcaption></figure>
 <p>線の色と太さで、形がどこまで決まっているかが分かります。</p>
 <div class="table-wrap"><table>
@@ -131,24 +143,38 @@
 </table></div>
 <p>ステータスバーにも、<code>未定義（自由度 3）</code>・<code>完全定義</code>のように状態が出ます。自由度は、あと何か所を決めれば形が決まるかを表します。</p>
 
+<h3 id="fix-shape">形を決める（完全定義にする）</h3>
+<p>形を全部決めるには、<strong>大きさ</strong>と<strong>位置</strong>の両方が要ります。寸法は大きさを決めます。位置は、点を原点に付けて決めます。原点から離して描いた長方形は、幅と高さの寸法を入れても、まだ動かせます（線は青いままです）。</p>
+<ol class="steps">
+  <li><p>原点（画面の中央の、縦と横の軸が交わる点）から少し離して、<a href="#draw-rect">長方形</a>を描きます。</p></li>
+  <li><p><a href="#dimensions">寸法</a>で、幅と高さを決めます。</p></li>
+  <li><p><kbd>Esc</kbd> でツールを終え、長方形の左下の角の点をクリックします。</p></li>
+  <li><p><kbd>Ctrl</kbd> を押しながら、原点をクリックします。2 点が選ばれます。</p></li>
+  <li><p><span class="ui">［拘束］</span>パネルの<span class="ui">［一致］</span>を押します。長方形が原点まで動き、線が黒い太線になって、ステータスバーが<code>完全定義</code>になります。</p></li>
+</ol>
+<div class="figrow">
+  <figure id="fig-04_fix_before"><a class="zoom" href="images/04_fix_before.png"><img src="images/04_fix_before.png" alt="寸法を 2 つ入れただけの長方形。まだ青い線です。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-2</span> 寸法を 2 つ入れただけの長方形。まだ青い線です。</figcaption></figure>
+  <figure id="fig-04_fix_after"><a class="zoom" href="images/04_fix_after.png"><img src="images/04_fix_after.png" alt="角を原点に一致させたあと。線が黒くなりました。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-3</span> 角を原点に一致させたあと。線が黒くなりました。</figcaption></figure>
+</div>
+
 <h2 id="start"><span class="secno">4.2</span> スケッチを始める・終える</h2>
 <h3 id="start-plane">平面を選んで始める</h3>
 <p>スケッチは、原点の平面・作業平面・UCS・パーツの平らな面のどれかの上に置きます。平面を選ぶとすぐにスケッチのモードに入ります。</p>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックします（<kbd>S</kbd> でも始められます）。プロパティ パネルに<span class="ui">［スケッチ］</span>のフォームが出ます。</p>
-    <figure id="fig-04_ribbon_sketch_start"><a class="zoom" href="images/04_ribbon_sketch_start.png"><img src="images/04_ribbon_sketch_start.png" alt="［3D モデル］タブの［スケッチ］パネル。" width="60" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-2</span> ［3D モデル］タブの［スケッチ］パネル。</figcaption></figure>
-    <figure id="fig-04_new_sketch_form"><a class="zoom" href="images/04_new_sketch_form.png"><img src="images/04_new_sketch_form.png" alt="スケッチのフォーム。［平面］の欄が、置く平面の選択を待っています。［X 方向］と［法線を反転］は、必要なときだけ使います。" width="360" height="262" loading="lazy"></a><figcaption><span class="figno">図 4-3</span> スケッチのフォーム。<span class="ui">［平面］</span>の欄が、置く平面の選択を待っています。<span class="ui">［X 方向］</span>と<span class="ui">［法線を反転］</span>は、必要なときだけ使います。</figcaption></figure></li>
-  <li><p>ビューに半透明の原点の平面が出ます。ブラウザの<span class="ui">［原点］</span>の<span class="ui">［XY 平面（上面）］</span>などをクリックするか、ビューの平面をクリックします。</p>
-    <figure id="fig-04_pick_face"><a class="zoom" href="images/04_pick_face.png"><img src="images/04_pick_face.png" alt="平面を選ぶ途中。非表示の原点の平面も、選ぶ間だけ出ます。パーツの面にカーソルを重ねると、その面が橙で強調されます。" width="700" height="520" loading="lazy"></a><figcaption><span class="figno">図 4-4</span> 平面を選ぶ途中。非表示の原点の平面も、選ぶ間だけ出ます。パーツの面にカーソルを重ねると、その面が橙で強調されます。</figcaption></figure></li>
+    <figure id="fig-04_ribbon_sketch_start"><a class="zoom" href="images/04_ribbon_sketch_start.png"><img src="images/04_ribbon_sketch_start.png" alt="［3D モデル］タブの［スケッチ］パネル。" width="60" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-4</span> ［3D モデル］タブの［スケッチ］パネル。</figcaption></figure>
+    <figure id="fig-04_new_sketch_form"><a class="zoom" href="images/04_new_sketch_form.png"><img src="images/04_new_sketch_form.png" alt="スケッチのフォーム。［平面］の欄が、置く平面の選択を待っています。［X 方向］と［法線を反転］は、必要なときだけ使います。" width="360" height="262" loading="lazy"></a><figcaption><span class="figno">図 4-5</span> スケッチのフォーム。<span class="ui">［平面］</span>の欄が、置く平面の選択を待っています。<span class="ui">［X 方向］</span>と<span class="ui">［法線を反転］</span>は、必要なときだけ使います。</figcaption></figure></li>
+  <li><p>ビューに半透明の原点の平面が出ます。その平面をクリックします。ブラウザで選ぶときは、<span class="ui">［原点］</span>の左の三角を押して開き、<span class="ui">［XY 平面（上面）］</span>などをクリックします。</p>
+    <figure id="fig-04_pick_face"><a class="zoom" href="images/04_pick_face.png"><img src="images/04_pick_face.png" alt="平面を選ぶ途中。非表示の原点の平面も、選ぶ間だけ出ます。パーツの面にカーソルを重ねると、その面が橙で強調されます。" width="700" height="520" loading="lazy"></a><figcaption><span class="figno">図 4-6</span> 平面を選ぶ途中。非表示の原点の平面も、選ぶ間だけ出ます。パーツの面にカーソルを重ねると、その面が橙で強調されます。</figcaption></figure></li>
   <li><p>スケッチのモードに入ります。ビューが平面に正対し（平行投影）、グリッドが出ます。ほかのボディは半透明になります。</p></li>
 </ol>
 <p>先に平面を選んでから<span class="ui">［スケッチ］</span>を押しても、同じようにすぐ始まります。</p>
 <p>右クリックからも始められます。ブラウザの<span class="ui">［原点］</span>の平面（<span class="ui">［XY 平面（上面）］</span>・<span class="ui">［XZ 平面（正面）］</span>・<span class="ui">［YZ 平面（右側面）］</span>）や作業平面の行を右クリックすると、メニューの先頭に<span class="ui">［新しいスケッチ］</span>があります。選ぶと、その平面にすぐスケッチが始まります。ビューの作業平面・平らな面を右クリックしたメニューにもあります（<a href="#start-face">平らな面に始める</a>）。</p>
-<figure id="fig-04_menu_new_sketch"><a class="zoom" href="images/04_menu_new_sketch.png"><img src="images/04_menu_new_sketch.png" alt="ブラウザの［XZ 平面（正面）］を右クリックしたところ。先頭の［新しいスケッチ］を選ぶと、その平面にスケッチが始まります。" width="156" height="126" loading="lazy"></a><figcaption><span class="figno">図 4-5</span> ブラウザの<span class="ui">［XZ 平面（正面）］</span>を右クリックしたところ。先頭の<span class="ui">［新しいスケッチ］</span>を選ぶと、その平面にスケッチが始まります。</figcaption></figure>
+<figure id="fig-04_menu_new_sketch"><a class="zoom" href="images/04_menu_new_sketch.png"><img src="images/04_menu_new_sketch.png" alt="ブラウザの［XZ 平面（正面）］を右クリックしたところ。先頭の［新しいスケッチ］を選ぶと、その平面にスケッチが始まります。" width="156" height="126" loading="lazy"></a><figcaption><span class="figno">図 4-7</span> ブラウザの<span class="ui">［XZ 平面（正面）］</span>を右クリックしたところ。先頭の<span class="ui">［新しいスケッチ］</span>を選ぶと、その平面にスケッチが始まります。</figcaption></figure>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor で平面を右クリックして<span class="ui">［新しいスケッチ］</span>を選ぶのと同じです。軸・点・曲面・複数の選択では出ません。</p></aside>
 
 <h3 id="start-options">X 方向と法線の反転</h3>
-<p>スケッチの横軸（X 軸）の向きや、見る側を、平面を選ぶ前にフォームで決められます。平面を選ぶとすぐ始まるので、先にこの 2 つを決めます。</p>
+<p>スケッチの横軸（X 軸）の向きや、見る側を、平面を選ぶ前にフォームで決められます。<strong>法線</strong>とは、平面に垂直な向きです。平面を選ぶとすぐ始まるので、先にこの 2 つを決めます。</p>
 <ul>
   <li><p><span class="ui">［X 方向］</span>: 欄をクリックして、ビューの辺か軸を選びます。選んだ線の向きが、スケッチの X 軸になります。</p></li>
   <li><p><span class="ui">［法線を反転］</span>: チェックを入れると、平面の裏側から見る向きになります。</p></li>
@@ -160,8 +186,8 @@
 <ol class="steps">
   <li><p>ビューで、スケッチを置く平らな面を右クリックします。何も選んでいなくてかまいません。右クリックした面が選ばれ（青くなり）、その面のメニューが出ます。</p>
     <div class="figrow">
-      <figure id="fig-04_face_right_click"><a class="zoom" href="images/04_face_right_click.png"><img src="images/04_face_right_click.png" alt="上面を右クリックしたところ。面が青く選ばれています。" width="460" height="342" loading="lazy"></a><figcaption><span class="figno">図 4-6</span> 上面を右クリックしたところ。面が青く選ばれています。</figcaption></figure>
-      <figure id="fig-04_menu_face_new_sketch"><a class="zoom" href="images/04_menu_face_new_sketch.png"><img src="images/04_menu_face_new_sketch.png" alt="その面のメニュー。［新しいスケッチ］は、面を作ったフィーチャとスケッチの編集の次にあります。" width="174" height="224" loading="lazy"></a><figcaption><span class="figno">図 4-7</span> その面のメニュー。<span class="ui">［新しいスケッチ］</span>は、面を作ったフィーチャとスケッチの編集の次にあります。</figcaption></figure>
+      <figure id="fig-04_face_right_click"><a class="zoom" href="images/04_face_right_click.png"><img src="images/04_face_right_click.png" alt="上面を右クリックしたところ。面が青く選ばれています。" width="460" height="342" loading="lazy"></a><figcaption><span class="figno">図 4-8</span> 上面を右クリックしたところ。面が青く選ばれています。</figcaption></figure>
+      <figure id="fig-04_menu_face_new_sketch"><a class="zoom" href="images/04_menu_face_new_sketch.png"><img src="images/04_menu_face_new_sketch.png" alt="その面のメニュー。［新しいスケッチ］は、面を作ったフィーチャとスケッチの編集の次にあります。" width="237" height="346" loading="lazy"></a><figcaption><span class="figno">図 4-9</span> その面のメニュー。<span class="ui">［新しいスケッチ］</span>は、面を作ったフィーチャとスケッチの編集の次にあります。</figcaption></figure>
     </div></li>
   <li><p>メニューの<span class="ui">［新しいスケッチ］</span>を選びます。その面にスケッチが始まります。</p></li>
 </ol>
@@ -172,10 +198,10 @@
 <h3 id="finish">スケッチを終了する</h3>
 <ol class="steps">
   <li><p>リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［終了］</span>パネル →<span class="ui">［2D スケッチを終了］</span>をクリックします。ビューの右上の<span class="ui">［OK］</span>でも終わります。</p>
-    <figure id="fig-04_ribbon_exit"><a class="zoom" href="images/04_ribbon_exit.png"><img src="images/04_ribbon_exit.png" alt="［スケッチ］タブの［終了］パネル。右の × は［スケッチの変更を破棄］です。" width="115" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-8</span> ［スケッチ］タブの［終了］パネル。右の × は<span class="ui">［スケッチの変更を破棄］</span>です。</figcaption></figure></li>
-  <li><p>パーツのモードに戻り、ビューのカメラも入る前の向きに戻ります。ブラウザに<span class="ui">［スケッチ1］</span>ができ、後ろのフィーチャが再計算されます。</p></li>
+    <figure id="fig-04_ribbon_exit"><a class="zoom" href="images/04_ribbon_exit.png"><img src="images/04_ribbon_exit.png" alt="［スケッチ］タブの［終了］パネル。右の × は［スケッチの変更を破棄］です。" width="115" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-10</span> ［スケッチ］タブの［終了］パネル。右の × は<span class="ui">［スケッチの変更を破棄］</span>です。</figcaption></figure></li>
+  <li><p>パーツのモードに戻り、ビューのカメラも入る前の向きに戻ります。立体がまだ無いときは、描いたスケッチがビューの中央に見えます。ブラウザに<span class="ui">［スケッチ1］</span>ができ、後ろのフィーチャが再計算されます。</p></li>
 </ol>
-<figure id="fig-04_exit_corner"><a class="zoom" href="images/04_exit_corner.png"><img src="images/04_exit_corner.png" alt="ビューの右上の確認コーナー。［OK］で終了（変更を残す）、［キャンセル］で変更を捨てて終了します。" width="138" height="27" loading="lazy"></a><figcaption><span class="figno">図 4-9</span> ビューの右上の確認コーナー。<span class="ui">［OK］</span>で終了（変更を残す）、<span class="ui">［キャンセル］</span>で変更を捨てて終了します。</figcaption></figure>
+<figure id="fig-04_exit_corner"><a class="zoom" href="images/04_exit_corner.png"><img src="images/04_exit_corner.png" alt="ビューの右上の確認コーナー。［OK］で終了（変更を残す）、［キャンセル］で変更を捨てて終了します。" width="138" height="27" loading="lazy"></a><figcaption><span class="figno">図 4-11</span> ビューの右上の確認コーナー。<span class="ui">［OK］</span>で終了（変更を残す）、<span class="ui">［キャンセル］</span>で変更を捨てて終了します。</figcaption></figure>
 <p>ビューの空白を右クリックして、メニューの<span class="ui">［2D スケッチを終了］</span>を選んでも終えられます。変更を捨てるには、<span class="ui">［キャンセル］</span>（またはリボンの<span class="ui">［スケッチの変更を破棄］</span>、右クリックのメニュー）を押します。新しく作ったスケッチは、スケッチごと消えます。</p>
 <p>スケッチを始めてから終えるまでの変更は、元に戻す（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）で 1 つずつ戻せます。ただし、スケッチを始める前の状態までは戻りません。スケッチを終えると、全体が 1 つの変更として履歴に入ります。</p>
 
@@ -183,15 +209,15 @@
 <ul>
   <li><p>ブラウザの<span class="ui">［スケッチ1］</span>などの行をダブルクリックします。</p></li>
   <li><p>ブラウザのスケッチの行を右クリックして、<span class="ui">［スケッチを編集］</span>を選びます。</p></li>
-  <li><p>ビューのパーツの面やエッジを右クリックして、<span class="ui">［スケッチを編集］</span>を選ぶと、その面を作ったフィーチャのスケッチが開きます。</p></li>
+  <li><p>ビューのパーツの面やエッジを右クリックして、<span class="ui doc">［スケッチ1 の編集］</span>のような「（スケッチの名前） の編集」を選ぶと、その面を作ったフィーチャのスケッチが開きます。</p></li>
 </ul>
 <p>編集の間は、ほかのフィーチャの編集や削除はできません（<span class="ui">［このフィーチャを変えるにはスケッチを終了してください］</span>と出ます）。押し出しなどに使われたスケッチは、既定で非表示です。ブラウザの行の左のチェックで、表示を切り替えられます。</p>
 
 <h2 id="draw"><span class="secno">4.3</span> 作図ツール</h2>
 <h3 id="draw-basic">作図の基本操作</h3>
 <p>作図のツールは、リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［作成］</span>パネルにあります。▼ の付いたボタンは、押すと同じ仲間のツールの一覧が出ます。最後に使ったツールがボタンの表に残ります。</p>
-<figure id="fig-04_ribbon_create"><a class="zoom" href="images/04_ribbon_create.png"><img src="images/04_ribbon_create.png" alt="［作成］パネル。線・円・円弧・長方形のボタンの右の ▼ から、仲間のツールを選びます。" width="648" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-10</span> ［作成］パネル。線・円・円弧・長方形のボタンの右の ▼ から、仲間のツールを選びます。</figcaption></figure>
-<figure id="fig-04_menu_rect"><a class="zoom" href="images/04_menu_rect.png"><img src="images/04_menu_rect.png" alt="［長方形］の ▼ の一覧。長方形・スロット・ポリゴンがここにあります。" width="153" height="288" loading="lazy"></a><figcaption><span class="figno">図 4-11</span> ［長方形］の ▼ の一覧。長方形・スロット・ポリゴンがここにあります。</figcaption></figure>
+<figure id="fig-04_ribbon_create"><a class="zoom" href="images/04_ribbon_create.png"><img src="images/04_ribbon_create.png" alt="［作成］パネル。円・円弧・長方形などのボタンの右の ▼ から、仲間のツールを選びます。" width="648" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-12</span> ［作成］パネル。円・円弧・長方形などのボタンの右の ▼ から、仲間のツールを選びます。</figcaption></figure>
+<figure id="fig-04_menu_rect"><a class="zoom" href="images/04_menu_rect.png"><img src="images/04_menu_rect.png" alt="長方形のボタンの ▼ の一覧。長方形・スロット・ポリゴンがここにあります。" width="153" height="288" loading="lazy"></a><figcaption><span class="figno">図 4-13</span> 長方形のボタンの ▼ の一覧。長方形・スロット・ポリゴンがここにあります。</figcaption></figure>
 <ol class="steps">
   <li><p>作成パネルでツールを選びます。ステータスバーに、次の操作が案内されます。</p></li>
   <li><p>ビューをクリックして、点を順に決めます。既存の点・線の近くをクリックすると、端点・中心・中点・交点などに吸い付きます（<a href="#constraint-infer">自動で付く拘束</a>）。</p></li>
@@ -214,7 +240,7 @@
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［線］</span></span>をクリックします。</p></li>
   <li><p>始点をクリックし、続けて次の点をクリックします。クリックのたびに線が 1 本できて、その終点から次の線が伸びます（連続線）。</p>
-    <figure id="fig-04_line_hud"><a class="zoom" href="images/04_line_hud.png"><img src="images/04_line_hud.png" alt="始点をクリックしたあとの線。［長さ］と［角度］の入力ウィンドウ（HUD）が出ます（写真では、線と一緒に写るよう、ビューの左上から動かしています）。［確定］・［終了］のボタンがあります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-12</span> 始点をクリックしたあとの線。<span class="ui">［長さ］</span>と<span class="ui">［角度］</span>の入力ウィンドウ（HUD）が出ます（写真では、線と一緒に写るよう、ビューの左上から動かしています）。<span class="ui">［確定］</span>・<span class="ui">［終了］</span>のボタンがあります。</figcaption></figure></li>
+    <figure id="fig-04_line_hud"><a class="zoom" href="images/04_line_hud.png"><img src="images/04_line_hud.png" alt="始点をクリックしたあとの線。［長さ］と［角度］の入力ウィンドウが出ます（写真では、線と一緒に写るよう、ビューの左上から動かしています）。［確定］・［終了］のボタンがあります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-14</span> 始点をクリックしたあとの線。<span class="ui">［長さ］</span>と<span class="ui">［角度］</span>の入力ウィンドウが出ます（写真では、線と一緒に写るよう、ビューの左上から動かしています）。<span class="ui">［確定］</span>・<span class="ui">［終了］</span>のボタンがあります。</figcaption></figure></li>
   <li><p>連続線を終えるには、ダブルクリックか <kbd>Enter</kbd> を押します。最初の点をクリックして閉じたときも、そこで連続線が終わります。<kbd>Esc</kbd> でツールを終えます。</p></li>
 </ol>
 <p>水平・垂直に近い向きで引くと、水平・垂直の拘束が付きます（<a href="#constraint-infer">自動で付く拘束</a>）。</p>
@@ -234,10 +260,10 @@
     <tr><th scope="row"><span class="ui">［接線円弧］</span></th><td>線か円弧の端点をクリックし、そこから接して伸びる円弧の終点をクリックします。</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_draw_circles_arcs"><a class="zoom" href="images/04_draw_circles_arcs.png"><img src="images/04_draw_circles_arcs.png" alt="上段は円（中心点円・3 点円・接線円）、下段は円弧（中心点円弧・3 点円弧・接線円弧）。記号の T は正接、C は一致の拘束です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-13</span> 上段は円（中心点円・3 点円・接線円）、下段は円弧（中心点円弧・3 点円弧・接線円弧）。記号の <code>T</code> は正接、<code>C</code> は一致の拘束です。</figcaption></figure>
+<figure id="fig-04_draw_circles_arcs"><a class="zoom" href="images/04_draw_circles_arcs.png"><img src="images/04_draw_circles_arcs.png" alt="上段は円（中心点円・3 点円・接線円）、下段は円弧（中心点円弧・3 点円弧・接線円弧）。記号の T は正接、C は一致の拘束です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-15</span> 上段は円（中心点円・3 点円・接線円）、下段は円弧（中心点円弧・3 点円弧・接線円弧）。記号の <code>T</code> は正接、<code>C</code> は一致の拘束です。</figcaption></figure>
 
 <h3 id="draw-rect">長方形・スロット・ポリゴン</h3>
-<p>長方形・スロット・ポリゴンは、リボンの<span class="ui">［長方形］</span>▼ の一覧にまとまっています。</p>
+<p>長方形・スロット・ポリゴンは、<span class="ui">［作成］</span>パネルの長方形のボタンの ▼ にまとまっています。ボタンの表示は、初めは<span class="ui">［2 点長方形］</span>で、使うと最後に使ったツールの名前に変わります。</p>
 <div class="table-wrap"><table>
   <caption>長方形のツールと操作</caption>
   <thead><tr><th>ツール</th><th>操作</th></tr></thead>
@@ -262,10 +288,10 @@
     <tr><th scope="row"><span class="ui">［ポリゴン］</span></th><td>中心をクリックし、頂点（内接）か辺の中点（外接）をクリックします。</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_draw_rects"><a class="zoom" href="images/04_draw_rects.png"><img src="images/04_draw_rects.png" alt="長方形の 6 種類。左上から、2 点長方形・3 点長方形・2 点中心長方形、左下から、3 点中心長方形・平行四辺形・角丸長方形です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-14</span> 長方形の 6 種類。左上から、2 点長方形・3 点長方形・2 点中心長方形、左下から、3 点中心長方形・平行四辺形・角丸長方形です。</figcaption></figure>
-<figure id="fig-04_draw_slots"><a class="zoom" href="images/04_draw_slots.png"><img src="images/04_draw_slots.png" alt="スロット。上段は中心合わせスロットと全体の長さスロット、中段は中心点スロット、下段は中心点円弧スロットと 3 点円弧スロットです。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-15</span> スロット。上段は中心合わせスロットと全体の長さスロット、中段は中心点スロット、下段は中心点円弧スロットと 3 点円弧スロットです。</figcaption></figure>
-<p>ポリゴンは、HUD の<span class="ui">［辺の数］</span>（3〜120）と<span class="ui">［種類］</span>（<span class="ui">［内接］</span>・<span class="ui">［外接］</span>）で形を変えられます。</p>
-<figure id="fig-04_polygon_hud"><a class="zoom" href="images/04_polygon_hud.png"><img src="images/04_polygon_hud.png" alt="ポリゴンの HUD。中心をクリックしたあとに［半径］・［辺の数］・［種類］の欄が出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-16</span> ポリゴンの HUD。中心をクリックしたあとに<span class="ui">［半径］</span>・<span class="ui">［辺の数］</span>・<span class="ui">［種類］</span>の欄が出ます。</figcaption></figure>
+<figure id="fig-04_draw_rects"><a class="zoom" href="images/04_draw_rects.png"><img src="images/04_draw_rects.png" alt="長方形の 6 種類。左上から、2 点長方形・3 点長方形・2 点中心長方形、左下から、3 点中心長方形・平行四辺形・角丸長方形です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-16</span> 長方形の 6 種類。左上から、2 点長方形・3 点長方形・2 点中心長方形、左下から、3 点中心長方形・平行四辺形・角丸長方形です。</figcaption></figure>
+<figure id="fig-04_draw_slots"><a class="zoom" href="images/04_draw_slots.png"><img src="images/04_draw_slots.png" alt="スロット。上段は中心合わせスロットと全体の長さスロット、中段は中心点スロット、下段は中心点円弧スロットと 3 点円弧スロットです。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-17</span> スロット。上段は中心合わせスロットと全体の長さスロット、中段は中心点スロット、下段は中心点円弧スロットと 3 点円弧スロットです。</figcaption></figure>
+<p>ポリゴンは、入力ウィンドウの<span class="ui">［辺の数］</span>（3〜120）と<span class="ui">［種類］</span>（<span class="ui">［内接］</span>・<span class="ui">［外接］</span>）で形を変えられます。</p>
+<figure id="fig-04_polygon_hud"><a class="zoom" href="images/04_polygon_hud.png"><img src="images/04_polygon_hud.png" alt="ポリゴンの入力ウィンドウ。中心をクリックしたあとに［半径］・［辺の数］・［種類］の欄が出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-18</span> ポリゴンの入力ウィンドウ。中心をクリックしたあとに<span class="ui">［半径］</span>・<span class="ui">［辺の数］</span>・<span class="ui">［種類］</span>の欄が出ます。</figcaption></figure>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>3 点円・平行四辺形・角丸長方形は、EMRM-CAD で足したツールです。円弧のスロットは、中心の円弧を作らず、円弧の中心に点だけを置きます。</p></aside>
 
 <h3 id="draw-curve">スプライン・楕円・楕円弧</h3>
@@ -273,41 +299,66 @@
   <caption>曲線のツールと操作</caption>
   <thead><tr><th>ツール</th><th>操作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><span class="ui">［スプライン（補間）］</span></th><td>通る点を順にクリックします。<kbd>Enter</kbd> かダブルクリックで終わります。HUD の<span class="ui">［閉じる］</span>にチェックを入れると、閉じたスプラインになります。</td></tr>
+    <tr><th scope="row"><span class="ui">［スプライン（補間）］</span></th><td>通る点を順にクリックします。<kbd>Enter</kbd> かダブルクリックで終わります。入力ウィンドウの<span class="ui">［閉じる］</span>にチェックを入れると、閉じたスプラインになります。</td></tr>
     <tr><th scope="row"><span class="ui">［スプライン（制御頂点）］</span></th><td>制御頂点を順にクリックします。曲線は両端の点だけを通り、途中の点は曲線を引き寄せます。</td></tr>
     <tr><th scope="row"><span class="ui">［楕円］</span></th><td>中心、長軸の端点、短軸の半径を決める点の順にクリックします。長軸と短軸の補助線も一緒にできます。</td></tr>
     <tr><th scope="row"><span class="ui">［楕円弧］</span></th><td>楕円と同じ 3 点のあとに、円弧の始点と終点をクリックします（反時計回り）。</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_draw_curves"><a class="zoom" href="images/04_draw_curves.png"><img src="images/04_draw_curves.png" alt="上段は補間スプライン（左）と制御頂点スプライン（右）、下段は楕円（左）と楕円弧（右）です。スプラインの点は、動かすと曲線が変わります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-17</span> 上段は補間スプライン（左）と制御頂点スプライン（右）、下段は楕円（左）と楕円弧（右）です。スプラインの点は、動かすと曲線が変わります。</figcaption></figure>
+<figure id="fig-04_draw_curves"><a class="zoom" href="images/04_draw_curves.png"><img src="images/04_draw_curves.png" alt="上段は補間スプライン（左）と制御頂点スプライン（右）、下段は楕円（左）と楕円弧（右）です。スプラインの点は、動かすと曲線が変わります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-19</span> 上段は補間スプライン（左）と制御頂点スプライン（右）、下段は楕円（左）と楕円弧（右）です。スプラインの点は、動かすと曲線が変わります。</figcaption></figure>
 <p>通る点・制御頂点は点の要素になります。ドラッグするか寸法で位置を決めると、曲線が付いてきます。楕円の長軸・短軸の補助線は楕円に結ばれ、補助線の寸法を入れると楕円の大きさが決まります。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>双曲線・放物線は描けません。スプラインの接線や曲率の編集、制御点の追加・削除はできません。</p></aside>
 
 <h3 id="draw-point-text">点・文字</h3>
 <ul>
   <li><p><span class="ui">［点］</span>は、クリックした位置にスケッチ点を置きます。穴の位置など、フィーチャの位置決めに使います。</p></li>
-  <li><p><span class="ui">［テキスト］</span>は、位置をクリックしてから、HUD の<span class="ui">［テキスト］</span>・<span class="ui">［高さ］</span>・<span class="ui">［フォント］</span>を決めて <kbd>Enter</kbd> を押します。</p></li>
+  <li><p><span class="ui">［テキスト］</span>は、位置をクリックしてから、入力ウィンドウの<span class="ui">［テキスト］</span>・<span class="ui">［高さ］</span>・<span class="ui">［フォント］</span>を決めて <kbd>Enter</kbd> を押します。</p></li>
 </ul>
-<figure id="fig-04_text_hud"><a class="zoom" href="images/04_text_hud.png"><img src="images/04_text_hud.png" alt="文字の HUD。日本語も入力できます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-18</span> 文字の HUD。日本語も入力できます。</figcaption></figure>
-<figure id="fig-04_text_done"><a class="zoom" href="images/04_text_done.png"><img src="images/04_text_done.png" alt="置いた文字。文字の輪郭が閉じた領域になり、押し出しで彫刻や浮き出しに使えます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-19</span> 置いた文字。文字の輪郭が閉じた領域になり、押し出しで彫刻や浮き出しに使えます。</figcaption></figure>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>文字の字形は輪郭の曲線として保存されるので、フォントのない PC で開いても同じ形になります。置いたあとで文字列や大きさは直せません。直すときは、文字を消して置き直します。</p></aside>
+<figure id="fig-04_text_hud"><a class="zoom" href="images/04_text_hud.png"><img src="images/04_text_hud.png" alt="文字の入力ウィンドウ。日本語も入力できます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-20</span> 文字の入力ウィンドウ。日本語も入力できます。</figcaption></figure>
+<figure id="fig-04_text_done"><a class="zoom" href="images/04_text_done.png"><img src="images/04_text_done.png" alt="置いた文字。文字の輪郭が閉じた領域になり、押し出しで彫刻や浮き出しに使えます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-21</span> 置いた文字。文字の輪郭が閉じた領域になり、押し出しで彫刻や浮き出しに使えます。</figcaption></figure>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>文字の字形は輪郭の曲線として保存されるので、フォントのない PC で開いても同じ形になります。置いたあとで文字列やフォントは直せません。直すときは、文字を消して置き直します。大きさと向きは、<span class="ui">［尺度］</span>と<span class="ui">［回転］</span>で変えられます。</p></aside>
 
 <h3 id="draw-fillet">フィレット・面取り</h3>
 <p>線と線の角を、スケッチの上で丸めたり切り落としたりします。<span class="ui">［フィレット］</span>▼ の中の<span class="ui">［フィレット］</span>と<span class="ui">［面取り］</span>です。</p>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［フィレット］</span>の▼ → <span class="ui">［フィレット］</span></span>をクリックし、入力ウィンドウの<span class="ui">［半径］</span>を決めます（既定は 5 mm）。ここでは、ビューで <code>8</code> と打って <kbd>Enter</kbd> を押します。打った半径は、次にクリックする角からすぐ使われます（Inventor の［2D フィレット］の小さなダイアログと同じで、ここには<span class="ui">［確定］</span>のボタンはありません）。フィレットを終えるには、入力ウィンドウの<span class="ui">［終了］</span>を押します（<kbd>Esc</kbd> でも終わります）。</p></li>
-  <li><p>角を作る 2 本の線を順にクリックします（2 本の線の共有する端点のクリックでも同じです）。角が正接の円弧で丸まり、半径の寸法が付きます。</p></li>
-  <li><p>続けて、ほかの角にも同じようにフィレットを作ります。入力ウィンドウの<span class="ui">［等しい］</span>にチェックを入れると、そのあとに作るフィレットは、半径の寸法を持たず、最初のフィレットと「半径が等しい」拘束でつながります（Inventor の 2D フィレットの <code>=</code> ボタンと同じです）。あとで最初のフィレットの半径を変えると、つながったフィレットがそろって変わります。チェックは、マウスで押すか、<kbd>Tab</kbd> で移って <kbd>Space</kbd> で入れます。<span class="ui">［等しい］</span>にカーソルを合わせると、この説明が出ます。</p>
-    <figure id="fig-04_fillet_equal_tip"><a class="zoom" href="images/04_fillet_equal_tip.png"><img src="images/04_fillet_equal_tip.png" alt="［等しい］にカーソルを合わせたときの説明（ツールチップ）。" width="164" height="102" loading="lazy"></a><figcaption><span class="figno">図 4-20</span> <span class="ui">［等しい］</span>にカーソルを合わせたときの説明（ツールチップ）。</figcaption></figure></li>
-  <li><p>面取りは<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［フィレット］</span>の▼ → <span class="ui">［面取り］</span></span>を選び、HUD で<span class="ui">［種類］</span>（<span class="ui">［等距離］</span>・<span class="ui">［不等距離］</span>・<span class="ui">［距離と角度］</span>）と<span class="ui">［距離］</span>を決めて、2 本の線をクリックします。<span class="ui">［寸法を作成］</span>にチェックを入れると、寸法も付きます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［フィレット］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックします。<span class="ui">［半径］</span>の入力ウィンドウが出ます（既定は 5 mm）。</p></li>
+  <li><p>ビューで <code>8</code> と打って <kbd>Enter</kbd> を押します。次にクリックする角から、この半径が使われます。</p></li>
+  <li><p>角を作る 2 本の線を順にクリックします。角が円弧で丸まり、半径の寸法が付きます。2 本の線が共有する端点を 1 回クリックしても同じです。</p></li>
+  <li><p>ほかの角も同じようにクリックします。終わったら <kbd>Esc</kbd> を押します（入力ウィンドウの<span class="ui">［終了］</span>でも終わります）。</p></li>
 </ol>
-<figure id="fig-04_fillet_done"><a class="zoom" href="images/04_fillet_done.png"><img src="images/04_fillet_done.png" alt="右下の角に R8 のフィレット、左上の角に面取りを入れたところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-21</span> 右下の角に R8 のフィレット、左上の角に面取りを入れたところ。</figcaption></figure>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>フィレットと面取りは、線と線の角だけに使えます（円弧が絡む角は使えません）。</p></aside>
+<p>入力ウィンドウの<span class="ui">［等しい］</span>にチェックを入れると、そのあとのフィレットは寸法を持たず、最初のフィレットと「半径が等しい」拘束でつながります。最初の半径を変えると、そろって変わります。マウスで押すか、<kbd>Tab</kbd> で移って <kbd>Space</kbd> で入れます。</p>
+<figure id="fig-04_fillet_equal_tip"><a class="zoom" href="images/04_fillet_equal_tip.png"><img src="images/04_fillet_equal_tip.png" alt="［等しい］にカーソルを合わせたときの説明（ツールチップ）。" width="164" height="102" loading="lazy"></a><figcaption><span class="figno">図 4-22</span> <span class="ui">［等しい］</span>にカーソルを合わせたときの説明（ツールチップ）。</figcaption></figure>
+<p><strong>面取り</strong>は、<span class="ui">［フィレット］</span>の ▼ から<span class="ui">［面取り］</span>を選びます。入力ウィンドウで<span class="ui">［種類］</span>（<span class="ui">［等距離］</span>・<span class="ui">［不等距離］</span>・<span class="ui">［距離と角度］</span>）と<span class="ui">［距離］</span>を決めて、2 本の線をクリックします。<span class="ui">［寸法を作成］</span>にチェックを入れると、寸法も付きます。</p>
+<figure id="fig-04_fillet_done"><a class="zoom" href="images/04_fillet_done.png"><img src="images/04_fillet_done.png" alt="右下の角に R8 のフィレット、左上の角に面取りを入れたところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-23</span> 右下の角に R8 のフィレット、左上の角に面取りを入れたところ。</figcaption></figure>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の［2D フィレット］の小さなダイアログと同じように使います。<span class="ui">［確定］</span>のボタンはありません。<span class="ui">［等しい］</span>は、Inventor の <code>=</code> ボタンと同じです。</p></aside>
 
 <h2 id="numeric"><span class="secno">4.4</span> 数値を入力する</h2>
-<p>作図中は、ビューの左上に入力ウィンドウ（HUD）が出ます。マウスで位置を決める代わりに、数値を打って形を決められます。打った値は寸法として残ります。</p>
-<figure id="fig-04_hud_docked"><a class="zoom" href="images/04_hud_docked.png"><img src="images/04_hud_docked.png" alt="線を描いているところ（ビュー全体）。左上の入力ウィンドウに、［長さ］と［角度］の欄と、［確定］・［終了］のボタンがあります。" width="700" height="702" loading="lazy"></a><figcaption><span class="figno">図 4-22</span> 線を描いているところ（ビュー全体）。左上の入力ウィンドウに、<span class="ui">［長さ］</span>と<span class="ui">［角度］</span>の欄と、<span class="ui">［確定］</span>・<span class="ui">［終了］</span>のボタンがあります。</figcaption></figure>
-<p>この入力ウィンドウは、<strong>カーソルに付いて動きません</strong>。マウスを動かしても止まっているので、欄やチェックをマウスで押せます。ボタンの意味は、ツールの種類で次のように分かれます。欄やチェックにカーソルを合わせると、意味が分かりにくいもの（<span class="ui">［等しい］</span>・<span class="ui">［種類］</span>・<span class="ui">［寸法を作成］</span>など）には説明が出ます。</p>
+<p>マウスで位置を決める代わりに、数値を打って大きさを決められます。打った値は寸法として残ります。例として、80 × 50 の長方形を描きます。</p>
+<ol class="steps">
+  <li><p><span class="ui">［2 点長方形］</span>を選び、1 つ目の角をクリックします。ビューの左上に入力ウィンドウが出ます。</p></li>
+  <li><p>そのまま <code>80</code> と打ちます。<span class="ui">［幅］</span>の欄に入ります。</p></li>
+  <li><p><kbd>Tab</kbd> を押して、<code>50</code> と打ちます（<span class="ui">［高さ］</span>の欄）。</p></li>
+  <li><p><kbd>Enter</kbd> を押します。80 × 50 の長方形ができ、寸法が 2 つ付きます。</p></li>
+</ol>
+<p>ほかのツールも同じです。点をクリックしてから、数字（または小数点・マイナス・左括弧）を打つと最初の欄に入ります。打たない欄は、カーソルの位置の値になります。打った欄はカーソルを動かしても変わりません。クリックで形を決めたときも、打った値は寸法になります。<kbd>Esc</kbd> で、描いている形をやめます。</p>
+<div class="table-wrap"><table>
+  <caption>おもなツールの入力欄</caption>
+  <thead><tr><th>ツール</th><th>入力欄</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">線</th><td><span class="ui">［長さ］</span>・<span class="ui">［角度］</span>（X 軸から反時計回り）</td></tr>
+    <tr><th scope="row">円</th><td><span class="ui">［直径］</span></td></tr>
+    <tr><th scope="row">円弧（中心点）</th><td><span class="ui">［半径］</span>・<span class="ui">［角度］</span></td></tr>
+    <tr><th scope="row">長方形</th><td><span class="ui">［幅］</span>・<span class="ui">［高さ］</span>（角丸長方形は<span class="ui">［半径］</span>も）</td></tr>
+    <tr><th scope="row">スロット</th><td>直線のスロットは<span class="ui">［長さ］</span>と<span class="ui">［幅］</span>、円弧のスロットは<span class="ui">［幅］</span></td></tr>
+    <tr><th scope="row">ポリゴン</th><td><span class="ui">［半径］</span>・<span class="ui">［辺の数］</span>・<span class="ui">［種類］</span></td></tr>
+  </tbody>
+</table></div>
+<p>欄には式も打てます。数値のほかに、単位（<code>25 mm</code>）、計算（<code>40 + 2 * 5</code>）、パラメータの名前（<code>W * 2</code>）が使えます。最初の文字が英字のときは、先に欄をクリックしてから入力します。式を入れた寸法には <code>fx:</code> が付きます（<a href="#dim-fx">式とパラメータの寸法</a>。パラメータは<a href="10_parameters.html">第 10 章</a>で作ります）。</p>
+<figure id="fig-04_dim_fx_hud"><a class="zoom" href="images/04_dim_fx_hud.png"><img src="images/04_dim_fx_hud.png" alt="長方形の入力ウィンドウに、パラメータ W を使った式 W * 2 を打っているところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-24</span> 長方形の入力ウィンドウに、パラメータ <code>W</code> を使った式 <code>W * 2</code> を打っているところ。</figcaption></figure>
+
+<h3 id="numeric-window">入力ウィンドウとボタン</h3>
+<figure id="fig-04_hud_docked"><a class="zoom" href="images/04_hud_docked.png"><img src="images/04_hud_docked.png" alt="線を描いているところ（ビュー全体）。左上の入力ウィンドウに、［長さ］と［角度］の欄と、［確定］・［終了］のボタンがあります。" width="700" height="702" loading="lazy"></a><figcaption><span class="figno">図 4-25</span> 線を描いているところ（ビュー全体）。左上の入力ウィンドウに、<span class="ui">［長さ］</span>と<span class="ui">［角度］</span>の欄と、<span class="ui">［確定］</span>・<span class="ui">［終了］</span>のボタンがあります。</figcaption></figure>
+<p>入力ウィンドウは、<strong>カーソルに付いて動きません</strong>。マウスを動かしても止まっているので、欄やチェックをマウスで押せます。ボタンの意味は、ツールの種類で次のように分かれます。欄やチェックにカーソルを合わせると、意味が分かりにくいもの（<span class="ui">［等しい］</span>・<span class="ui">［種類］</span>・<span class="ui">［寸法を作成］</span>など）には説明が出ます。</p>
 <p>図形に重なって邪魔なときは、上の帯（点が並んだ見出しの行）をドラッグして、ビューの中の好きな場所へ動かします。置いた場所は覚えていて、次のツールでもそこに出ます。ビューの外には出ません。ビューの大きさを変えたときも、中に収まります。</p>
 <div class="table-wrap"><table>
   <caption>入力ウィンドウのボタン</caption>
@@ -323,6 +374,7 @@
 <p>ビューの <kbd>Esc</kbd> は、どのツールでも、コマンドを終えて選択に戻ります。入力ウィンドウの欄に打っているときの <kbd>Esc</kbd> は、まず描きかけを捨てます（ツールは続きます）。もう一度 <kbd>Esc</kbd> を押すと、コマンドが終わります。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>入力ウィンドウの上をクリックしても、スケッチに点は打たれません。ウィンドウの下にある図形をクリックしたいときは、ウィンドウを動かしてください。</p></aside>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の［2D フィレット］などの小さなダイアログのように、入力ウィンドウは止まっていて、ドラッグで動かせます。Inventor の動的入力のように、<strong>カーソルに付けて動かす</strong>こともできます。<span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>の<span class="ui">［画面］</span>ページで、<span class="ui">［スケッチの入力ウィンドウをカーソルに付けて動かす］</span>にチェックを入れます（既定はオフ。<a href="17_customize.html#options">第 17 章</a>）。カーソルに付く形では、ウィンドウが動いてボタンを押せないので、ボタンは出さず、欄の下の案内のとおり <kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で描きかけを捨てます（欄が 2 つ以上あるときは「Tab: 次の欄」も出ます）。推論の記号（<code>H</code>・<code>V</code> など）はカーソルのすぐ右下にあり、カーソルに付くウィンドウはその下に出ます。</p></aside>
+<h3 id="numeric-keys">キーだけで操作する</h3>
 <p>数値の欄だけでなく、選択肢（ポリゴンの<span class="ui">［種類］</span>、面取りの<span class="ui">［種類］</span>など）とチェック（移動・回転の<span class="ui">［コピー］</span>、フィレットの<span class="ui">［等しい］</span>、スプラインの<span class="ui">［閉じる］</span>など）も、マウスで押せるほか、キーだけでも操作できます。</p>
 <ul>
   <li><p><kbd>Tab</kbd> は、数値の欄・選択肢・チェックを、欄の並びの順に移ります（<kbd>Shift</kbd>+<kbd>Tab</kbd> で前の欄）。フォーカスのある欄には青い枠が付きます。</p></li>
@@ -330,33 +382,11 @@
   <li><p>チェックは <kbd>Space</kbd> で入り切りします。</p></li>
   <li><p><kbd>Enter</kbd> は、どの欄にいても確定します（<span class="ui">［確定］</span>・<span class="ui">［OK］</span>と同じ）。<kbd>Esc</kbd> は描きかけを捨てます（もう一度押すとコマンドが終わります）。</p></li>
 </ul>
-<figure id="fig-04_hud_focus_type"><a class="zoom" href="images/04_hud_focus_type.png"><img src="images/04_hud_focus_type.png" alt="ポリゴンの HUD で、&lt;kbd&gt;Tab&lt;/kbd&gt; を 3 回押して［種類］の欄に移ったところ。枠のある欄が今のフォーカスです。&lt;kbd&gt;↓&lt;/kbd&gt; で［外接］に替わります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-23</span> ポリゴンの HUD で、<kbd>Tab</kbd> を 3 回押して<span class="ui">［種類］</span>の欄に移ったところ。枠のある欄が今のフォーカスです。<kbd>↓</kbd> で<span class="ui">［外接］</span>に替わります。</figcaption></figure>
-<div class="table-wrap"><table>
-  <caption>おもなツールの入力欄</caption>
-  <thead><tr><th>ツール</th><th>入力欄</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">線</th><td><span class="ui">［長さ］</span>・<span class="ui">［角度］</span>（X 軸から反時計回り）</td></tr>
-    <tr><th scope="row">円</th><td><span class="ui">［直径］</span></td></tr>
-    <tr><th scope="row">円弧（中心点）</th><td><span class="ui">［半径］</span>・<span class="ui">［角度］</span></td></tr>
-    <tr><th scope="row">長方形</th><td><span class="ui">［幅］</span>・<span class="ui">［高さ］</span>（角丸長方形は<span class="ui">［半径］</span>も）</td></tr>
-    <tr><th scope="row">スロット</th><td>直線のスロットは<span class="ui">［長さ］</span>と<span class="ui">［幅］</span>、円弧のスロットは<span class="ui">［幅］</span></td></tr>
-    <tr><th scope="row">ポリゴン</th><td><span class="ui">［半径］</span>・<span class="ui">［辺の数］</span>・<span class="ui">［種類］</span></td></tr>
-  </tbody>
-</table></div>
-<ol class="steps">
-  <li><p>ツールを選び、最初の点をクリックします。HUD が出ます。</p></li>
-  <li><p>ビューで数字・小数点・マイナス・左括弧のどれかを打つと、最初の欄に入ります。続けて残りを打ちます。</p></li>
-  <li><p><kbd>Tab</kbd> で次の欄に移ります（<kbd>Shift</kbd>+<kbd>Tab</kbd> で前の欄）。数値の欄には値を打ち、選択肢は <kbd>↑</kbd>・<kbd>↓</kbd>、チェックは <kbd>Space</kbd> で決めます。</p></li>
-  <li><p><kbd>Enter</kbd> を押します。打った値（打っていない欄はカーソルの位置の値）で形が決まり、打った値が寸法になります。</p></li>
-</ol>
-<p>打った欄はカーソルを動かしても変わりません。<kbd>Esc</kbd> で、描いている形をやめます。クリックで形を決めたときも、打った値は寸法として足されます。</p>
-<p>欄には式も打てます。数値のほかに、単位（<code>25 mm</code>）、計算（<code>40 + 2 * 5</code>）、パラメータの名前（<code>W * 2</code>）が使えます。最初の文字が英字のときは、先に欄をクリックしてから入力します。</p>
-<figure id="fig-04_dim_fx_hud"><a class="zoom" href="images/04_dim_fx_hud.png"><img src="images/04_dim_fx_hud.png" alt="長方形の HUD に、パラメータ W を使った式 W * 2 を打っているところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-24</span> 長方形の HUD に、パラメータ <code>W</code> を使った式 <code>W * 2</code> を打っているところ。</figcaption></figure>
-<p>式を入れた寸法は、ビューの寸法に <code>fx:</code> が付きます（<a href="#dim-fx">式とパラメータの寸法</a>）。パラメータは<a href="10_parameters.html">第 10 章</a>で作ります。</p>
+<figure id="fig-04_hud_focus_type"><a class="zoom" href="images/04_hud_focus_type.png"><img src="images/04_hud_focus_type.png" alt="ポリゴンの入力ウィンドウで、Tab を 3 回押して［種類］の欄に移ったところ。枠のある欄が今のフォーカスです。↓ で［外接］に替わります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-26</span> ポリゴンの入力ウィンドウで、<kbd>Tab</kbd> を 3 回押して<span class="ui">［種類］</span>の欄に移ったところ。枠のある欄が今のフォーカスです。<kbd>↓</kbd> で<span class="ui">［外接］</span>に替わります。</figcaption></figure>
 
 <h2 id="constraints"><span class="secno">4.5</span> 拘束</h2>
 <p>拘束は、図形どうしの関係（水平・平行・一致など）を決めて、形を保つ決まりです。拘束を付けておくと、寸法やドラッグで形を変えても、関係が保たれます。拘束のコマンドは、リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［拘束］</span>パネルにあります。</p>
-<figure id="fig-04_ribbon_constrain"><a class="zoom" href="images/04_ribbon_constrain.png"><img src="images/04_ribbon_constrain.png" alt="［拘束］パネル。左の［寸法］、中央の表示の切替、右の拘束のアイコンの並びです。アイコンにカーソルを重ねると名前が出ます。" width="204" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-25</span> ［拘束］パネル。左の<span class="ui">［寸法］</span>、中央の表示の切替、右の拘束のアイコンの並びです。アイコンにカーソルを重ねると名前が出ます。</figcaption></figure>
+<figure id="fig-04_ribbon_constrain"><a class="zoom" href="images/04_ribbon_constrain.png"><img src="images/04_ribbon_constrain.png" alt="［拘束］パネル。左の［寸法］、中央の表示の切替、右の拘束のアイコンの並びです。アイコンにカーソルを重ねると名前が出ます。" width="204" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-27</span> ［拘束］パネル。左の<span class="ui">［寸法］</span>、中央の表示の切替、右の拘束のアイコンの並びです。アイコンにカーソルを重ねると名前が出ます。</figcaption></figure>
 <p>アイコンは縦に 3 つずつ、位置の拘束（一致・点を要素上に・同一直線上）、向きの拘束（水平・垂直・平行・直交）、円と形の拘束（正接・同心・等しい・中点・対称）、固定の順に並びます。水平・垂直のアイコンには H・V の文字があります。</p>
 
 <h3 id="constraint-list">拘束の種類</h3>
@@ -371,7 +401,7 @@
     <tr><th scope="row"><span class="ui">［垂直］</span></th><td><code>V</code></td><td>線か 2 点を垂直にします</td></tr>
     <tr><th scope="row"><span class="ui">［平行］</span></th><td><code>//</code></td><td>2 本の線を平行にします</td></tr>
     <tr><th scope="row"><span class="ui">［直交］</span></th><td><code>⊥</code></td><td>2 本の線を直交させます</td></tr>
-    <tr><th scope="row"><span class="ui">［正接］</span></th><td><code>T</code></td><td>線と円・円弧、または 2 つの円・円弧を接させます</td></tr>
+    <tr><th scope="row"><span class="ui">［正接］</span></th><td><code>T</code></td><td>2 つの曲線を接させます（線・円・円弧・楕円・楕円弧）</td></tr>
     <tr><th scope="row"><span class="ui">［同心円］</span></th><td><code>◎</code></td><td>2 つの円・円弧の中心を一致させます</td></tr>
     <tr><th scope="row"><span class="ui">［等しい］</span></th><td><code>=</code></td><td>2 本の線の長さ、または 2 つの円・円弧の半径を等しくします</td></tr>
     <tr><th scope="row"><span class="ui">［中点］</span></th><td><code>M</code></td><td>点を線か円弧の中点に置きます</td></tr>
@@ -385,14 +415,23 @@
 <p>拘束は、次のどの順でも付けられます。</p>
 <ol class="steps">
   <li><p>先に要素を選んで、拘束のボタンを押します。要素を 1 本ずつクリックして選び（<kbd>Ctrl</kbd> を押しながらで追加）、拘束のボタンをクリックします。</p>
-    <figure id="fig-04_parallel_before"><a class="zoom" href="images/04_parallel_before.png"><img src="images/04_parallel_before.png" alt="傾きの違う 2 本の線を選んだところ（太い青の線）。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-26</span> 傾きの違う 2 本の線を選んだところ（太い青の線）。</figcaption></figure>
-    <figure id="fig-04_parallel_after"><a class="zoom" href="images/04_parallel_after.png"><img src="images/04_parallel_after.png" alt="拘束の［平行］を押したあと。2 本の線が平行になり、// の記号が付きます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-27</span> 拘束の<span class="ui">［平行］</span>を押したあと。2 本の線が平行になり、<code>//</code> の記号が付きます。</figcaption></figure></li>
+    <figure id="fig-04_parallel_before"><a class="zoom" href="images/04_parallel_before.png"><img src="images/04_parallel_before.png" alt="傾きの違う 2 本の線を選んだところ（太い青の線）。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-28</span> 傾きの違う 2 本の線を選んだところ（太い青の線）。</figcaption></figure>
+    <figure id="fig-04_parallel_after"><a class="zoom" href="images/04_parallel_after.png"><img src="images/04_parallel_after.png" alt="拘束の［平行］を押したあと。2 本の線が平行になり、// の記号が付きます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-29</span> 拘束の<span class="ui">［平行］</span>を押したあと。2 本の線が平行になり、<code>//</code> の記号が付きます。</figcaption></figure></li>
   <li><p>先に拘束のボタンを押して、要素を 1 つずつクリックします。拘束に必要な数がそろった時点で付き、そのまま次の組を選べます。<kbd>Esc</kbd> で終えます。</p></li>
-  <li><p>要素を選んで右クリックします。メニューには、その選択に付けられる拘束だけが出ます。</p></li>
+  <li><p>要素の上で右クリックします。1 つだけなら、先に選んでおかなくてかまいません。2 つ以上に付ける拘束（平行・同じ長さなど）は、<kbd>Ctrl</kbd> を押しながら全部を選び、そのどれかの上で右クリックします。メニューには、その選択に付けられる拘束だけが出ます。</p></li>
 </ol>
 <p>3 つ以上の要素を選んだときは、まとめて付けられる拘束があります。水平・垂直・固定は 1 つずつに、一致・点を要素上に・平行・正接・同心円・等しいは、最初に選んだ要素との組で付きます。まとめて付けても、元に戻すは 1 回です。</p>
 <p>右クリックのメニューに出る拘束のコマンドは、<span class="ui">［拘束］</span>パネルの同じ名前のコマンドと同じです（一覧は<a href="appendix_a_commands.html#context">付録 A</a>の右クリックのメニューの節）。</p>
 <p>付けた拘束を調べるには、要素を選んで<span class="ui">［関連する拘束を選択］</span>（<span class="ui">［拘束］</span>パネルの ▼）を押します。逆に、拘束の記号や寸法を選んで<span class="ui">［関連する要素を選択］</span>を押すと、その拘束が使う要素が選ばれます。</p>
+
+<p><strong>楕円に接させる</strong>ときも同じです。</p>
+<ol class="steps">
+  <li><p><span class="ui">［拘束］</span>パネルの<span class="ui">［正接］</span>をクリックします。</p></li>
+  <li><p>楕円か楕円弧をクリックします。</p></li>
+  <li><p>接させる線・円・円弧・楕円をクリックします（順番は逆でもかまいません）。2 つの曲線が動いて接し、<code>T</code> の記号が付きます。</p></li>
+</ol>
+<figure id="fig-04_tangent_ellipse"><a class="zoom" href="images/04_tangent_ellipse.png"><img src="images/04_tangent_ellipse.png" alt="楕円に、直線と円を正接させたところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-30</span> 楕円に、直線と円を正接させたところ。</figcaption></figure>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>円を楕円の中に置いてから付けると内側で、外に置いてから付けると外側で接します。楕円弧に線や円弧をつなぐときは、先に端どうしを<span class="ui">［一致］</span>でつないでから<span class="ui">［正接］</span>を付けます。つながずに付けると、楕円弧を延ばした所で接することがあります。スプラインには付けられません。</p></aside>
 
 <h3 id="constraint-infer">自動で付く拘束・スナップ・推論線・グリッド</h3>
 <p>作図中は、次の助けが自動で働きます。拘束の推論は、<kbd>Ctrl</kbd> を押しながらクリックすると、そのクリックでは付きません。</p>
@@ -406,7 +445,7 @@
     <tr><th scope="row">グリッドにスナップ</th><td>ほかに吸い付くものがないとき、グリッドの交点に吸い付きます（既定では切）</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_align_guide"><a class="zoom" href="images/04_align_guide.png"><img src="images/04_align_guide.png" alt="点の位置合わせ。上の点にカーソルを重ねてから真下へ動かすと、縦の点線が出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-28</span> 点の位置合わせ。上の点にカーソルを重ねてから真下へ動かすと、縦の点線が出ます。</figcaption></figure>
+<figure id="fig-04_align_guide"><a class="zoom" href="images/04_align_guide.png"><img src="images/04_align_guide.png" alt="点の位置合わせ。上の点にカーソルを重ねてから真下へ動かすと、縦の点線が出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-31</span> 点の位置合わせ。上の点にカーソルを重ねてから真下へ動かすと、縦の点線が出ます。</figcaption></figure>
 <p>推論した拘束が競合したり余ったりするときは、その拘束だけを外して図形を確定し、案内の欄で知らせます。</p>
 <p>これらの入り切りと、吸い付く距離は、<span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>の<span class="ui">［スケッチ］</span>ページで決めます。</p>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>グリッドにスナップの既定は、Inventor では入ですが、EMRM-CAD では切です。点の位置合わせは位置を揃えるだけで、拘束は付けません。</p></aside>
@@ -425,8 +464,8 @@
   </tbody>
 </table></div>
 <p>これらはリボンの<span class="ui">［スケッチ］</span>タブの<span class="ui">［拘束］</span>パネルと<span class="ui">［形式］</span>パネルにあり、<span class="ui">［オプション］</span>の<span class="ui">［スケッチ］</span>ページでも決められます。3D ビューでスケッチと寸法を出し入れするときは、<span class="ui">［表示］</span>タブの<span class="ui">［オブジェクトの表示設定］</span>で<span class="ui">［スケッチ］</span>・<span class="ui">［スケッチ寸法］</span>を切り替えます（<a href="02_view.html">第 2 章</a>）。</p>
-<p>右のドックの<span class="ui">［拘束マネージャ］</span>は、スケッチの間だけ出ます。スケッチの拘束と寸法を一覧にして、行をクリックすると、その拘束と要素がビューで強調されます。</p>
-<figure id="fig-04_manager"><a class="zoom" href="images/04_manager.png"><img src="images/04_manager.png" alt="拘束マネージャ。上の見出しに「何件中何件を表示」が出ます。" width="312" height="288" loading="lazy"></a><figcaption><span class="figno">図 4-29</span> 拘束マネージャ。上の見出しに「何件中何件を表示」が出ます。</figcaption></figure>
+<p>右のドックの<span class="ui">［拘束マネージャ］</span>は、スケッチの間だけ出ます。スケッチの拘束と寸法を一覧にして、行をクリックすると、その拘束と要素がビューで強調されます。×で閉じたときは、<span class="ui">［表示］</span>タブの<span class="ui">［ウィンドウ］</span>パネルの<span class="ui">［拘束マネージャ］</span>で戻します。</p>
+<figure id="fig-04_manager"><a class="zoom" href="images/04_manager.png"><img src="images/04_manager.png" alt="拘束マネージャ。上の見出しに「何件中何件を表示」が出ます。" width="312" height="288" loading="lazy"></a><figcaption><span class="figno">図 4-32</span> 拘束マネージャ。上の見出しに「何件中何件を表示」が出ます。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［次の絞り込み］</span>: 一覧をすべて・幾何拘束・寸法・競合と冗長・無効の順に絞り込みます。</p></li>
   <li><p><span class="ui">［チェックした拘束を無効にする］</span>・<span class="ui">［チェックした拘束を有効にする］</span>: チェックを付けた拘束を、削除せずに効かなくしたり、効くように戻したりします。</p></li>
@@ -434,8 +473,8 @@
 </ul>
 
 <h3 id="constraint-dof">自由度と状態の診断</h3>
-<p>右のドックの<span class="ui">［スケッチの診断］</span>に、スケッチの状態が出ます。</p>
-<figure id="fig-04_diag_issues"><a class="zoom" href="images/04_diag_issues.png"><img src="images/04_diag_issues.png" alt="スケッチの診断。自由度の数と、検証の指摘（橙の文字の［開いた端点］）が並びます。" width="312" height="269" loading="lazy"></a><figcaption><span class="figno">図 4-30</span> スケッチの診断。自由度の数と、検証の指摘（橙の文字の<span class="ui">［開いた端点］</span>）が並びます。</figcaption></figure>
+<p>右のドックの<span class="ui">［スケッチの診断］</span>に、スケッチの状態が出ます。×で閉じたときは、<span class="ui">［表示］</span>タブの<span class="ui">［ウィンドウ］</span>パネルの<span class="ui">［スケッチの診断］</span>で戻します。</p>
+<figure id="fig-04_diag_issues"><a class="zoom" href="images/04_diag_issues.png"><img src="images/04_diag_issues.png" alt="スケッチの診断。自由度の数と、検証の指摘（橙の文字の［開いた端点］）が並びます。" width="312" height="269" loading="lazy"></a><figcaption><span class="figno">図 4-33</span> スケッチの診断。自由度の数と、検証の指摘（橙の文字の<span class="ui">［開いた端点］</span>）が並びます。</figcaption></figure>
 <ul>
   <li><p><code>未定義: 残りの自由度 3</code> のように、残りの自由度の数。</p></li>
   <li><p><span class="ui">［完全定義］</span>: 形が全部決まっています。</p></li>
@@ -443,28 +482,28 @@
   <li><p>検証の指摘: <span class="ui">［開いた端点］</span>・<span class="ui">［重なった曲線］</span>・<span class="ui">［交差する曲線］</span>・<span class="ui">［退化した形状］</span>。行をクリックすると、その場所が強調されます。<span class="ui">［スケッチを検査］</span>で検証し直します。</p></li>
 </ul>
 <p><span class="ui">［すべての自由度を表示］</span>を入れると、まだ動かせる点に橙の矢印が出ます。矢印が全部なくなると、完全定義です。</p>
-<figure id="fig-04_dof_arrows"><a class="zoom" href="images/04_dof_arrows.png"><img src="images/04_dof_arrows.png" alt="自由度の矢印。線の両端の点と円の中心が、まだ動けます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-31</span> 自由度の矢印。線の両端の点と円の中心が、まだ動けます。</figcaption></figure>
+<figure id="fig-04_dof_arrows"><a class="zoom" href="images/04_dof_arrows.png"><img src="images/04_dof_arrows.png" alt="自由度の矢印。線の両端の点と円の中心が、まだ動けます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-34</span> 自由度の矢印。線の両端の点と円の中心が、まだ動けます。</figcaption></figure>
 
 <h3 id="constraint-conflict">競合と冗長</h3>
 <p>すでにある拘束と矛盾する拘束や寸法を付けようとすると、<span class="ui">［拘束の競合］</span>のダイアログが出て、形は変わりません。</p>
-<figure id="fig-04_conflict_dialog"><a class="zoom" href="images/04_conflict_dialog.png"><img src="images/04_conflict_dialog.png" alt="寸法の競合。新しい寸法と競合する拘束が赤の行で並びます。ビューでも、関係する線と寸法が赤く強調されます。" width="460" height="300" loading="lazy"></a><figcaption><span class="figno">図 4-32</span> 寸法の競合。新しい寸法と競合する拘束が赤の行で並びます。ビューでも、関係する線と寸法が赤く強調されます。</figcaption></figure>
+<figure id="fig-04_conflict_dialog"><a class="zoom" href="images/04_conflict_dialog.png"><img src="images/04_conflict_dialog.png" alt="寸法の競合。新しい寸法と競合する拘束が赤の行で並びます。ビューでも、関係する線と寸法が赤く強調されます。" width="460" height="300" loading="lazy"></a><figcaption><span class="figno">図 4-35</span> 寸法の競合。新しい寸法と競合する拘束が赤の行で並びます。ビューでも、関係する線と寸法が赤く強調されます。</figcaption></figure>
 <ul>
-  <li><p><span class="ui">［取り消す］</span>: 新しい拘束を付けません。</p></li>
+  <li><p><span class="ui">［取り消す］</span>: 新しい拘束を付けません。付けなかった理由が、ステータスバーに出ます。</p></li>
   <li><p><span class="ui">［新しい寸法を従動にする］</span>: 新しい寸法を、形を決めない参照寸法として足します（寸法のときだけ）。</p></li>
   <li><p><span class="ui">［チェックした拘束を削除して追加］</span>: チェックを付けた既存の拘束を消して、新しい拘束を足します。</p></li>
 </ul>
-<p>余分な（冗長な）拘束のときは、新しい拘束との組の中で一番新しいものが削除の候補（<span class="ui">［候補］</span>）になります。ダイアログを開いたまま、元に戻すなどでスケッチが変わると、ダイアログは取り消されて閉じます。</p>
+<p>同じ寸法を 2 回付けたときのように、もう決まっている（冗長な）拘束や寸法のときは、<span class="ui">［冗長な拘束］</span>のダイアログが出ます。新しい拘束との組の中で一番新しいものが、削除の候補（<span class="ui">［候補］</span>）になります。ダイアログを開いたまま、元に戻すなどでスケッチが変わると、ダイアログは取り消されて閉じます。</p>
 
 <h2 id="dimensions"><span class="secno">4.6</span> 寸法</h2>
 <p>寸法は、長さ・角度・半径などの値で形を決める拘束です。値を変えると、拘束を保ったまま形が変わります。</p>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［拘束］</span>パネル → <span class="ui">［寸法］</span></span>をクリックします（<kbd>D</kbd>）。</p></li>
   <li><p>寸法を付ける線・円・点などをクリックします（2 つ選ぶときは順にクリック）。</p></li>
-  <li><p>寸法を置く位置をクリックします。ビューに HUD が出ます。</p>
-    <figure id="fig-04_dim_hud"><a class="zoom" href="images/04_dim_hud.png"><img src="images/04_dim_hud.png" alt="寸法の HUD。［値］・［種類］・［従動（参照）］があります。置いた位置に出て動かないので、［OK］・［キャンセル］のボタンをマウスで押すこともできます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-33</span> 寸法の HUD。<span class="ui">［値］</span>・<span class="ui">［種類］</span>・<span class="ui">［従動（参照）］</span>があります。置いた位置に出て動かないので、<span class="ui">［OK］</span>・<span class="ui">［キャンセル］</span>のボタンをマウスで押すこともできます。</figcaption></figure></li>
+  <li><p>寸法を置く位置をクリックします。ビューに入力ウィンドウが出ます。</p>
+    <figure id="fig-04_dim_hud"><a class="zoom" href="images/04_dim_hud.png"><img src="images/04_dim_hud.png" alt="寸法の入力ウィンドウ。［値］・［種類］・［従動（参照）］があります。置いた位置に出て動かないので、［OK］・［キャンセル］のボタンをマウスで押すこともできます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-36</span> 寸法の入力ウィンドウ。<span class="ui">［値］</span>・<span class="ui">［種類］</span>・<span class="ui">［従動（参照）］</span>があります。置いた位置に出て動かないので、<span class="ui">［OK］</span>・<span class="ui">［キャンセル］</span>のボタンをマウスで押すこともできます。</figcaption></figure></li>
   <li><p><span class="ui">［値］</span>に数値（式も可）を入力して <kbd>Enter</kbd> を押します。続けて次の寸法を付けられます。<kbd>Esc</kbd> でツールを終えます。</p></li>
 </ol>
-<p><span class="ui">［種類］</span>は、選んだ要素と置く位置で自動で決まります。置く位置を動かすと、水平・垂直・平行に変わります。HUD の<span class="ui">［種類］</span>で選び直すこともできます。</p>
+<p><span class="ui">［種類］</span>は、選んだ要素と置く位置で自動で決まります。線や 2 点の寸法は、その上か下に置くと水平、左か右に置くと垂直、斜めの外側か 2 点の間に置くと平行（斜めの長さ）です。入力ウィンドウの<span class="ui">［種類］</span>で選び直すこともできます。</p>
 
 <h3 id="dim-kinds">寸法の種類</h3>
 <div class="table-wrap"><table>
@@ -472,23 +511,40 @@
   <thead><tr><th>選ぶもの</th><th>付く寸法</th></tr></thead>
   <tbody>
     <tr><th scope="row">線 1 本、または 2 点</th><td><span class="ui">［平行（長さ）］</span>・<span class="ui">［水平］</span>・<span class="ui">［垂直］</span></td></tr>
-    <tr><th scope="row">点と線</th><td><span class="ui">［距離］</span>（点から線までの距離。HUD で<span class="ui">［2 倍距離］</span>にも。中心線を選ぶと<span class="ui">［2 倍距離］</span>が既定で、回転する形の直径を決められます）</td></tr>
+    <tr><th scope="row">点と線</th><td><span class="ui">［距離］</span>（点から線までの距離。入力ウィンドウで<span class="ui">［2 倍距離］</span>にも。中心線を選ぶと<span class="ui">［2 倍距離］</span>が既定で、回転する形の直径を決められます）</td></tr>
     <tr><th scope="row">2 本の線</th><td><span class="ui">［角度］</span>（置いた位置の側の角度。平行な線は距離）</td></tr>
     <tr><th scope="row">3 点</th><td>3 点の角度</td></tr>
-    <tr><th scope="row">円</th><td><span class="ui">［直径］</span>（HUD で<span class="ui">［半径］</span>にも）</td></tr>
+    <tr><th scope="row">円</th><td><span class="ui">［直径］</span>（入力ウィンドウで<span class="ui">［半径］</span>にも）</td></tr>
     <tr><th scope="row">円弧</th><td><span class="ui">［半径］</span>（<span class="ui">［直径］</span>・<span class="ui">［円弧の中心角］</span>・<span class="ui">［円弧長］</span>にも）</td></tr>
     <tr><th scope="row">円と円、円と線</th><td><span class="ui">［中心間］</span>・<span class="ui">［最小］</span>・<span class="ui">［最大］</span>の距離</td></tr>
-    <tr><th scope="row">原点と点</th><td>水平・垂直の距離（座標）</td></tr>
+    <tr><th scope="row">原点と点</th><td><span class="ui">［平行（長さ）］</span>・<span class="ui">［水平］</span>・<span class="ui">［垂直］</span>（座標で位置を決めるときは水平・垂直）</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_dim_kinds"><a class="zoom" href="images/04_dim_kinds.png"><img src="images/04_dim_kinds.png" alt="いろいろな寸法。底辺の長さ、立ち上がりの高さ、円の直径（Ø）、円弧の半径（R）、2 本の線の角度です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-34</span> いろいろな寸法。底辺の長さ、立ち上がりの高さ、円の直径（<code>Ø</code>）、円弧の半径（<code>R</code>）、2 本の線の角度です。</figcaption></figure>
-<p>寸法の値を直すには、ビューの寸法の数字をダブルクリックします。HUD が出るので、新しい値（式も可）を入力して <kbd>Enter</kbd> を押します。寸法の文字をドラッグすると、表示の位置だけが動きます。</p>
+<figure id="fig-04_dim_kinds"><a class="zoom" href="images/04_dim_kinds.png"><img src="images/04_dim_kinds.png" alt="いろいろな寸法。底辺の長さ、立ち上がりの高さ、円の直径（Ø）、円弧の半径（R）、2 本の線の角度です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-37</span> いろいろな寸法。底辺の長さ、立ち上がりの高さ、円の直径（<code>Ø</code>）、円弧の半径（<code>R</code>）、2 本の線の角度です。</figcaption></figure>
+<p>寸法の値を直すには、ビューの寸法の数字をダブルクリックします。入力ウィンドウが出るので、新しい値（式も可）を入力して <kbd>Enter</kbd> を押します。寸法の文字をドラッグすると、表示の位置だけが動きます。</p>
+
+<h3 id="dim-refused">値を変えられないとき</h3>
+<p>その値では形が作れないときは、寸法も形も元のままです。右下の知らせと、左下の案内の欄に理由が出ます。無くなる線は、ビューで赤い太い線になります。</p>
+<div class="table-wrap"><table>
+  <caption>値を変えられないときの文と、することの対応</caption>
+  <thead><tr><th>出る文</th><th>すること</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">この値にはできません。およそ 25 mm で線 8 が無くなります。先にとなりの寸法を変えるか、その手前の値にしてください。</th><td>赤い線の長さを決めている、となりの寸法を先に変えます。または、出た値より手前の値にします</td></tr>
+    <tr><th scope="row">この値にはできません。線 8 が無くなります。今の値に近い値にしてください。</th><td>直した寸法が、式でほかの寸法も動かしています。今の値に近い値から、少しずつ試します</td></tr>
+    <tr><th scope="row">この値までは変えられませんでした。ほかの寸法を変えなければ、およそ 50 mm の手前までです。</th><td>その手前の値にするか、ほかの寸法を先に変えます</td></tr>
+    <tr><th scope="row">寸法の変更は受け付けられませんでした</th><td>少しずつ変えるか、関係する寸法や拘束を見直します</td></tr>
+  </tbody>
+</table></div>
+<p>パラメータや構成の値を変えたときは、「スケッチ1 は参照している寸法の新しい値で解けません: …」と出ます。赤い線の長さを決めている寸法の式を見直します。</p>
+<p>たとえば、左の高さが 20 mm、右の高さが 25 mm の段の付いた形で、左を 40 mm にしようとすると断られます。25 mm で段の縦の線が無くなるためです。右の高さを先に 50 mm にすれば、左を 40 mm にできます。</p>
+<figure id="fig-04_dim_refused"><a class="zoom" href="images/04_dim_refused.png"><img src="images/04_dim_refused.png" alt="左の高さを 40 mm にしようとしたところ。25 mm で無くなる段の線が赤くなります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-38</span> 左の高さを 40 mm にしようとしたところ。25 mm で無くなる段の線が赤くなります。</figcaption></figure>
+<p>赤い線は、次にビューをクリックするか、何かを変えると消えます。</p>
 
 <h3 id="dim-fx">式とパラメータの寸法</h3>
 <p>寸法の値に、式やパラメータの名前を入れられます。式で決まる寸法には、ビューの文字に <code>fx:</code> が付きます。</p>
-<figure id="fig-04_dim_fx_done"><a class="zoom" href="images/04_dim_fx_done.png"><img src="images/04_dim_fx_done.png" alt="幅に W * 2、高さに 30 を入れた長方形。式の寸法には fx: が付きます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-35</span> 幅に <code>W * 2</code>、高さに <code>30</code> を入れた長方形。式の寸法には <code>fx:</code> が付きます。</figcaption></figure>
+<figure id="fig-04_dim_fx_done"><a class="zoom" href="images/04_dim_fx_done.png"><img src="images/04_dim_fx_done.png" alt="幅に W * 2、高さに 30 を入れた長方形。式の寸法には fx: が付きます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-39</span> 幅に <code>W * 2</code>、高さに <code>30</code> を入れた長方形。式の寸法には <code>fx:</code> が付きます。</figcaption></figure>
 <p>寸法の表示は、リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［形式］</span>パネルの ▼ で切り替えます。</p>
-<figure id="fig-04_ribbon_dim_format"><a class="zoom" href="images/04_ribbon_dim_format.png"><img src="images/04_ribbon_dim_format.png" alt="［形式］パネル。構築線の切替・従動寸法の切替・表示の切替があります。" width="57" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-36</span> ［形式］パネル。構築線の切替・従動寸法の切替・表示の切替があります。</figcaption></figure>
+<figure id="fig-04_ribbon_dim_format"><a class="zoom" href="images/04_ribbon_dim_format.png"><img src="images/04_ribbon_dim_format.png" alt="［形式］パネル。構築線の切替・従動寸法の切替・表示の切替があります。" width="57" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-40</span> ［形式］パネル。構築線の切替・従動寸法の切替・表示の切替があります。</figcaption></figure>
 <div class="table-wrap"><table>
   <caption>寸法の表示方法</caption>
   <thead><tr><th>コマンド</th><th>表示</th></tr></thead>
@@ -498,7 +554,7 @@
     <tr><th scope="row"><span class="ui">［寸法を式で表示］</span></th><td>名前と式（<code>d0 = W * 2</code>）</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_dim_expr"><a class="zoom" href="images/04_dim_expr.png"><img src="images/04_dim_expr.png" alt="式で表示した寸法。名前の d0・d1 は、寸法に自動で付いた名前です（番号は、先に付けた寸法の数で変わります）。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-37</span> 式で表示した寸法。名前の <code>d0</code>・<code>d1</code> は、寸法に自動で付いた名前です（番号は、先に付けた寸法の数で変わります）。</figcaption></figure>
+<figure id="fig-04_dim_expr"><a class="zoom" href="images/04_dim_expr.png"><img src="images/04_dim_expr.png" alt="式で表示した寸法。名前の d0・d1 は、寸法に自動で付いた名前です（番号は、先に付けた寸法の数で変わります）。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-41</span> 式で表示した寸法。名前の <code>d0</code>・<code>d1</code> は、寸法に自動で付いた名前です（番号は、先に付けた寸法の数で変わります）。</figcaption></figure>
 
 <h3 id="dim-driven">駆動寸法と従動寸法</h3>
 <p>寸法には 2 つの使い方があります。</p>
@@ -507,17 +563,17 @@
   <li><p><strong>従動寸法</strong>（参照寸法）: 形を決めず、今の値を測って括弧付きで表示します。ほかの寸法で決まった長さを確かめたいときに使います。</p></li>
 </ul>
 <ol class="steps">
-  <li><p>寸法を付けるとき、HUD の<span class="ui">［従動（参照）］</span>にチェックを入れます。</p>
-    <figure id="fig-04_driven_hud"><a class="zoom" href="images/04_driven_hud.png"><img src="images/04_driven_hud.png" alt="完全定義の長方形の対角に、従動の寸法を足すところ。［種類］は［平行（長さ）］です。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-38</span> 完全定義の長方形の対角に、従動の寸法を足すところ。<span class="ui">［種類］</span>は<span class="ui">［平行（長さ）］</span>です。</figcaption></figure>
-    <figure id="fig-04_driven_done"><a class="zoom" href="images/04_driven_done.png"><img src="images/04_driven_done.png" alt="完全定義の長方形の対角に、従動の寸法を足したところ。従動の寸法は括弧で表示されます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-39</span> 完全定義の長方形の対角に、従動の寸法を足したところ。従動の寸法は括弧で表示されます。</figcaption></figure></li>
+  <li><p>寸法を付けるとき、入力ウィンドウの<span class="ui">［従動（参照）］</span>にチェックを入れます。</p>
+    <figure id="fig-04_driven_hud"><a class="zoom" href="images/04_driven_hud.png"><img src="images/04_driven_hud.png" alt="完全定義の長方形の対角に、従動の寸法を足すところ。［種類］は［平行（長さ）］です。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-42</span> 完全定義の長方形の対角に、従動の寸法を足すところ。<span class="ui">［種類］</span>は<span class="ui">［平行（長さ）］</span>です。</figcaption></figure>
+    <figure id="fig-04_driven_done"><a class="zoom" href="images/04_driven_done.png"><img src="images/04_driven_done.png" alt="完全定義の長方形の対角に、従動の寸法を足したところ。従動の寸法は括弧で表示されます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-43</span> 完全定義の長方形の対角に、従動の寸法を足したところ。従動の寸法は括弧で表示されます。</figcaption></figure></li>
   <li><p>付けた寸法を切り替えるには、寸法の文字をクリックして選び、リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［形式］</span>パネル →<span class="ui">［従動寸法の切替］</span>を押します。</p></li>
 </ol>
 <p>従動にした寸法を駆動に戻すと、そのときの値が駆動寸法の値になります（形は変わりません）。寸法を足すと拘束が多すぎる（競合する）ときは、ダイアログの<span class="ui">［新しい寸法を従動にする］</span>で足せます。</p>
 
 <h2 id="modify"><span class="secno">4.7</span> 編集</h2>
 <p>描いた図形を選んで、動かす・増やす・切るなどの編集をします。編集のコマンドは、リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［修正］</span>パネルと<span class="ui">［パターン］</span>パネルにあります。どの編集も、元に戻すは 1 回です。</p>
-<figure id="fig-04_ribbon_modify"><a class="zoom" href="images/04_ribbon_modify.png"><img src="images/04_ribbon_modify.png" alt="［修正］パネル。" width="224" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-40</span> ［修正］パネル。</figcaption></figure>
-<figure id="fig-04_ribbon_pattern"><a class="zoom" href="images/04_ribbon_pattern.png"><img src="images/04_ribbon_pattern.png" alt="［パターン］パネル。" width="113" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-41</span> ［パターン］パネル。</figcaption></figure>
+<figure id="fig-04_ribbon_modify"><a class="zoom" href="images/04_ribbon_modify.png"><img src="images/04_ribbon_modify.png" alt="［修正］パネル。" width="224" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-44</span> ［修正］パネル。</figcaption></figure>
+<figure id="fig-04_ribbon_pattern"><a class="zoom" href="images/04_ribbon_pattern.png"><img src="images/04_ribbon_pattern.png" alt="［パターン］パネル。" width="43" height="90" loading="lazy"></a><figcaption><span class="figno">図 4-45</span> ［パターン］パネル。</figcaption></figure>
 
 <h3 id="select">要素を選ぶ・消す</h3>
 <div class="table-wrap"><table>
@@ -531,23 +587,27 @@
     <tr><th scope="row">同じ場所をもう一度クリック</th><td>重なった候補（点 → 曲線 → 軸）を順に選びます</td></tr>
   </tbody>
 </table></div>
-<p>選んだ点や曲線は、ドラッグして動かせます。拘束を保ったまま形が追従します。原点と軸は動かせません。</p>
-<p>寸法で決めた形は、ドラッグで軸や線の反対側へ裏返りません。たとえば、左の線を縦の軸に付けて幅の寸法を入れた長方形は、右の線を軸の左へ引いても、軸の右に留まります。寸法は長さだけを決めるので、反対側の鏡の形も寸法を満たしますが、ドラッグは今の形から続けて動ける範囲だけを動きます。カーソルが反対側にある間は、今の側のまま動ける向き（この長方形なら上下）にだけ付いていきます。このとき、案内の欄に、反対側へは動かせないことが出ます。反対側へ移すには、幅の寸法を従動にしてから引き、駆動に戻して値を直します（<a href="#dim-driven">駆動寸法と従動寸法</a>）。</p>
+<p>選んだ点や曲線は、ドラッグして動かせます。拘束を保ったまま形が追従します。拘束のために届かない所へ引いたときは、届くところでいちばん近い位置に止まります。原点と軸は動かせません。</p>
 <ul>
   <li><p><kbd>Delete</kbd>（<span class="ui">［スケッチ要素を削除］</span>）で、選んだ要素と、それを使う拘束・寸法を消します。消えた数が案内の欄に出ます（元に戻すで戻ります）。</p></li>
   <li><p><span class="ui">［スケッチの全要素を削除］</span>は要素と拘束をすべて、<span class="ui">［スケッチの全拘束を削除］</span>は拘束だけをすべて消します。</p></li>
   <li><p>後のフィーチャが使っているプロファイルや要素が消えると、知らせが出ます。</p></li>
+  <li><p>線の上で右クリックするだけでも、その線が選ばれて、<span class="ui">［スケッチ要素を削除］</span>や<span class="ui">［構築線］</span>が選べます。</p></li>
 </ul>
+
+<h3 id="select-flip">ドラッグしても裏返らないとき</h3>
+<p>寸法で決めた形は、ドラッグで軸や線の反対側へ裏返りません。たとえば、左の線を縦の軸に付けて幅の寸法を入れた長方形は、右の線を軸の左へ引いても、軸の右に留まります。寸法は長さだけを決めるので、反対側の鏡の形も寸法を満たしますが、ドラッグは今の形から続けて動ける範囲だけを動きます。カーソルが反対側にある間は、今の側のまま動ける向き（この長方形なら上下）にだけ付いていきます。このとき、案内の欄に、反対側へは動かせないことが出ます。反対側へ移すには、幅の寸法を従動にしてから引き、駆動に戻して値を直します（<a href="#dim-driven">駆動寸法と従動寸法</a>）。</p>
 
 <h3 id="modify-cut">トリム・延長・分割</h3>
 <ul>
   <li><p><span class="ui">［トリム］</span>: 曲線にカーソルを合わせると、消える部分（交点の間）が赤い破線で出ます。クリックで消します。曲線を横切ってドラッグすると、横切った曲線をまとめて消します。</p>
-    <figure id="fig-04_trim_preview"><a class="zoom" href="images/04_trim_preview.png"><img src="images/04_trim_preview.png" alt="トリム。右側の部分が赤い破線で示されています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-42</span> トリム。右側の部分が赤い破線で示されています。</figcaption></figure></li>
+    <figure id="fig-04_trim_preview"><a class="zoom" href="images/04_trim_preview.png"><img src="images/04_trim_preview.png" alt="トリム。右側の部分が赤い破線で示されています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-46</span> トリム。右側の部分が赤い破線で示されています。</figcaption></figure>
+    <p>曲線に接して止まる線の端でも切れます（例: ベルトの形で、円の内側に残る円弧だけを消す）。</p></li>
   <li><p><span class="ui">［延長］</span>: 延ばしたい曲線の端に近い部分をクリックすると、一番近くで交わる曲線まで延びます。横切るドラッグで複数を延ばせます。</p></li>
   <li><p><span class="ui">［分割］</span>: 曲線をクリックすると、一番近い交点で分けます（円は 2 つの円弧になります）。</p></li>
-  <li><p><span class="ui">［等分割］</span>: HUD の<span class="ui">［分割数］</span>を入力して、線か円弧をクリックします。等しい長さに分けます。</p></li>
+  <li><p><span class="ui">［等分割］</span>（<span class="ui">［分割］</span>の ▼ の中）:入力ウィンドウの<span class="ui">［分割数］</span>を入力して、線か円弧をクリックします。等しい長さに分けます。</p></li>
 </ul>
-<p>トリムで切った端には、切った相手の曲線への拘束（点を要素上に）が付きます。</p>
+<p>トリムで切った端には、切った相手の曲線への拘束（点を要素上に）が付きます。相手がスプラインや文字のときは拘束が付きません。スプラインを後で動かしても、端は付いてきません。</p>
 
 <h3 id="modify-move">移動・コピー・回転・尺度・ストレッチ</h3>
 <ol class="steps">
@@ -558,67 +618,59 @@
   <caption>変形のツールの操作</caption>
   <thead><tr><th>ツール</th><th>操作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><span class="ui">［移動］</span></th><td>基準点 → 移動先。HUD の<span class="ui">［コピー］</span>にチェックを入れると、写しを作ります</td></tr>
-    <tr><th scope="row"><span class="ui">［コピー］</span></th><td>基準点 → 置く位置</td></tr>
-    <tr><th scope="row"><span class="ui">［回転］</span></th><td>中心 → 角度の位置（または HUD の<span class="ui">［角度］</span>）</td></tr>
-    <tr><th scope="row"><span class="ui">［尺度］</span></th><td>基準点 → 倍率の位置（または HUD の<span class="ui">［尺度係数］</span>）</td></tr>
+    <tr><th scope="row"><span class="ui">［移動］</span></th><td>基準点 → 移動先。入力ウィンドウの<span class="ui">［コピー］</span>にチェックを入れると、写しを作ります</td></tr>
+    <tr><th scope="row"><span class="ui">［コピー］</span></th><td>基準点 → 置く位置（<span class="ui">［修正］</span>パネルに見えている<span class="ui">［コピー］</span>。クリップボードの<a href="#copy">コピー</a>とは別です）</td></tr>
+    <tr><th scope="row"><span class="ui">［回転］</span></th><td>中心 → 角度の位置（または入力ウィンドウの<span class="ui">［角度］</span>）</td></tr>
+    <tr><th scope="row"><span class="ui">［尺度］</span></th><td>基準点 → 倍率の位置（または入力ウィンドウの<span class="ui">［尺度係数］</span>）</td></tr>
     <tr><th scope="row"><span class="ui">［ストレッチ］</span></th><td>基準点 → 移動先。選んだ要素とつながった線の端が一緒に伸び縮みします</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_rotate_hud"><a class="zoom" href="images/04_rotate_hud.png"><img src="images/04_rotate_hud.png" alt="回転。長方形を選び、角の点を中心に回しているところ。HUD に［角度］と［コピー］の欄と、［OK］・［キャンセル］のボタンが出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-43</span> 回転。長方形を選び、角の点を中心に回しているところ。HUD に<span class="ui">［角度］</span>と<span class="ui">［コピー］</span>の欄と、<span class="ui">［OK］</span>・<span class="ui">［キャンセル］</span>のボタンが出ます。</figcaption></figure>
+<figure id="fig-04_rotate_hud"><a class="zoom" href="images/04_rotate_hud.png"><img src="images/04_rotate_hud.png" alt="回転。長方形を選び、角の点を中心に回しているところ。入力ウィンドウに［角度］と［コピー］の欄と、［OK］・［キャンセル］のボタンが出ます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-47</span> 回転。長方形を選び、角の点を中心に回しているところ。入力ウィンドウに<span class="ui">［角度］</span>と<span class="ui">［コピー］</span>の欄と、<span class="ui">［OK］</span>・<span class="ui">［キャンセル］</span>のボタンが出ます。</figcaption></figure>
+<p>文字は、輪郭の 1 つを選ぶと文字列の全部が対象になります。移動・コピー・回転・尺度のあとも、文字のままです。スプラインは通過点・制御点と一緒に動き、楕円は長軸・短軸の補助線と一緒に動きます。ストレッチでは、文字とスプラインは形を変えずに移動します。</p>
 <p>移動・回転・尺度・ストレッチでは、形が変わって成り立たなくなる幾何拘束は消え、値が変わる寸法は今の長さ・角度になります。拘束を保ってほしいときは、ドラッグで形を変えるか、寸法の値を直します。</p>
 <p>この拘束の扱いに確認のダイアログは出しません（パラメータの寸法を除く。<a href="#modify-param">下記</a>）。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>移動・コピーに座標の数値入力はありません。ストレッチは、窓で囲んだ端点だけを動かす操作には対応していません。トリム・延長では、境界にする曲線を選べません（一番近い交点までです）。</p></aside>
 
 <h3 id="modify-offset">オフセット</h3>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［オフセット］</span></span>をクリックします。</p></li>
   <li><p>曲線をクリックします。端点でつながった曲線の鎖（ループ）がまとめて選ばれます。先に選んでおいた曲線があれば、その鎖です。</p></li>
   <li><p>オフセットする側にカーソルを動かし、クリックするか、<span class="ui">［距離］</span>を入力して <kbd>Enter</kbd> を押します。</p>
-    <figure id="fig-04_offset_hud"><a class="zoom" href="images/04_offset_hud.png"><img src="images/04_offset_hud.png" alt="オフセット。プレビューが紫の線で出ています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-44</span> オフセット。プレビューが紫の線で出ています。</figcaption></figure></li>
+    <figure id="fig-04_offset_hud"><a class="zoom" href="images/04_offset_hud.png"><img src="images/04_offset_hud.png" alt="オフセット。プレビューが紫の線で出ています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-48</span> オフセット。プレビューが紫の線で出ています。</figcaption></figure></li>
 </ol>
-<p>オフセットでできた形は、普通のスケッチの線・円弧・円です。距離を隠れた値で固定することはありません。端点でつながる曲線どうしは、端点の<span class="ui">［一致］</span>でつながります。</p>
-<p>HUD の<span class="ui">［オフセット拘束］</span>（既定ではオン）で、元との関係を選びます。選んだ値は、次にオフセットするときにも使われます。</p>
+<p>できた形は、普通のスケッチの線・円弧・円です。端でつながる曲線どうしは、<span class="ui">［一致］</span>でつながります。</p>
+<p>入力ウィンドウの<span class="ui">［オフセット拘束］</span>（初めはオン）で、元との関係を選びます。選んだ値は、次のオフセットにも使われます。</p>
 <ul>
-  <li><p><strong>オン</strong>: 元とオフセットが<strong>等しい間隔を保つ</strong>関係（拘束の<span class="ui">［オフセット］</span>。記号は <code>‖</code>）だけが付きます。間隔そのものは決まっていません。</p>
-    <ul>
-      <li><p>オフセットの線や円の縁をドラッグすると、間隔が全体で一様に変わります。</p></li>
-      <li><p>あとから、間隔の寸法（点と線の距離）や、外側の円の直径の寸法を付けられます。値を変えると、そのとき間隔が変わります。</p></li>
-      <li><p>元の寸法を変えると、そのときの間隔のまま付いてきます。</p></li>
-      <li><p>元の形の拘束が少ない（寸法の無い矩形など）ときにオフセットの形へ寸法を足すと、動くのは間隔ではなく拘束の少ない元の形です（Inventor と同じ考え方）。間隔を変えたいときは、元の形を寸法で決めておくか、間隔の寸法を付けます。</p></li>
-    </ul></li>
-  <li><p><strong>オフ</strong>: 端点の一致だけの、普通の形の写しです。元には付いてこず、自由に動かせます。</p></li>
+  <li><p><strong>オン</strong>: 元と<strong>同じ間隔を保つ</strong>拘束（<span class="ui">［オフセット］</span>。記号は <code>‖</code>）だけが付きます。元の寸法を変えると付いてきます。間隔の値そのものは決まっていないので、線や円の縁をドラッグすると、間隔が全体で変わります。</p></li>
+  <li><p><strong>オフ</strong>: 端の一致だけの写しです。元には付いてこず、自由に動かせます。</p></li>
 </ul>
-<p>HUD の<span class="ui">［距離］</span>に数値（式やパラメータの名前でもかまいません）を入力して <kbd>Enter</kbd> を押したときだけ、その値の駆動寸法（<span class="ui">［オフセット距離］</span>）も付きます。ダブルクリックして値を変えられ、パラメータの表にも出ます。クリックで置いたときは、寸法は付きません。</p>
-<figure id="fig-04_offset_circle"><a class="zoom" href="images/04_offset_circle.png"><img src="images/04_offset_circle.png" alt="円のオフセット。外側の円の直径に寸法を付けたところ。記号 ‖ がオフセットの拘束です。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-45</span> 円のオフセット。外側の円の直径に寸法を付けたところ。記号 <code>‖</code> がオフセットの拘束です。</figcaption></figure>
-<p>元の曲線やオフセットの曲線を、トリム・分割・延長・フィレット・面取りで形を変えると、オフセットの拘束は外れて、残りは普通の形になります。元かオフセットのどちらかを消したときも同じです。</p>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>オフセットの拘束は、Inventor の［オフセット拘束］と同じ考え方です。Inventor ではオフセットの実行中に右クリックで切り替えますが、EMRM-CAD では HUD のチェックで切り替えます。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>円弧の半径が 0 以下になるオフセットや、内側へ幅の半分を超えて輪郭が裏返るオフセットはできません。寸法の変更で裏返るときも、変更は受け付けません。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>スプラインは、1 本だけを選んだときに、離した点を通る新しいスプラインを作る近似の写しになります。元には付いてこず、オフセット拘束も寸法も付きません（<span class="ui">［オフセット拘束］</span>のチェックは出ません）。通過点は普通の点なので、ドラッグで動かせます。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>以前の版でできたオフセットは、そのまま開けて同じ形で動きます（距離は数値として保存されています）。その距離は、オフセットの曲線を選んで<span class="ui">［パターンまたはオフセットを編集］</span>で変えます。曲線を選んで右クリックの<span class="ui">［オフセットを普通の形にする］</span>を押すと、ここまでに書いた作りに変わります（形は変わりません）。</p></aside>
+<p>間隔を数値で決めるときは、<span class="ui">［距離］</span>に数値（式やパラメータの名前も可）を打って <kbd>Enter</kbd> を押します。寸法（<span class="ui">［オフセット距離］</span>）が付き、ダブルクリックで変えられます。クリックで置いたときは寸法は付きません。後から、点と線の距離や外側の円の直径の寸法を付けることもできます。</p>
+<figure id="fig-04_offset_circle"><a class="zoom" href="images/04_offset_circle.png"><img src="images/04_offset_circle.png" alt="円のオフセット。外側の円の直径に寸法を付けたところ。記号 ‖ がオフセットの拘束です。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-49</span> 円のオフセット。外側の円の直径に寸法を付けたところ。記号 <code>‖</code> がオフセットの拘束です。</figcaption></figure>
+<p>元の形の寸法が少ない（寸法の無い矩形など）ときに、オフセットの形へ寸法を足すと、間隔ではなく元の形が動きます。間隔を変えたいときは、元の形を先に寸法で決めるか、間隔の寸法を付けます。元かオフセットのどちらかを消すか、トリム・分割・延長・フィレット・面取りで形を変えると、オフセットの拘束は外れて普通の形になります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>スプラインを 1 本だけ選んだときは、離した点を通る新しいスプライン（近似の写し）になります。元には付いてこず、オフセット拘束も寸法も付きません。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の［オフセット拘束］と同じ考え方です。Inventor は右クリックで切り替えますが、EMRM-CAD は入力ウィンドウのチェックで切り替えます。</p></aside>
 
 <h3 id="modify-mirror">ミラー</h3>
 <ol class="steps">
   <li><p>ミラーする要素を選びます。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［ミラー］</span></span>をクリックし、ミラー線（線・中心線・スケッチの軸）をクリックします。</p></li>
 </ol>
-<figure id="fig-04_mirror_done"><a class="zoom" href="images/04_mirror_done.png"><img src="images/04_mirror_done.png" alt="縦の軸でミラーした三角形。対称の記号 ][ が付き、元を変えるとミラーも付いてきます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-46</span> 縦の軸でミラーした三角形。対称の記号 <code>][</code> が付き、元を変えるとミラーも付いてきます。</figcaption></figure>
+<p>スプライン・楕円・文字はミラーできません。選んでいるときは、理由が出て、選ぶ段に戻ります。その要素をもう一度クリックして外してから、続けます。これらはパターンにもできません。</p>
+<figure id="fig-04_mirror_done"><a class="zoom" href="images/04_mirror_done.png"><img src="images/04_mirror_done.png" alt="縦の軸でミラーした三角形。対称の記号 ][ が付き、元を変えるとミラーも付いてきます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-50</span> 縦の軸でミラーした三角形。対称の記号 <code>][</code> が付き、元を変えるとミラーも付いてきます。</figcaption></figure>
 
 <h3 id="modify-pattern">パターン</h3>
 <ol class="steps">
   <li><p>繰り返す要素を選びます。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［矩形状パターン］</span></span>か<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［円形状パターン］</span></span>をクリックします。</p></li>
   <li><p>矩形状パターンは、方向 1 の線をクリックします（省くと X 軸。方向 2 は Y 軸）。円形状パターンは、中心の点をクリックします（スケッチの点・端点・円の中心・原点）。</p></li>
-  <li><p>HUD の欄を入力します。プレビューが更新されます。<kbd>Enter</kbd> で確定します。</p></li>
+  <li><p>入力ウィンドウの欄を入力します。プレビューが更新されます。<kbd>Enter</kbd> で確定します。</p></li>
 </ol>
-<figure id="fig-04_pattern_rect_hud"><a class="zoom" href="images/04_pattern_rect_hud.png"><img src="images/04_pattern_rect_hud.png" alt="矩形状パターンの HUD。［個数 1］・［間隔 1］・［個数 2］・［間隔 2］と、向きを逆にする［方向 1 を反転］・［方向 2 を反転］があります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-47</span> 矩形状パターンの HUD。<span class="ui">［個数 1］</span>・<span class="ui">［間隔 1］</span>・<span class="ui">［個数 2］</span>・<span class="ui">［間隔 2］</span>と、向きを逆にする<span class="ui">［方向 1 を反転］</span>・<span class="ui">［方向 2 を反転］</span>があります。</figcaption></figure>
-<figure id="fig-04_pattern_circ_hud"><a class="zoom" href="images/04_pattern_circ_hud.png"><img src="images/04_pattern_circ_hud.png" alt="円形状パターンの HUD。［個数］・［角度］・［フィット］・［反転］があります。［フィット］にチェックを入れると、［角度］が全体の角度になり（360° なら個数で等分）、チェックを外すと、［角度］が 1 つごとの間隔になります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-48</span> 円形状パターンの HUD。<span class="ui">［個数］</span>・<span class="ui">［角度］</span>・<span class="ui">［フィット］</span>・<span class="ui">［反転］</span>があります。<span class="ui">［フィット］</span>にチェックを入れると、<span class="ui">［角度］</span>が全体の角度になり（360° なら個数で等分）、チェックを外すと、<span class="ui">［角度］</span>が 1 つごとの間隔になります。</figcaption></figure>
-<p>パターンでできた要素は、元の要素に付いてきます。元の寸法を変えるとパターンも変わります。パターンの要素は、ドラッグ・トリム・分割では変えられず、消すとパターンごと消えます。個数や間隔を変えるには、パターンの要素（または以前の版でできたオフセットの要素）を選んで<span class="ui">［パターンまたはオフセットを編集］</span>（右クリックのメニューにもあります）を押し、HUD で値を変えて <kbd>Enter</kbd> を押します。個数を変えると、要素が増減します。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>パターンの要素を抑制したり、関連付けを切ったりはできません。</p></aside>
+<figure id="fig-04_pattern_rect_hud"><a class="zoom" href="images/04_pattern_rect_hud.png"><img src="images/04_pattern_rect_hud.png" alt="矩形状パターンの入力ウィンドウ。［個数 1］・［間隔 1］・［個数 2］・［間隔 2］と、向きを逆にする［方向 1 を反転］・［方向 2 を反転］があります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-51</span> 矩形状パターンの入力ウィンドウ。<span class="ui">［個数 1］</span>・<span class="ui">［間隔 1］</span>・<span class="ui">［個数 2］</span>・<span class="ui">［間隔 2］</span>と、向きを逆にする<span class="ui">［方向 1 を反転］</span>・<span class="ui">［方向 2 を反転］</span>があります。</figcaption></figure>
+<figure id="fig-04_pattern_circ_hud"><a class="zoom" href="images/04_pattern_circ_hud.png"><img src="images/04_pattern_circ_hud.png" alt="円形状パターンの入力ウィンドウ。［個数］・［角度］・［フィット］・［反転］があります。［フィット］にチェックを入れると、［角度］が全体の角度になり（360° なら個数で等分）、チェックを外すと、［角度］が 1 つごとの間隔になります。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-52</span> 円形状パターンの入力ウィンドウ。<span class="ui">［個数］</span>・<span class="ui">［角度］</span>・<span class="ui">［フィット］</span>・<span class="ui">［反転］</span>があります。<span class="ui">［フィット］</span>にチェックを入れると、<span class="ui">［角度］</span>が全体の角度になり（360° なら個数で等分）、チェックを外すと、<span class="ui">［角度］</span>が 1 つごとの間隔になります。</figcaption></figure>
+<p>パターンでできた要素は、元の要素に付いてきます。元の寸法を変えるとパターンも変わります。パターンの要素は、ドラッグ・トリム・分割では変えられず、消すとパターンごと消えます。個数や間隔を変えるには、パターンの要素を選んで<span class="ui">［パターンまたはオフセットを編集］</span>（右クリックのメニューにもあります）を押し、入力ウィンドウで値を変えて <kbd>Enter</kbd> を押します。個数を変えると、要素が増減します。</p>
 
 <h3 id="modify-param">パラメータの寸法を緩めるときの確認</h3>
 <p>パラメータの式で決まっている寸法（<code>fx:</code> の付いた寸法）の値が、編集で変わってしまうことがあります。そのときは、確認のダイアログが出ます。</p>
-<figure id="fig-04_param_confirm"><a class="zoom" href="images/04_param_confirm.png"><img src="images/04_param_confirm.png" alt="パラメータ W で決まっている、原点からの水平距離を持つ長方形を移動したとき。寸法がパラメータに追従しなくなることを確認します。" width="460" height="300" loading="lazy"></a><figcaption><span class="figno">図 4-49</span> パラメータ <code>W</code> で決まっている、原点からの水平距離を持つ長方形を移動したとき。寸法がパラメータに追従しなくなることを確認します。</figcaption></figure>
+<figure id="fig-04_param_confirm"><a class="zoom" href="images/04_param_confirm.png"><img src="images/04_param_confirm.png" alt="パラメータ W で決まっている、原点からの水平距離を持つ長方形を移動したとき。寸法がパラメータに追従しなくなることを確認します。" width="460" height="300" loading="lazy"></a><figcaption><span class="figno">図 4-53</span> パラメータ <code>W</code> で決まっている、原点からの水平距離を持つ長方形を移動したとき。寸法がパラメータに追従しなくなることを確認します。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［取り消す］</span>: 編集をやめます。</p></li>
   <li><p><span class="ui">［数に置き換える］</span>: 該当の寸法を今の数値に置き換えて編集します。以後その寸法はパラメータに追従しません。</p></li>
@@ -628,30 +680,52 @@
 <h3 id="modify-projected">投影した辺は動かせない</h3>
 <p>モデルから投影した線（青緑）は固定です。移動・回転・尺度・ストレッチ・分割・等分割・トリム・延長・フィレット・面取りは使えません。コピー・ミラー・オフセットは使えます。</p>
 
-<h2 id="project"><span class="secno">4.8</span> ジオメトリの投影</h2>
+<h2 id="dxf"><span class="secno">4.8</span> DXF ファイルを使う</h2>
+<p>DXF は、2D の図面や切り抜きの形をやり取りする形式です。ほかの CAD で描いた輪郭を、スケッチに取り込めます。</p>
+<h3 id="dxf-import">DXF をスケッチに取り込む</h3>
+<ol class="steps">
+  <li><p>スケッチの中で、<span class="ui">［スケッチ］</span>タブ →<span class="ui">［挿入］</span>パネルの<span class="ui">［DXF を取り込み］</span>を押します。</p></li>
+  <li><p><span class="ui">［参照］</span>で DXF ファイルを選びます。画層の一覧とファイルの単位が出ます。</p>
+    <figure id="fig-04_dxf_dialog"><a class="zoom" href="images/04_dxf_dialog.png"><img src="images/04_dxf_dialog.png" alt="DXF を取り込む窓。ファイル・単位・尺度・取り込む画層を確かめます。" width="520" height="560" loading="lazy"></a><figcaption><span class="figno">図 4-54</span> DXF を取り込む窓。ファイル・単位・尺度・取り込む画層を確かめます。</figcaption></figure></li>
+  <li><p>必要なら<span class="ui">［単位］</span>・<span class="ui">［尺度］</span>・<span class="ui">［非表示の画層を含める］</span>・<span class="ui">［スケッチの原点を中心に置く］</span>を決めて、<span class="ui">［インポート］</span>を押します。<span class="ui">［スケッチの原点を中心に置く］</span>にチェックを入れなければ、DXF の原点がスケッチの原点に重なります。図形が見えないときは、<span class="ui">［全体表示］</span>をします。</p></li>
+  <li><p>スケッチに線が入ります。同じ所で終わる端は<span class="ui">［一致］</span>でつながるので、閉じた輪郭はそのまま押し出せます。<span class="ui">［元に戻す］</span>1 回でまとめて消せます。</p></li>
+</ol>
+<ul>
+  <li><p>DXF ファイルをスケッチの画面にドラッグして放しても、同じ窓が出ます。</p></li>
+  <li><p>取り込んだ形に付くのは、端どうしの一致だけです。寸法を変える前に、水平・垂直・正接・等しい半径を付けてください。付けないと、長方形の幅を変えたときに斜めの形になったり、角の丸みが変わったりします。</p></li>
+  <li><p>「取り込んだ線の端が 2 か所、ほかの線につながっていません。…」と出たら、橙の点がその端です。小さなすき間は<a href="#repair">スケッチの修復</a>でつなぎます。大きなすき間は、線を延ばすか描き足します。</p></li>
+</ul>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>DXF の座標は丸めて書かれていることが多いので、ファイルの桁数から分かる丸めの分（最大 0.008 mm）だけは、そろえてつなぎます。設計で空けたすき間はつなぎません。同じ線が 2 本重なっていてもつながります（重なりは修復で 1 本にできます）。単位がメートルやフィートで桁の少ないファイルは、丸めとすき間の区別が付かないのでつなぎません。元の CAD でミリメートルにするか桁を増やして書き出し直します。円弧が 200 本を超える図は、端の位置をそろえるだけで拘束は付けません。スプラインと楕円は短い線の並びになり、本数を知らせます。文字は取り込みません。</p></aside>
+<h3 id="dxf-export">スケッチを DXF に書き出す</h3>
+<p>ブラウザでスケッチの行を右クリックし、<span class="ui">［スケッチに名前を付けてエクスポート］</span>を選んで、ファイル名を決めます。スケッチの線が原寸（mm）で書き出されます。構築線・中心線・点は書き出しません。</p>
+<p>モデルを計算している間に書き出すと、計算が終わってから新しい形で書きます。投影元がなくなった線は最後の形のまま書き、本数を知らせます。</p>
+
+<h2 id="project"><span class="secno">4.9</span> ジオメトリの投影</h2>
 <p>投影は、パーツの面・エッジ・頂点を、スケッチの平面に写して、スケッチの線として使う機能です。投影した線は元に付いてきます。上流の寸法を変えると、投影も更新されます。</p>
 <h3 id="project-auto">面に置いたスケッチ</h3>
 <p>平らな面にスケッチを始めると、面の外周のエッジが自動で投影されます。</p>
-<figure id="fig-04_face_projected"><a class="zoom" href="images/04_face_projected.png"><img src="images/04_face_projected.png" alt="穴付きの板の上面にスケッチを始めたところ。外周の 4 辺・角のフィレットの円弧・4 つの穴の円が、青緑の線で入ります。開いた端点（橙の点）は出ず、完全定義です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-50</span> 穴付きの板の上面にスケッチを始めたところ。外周の 4 辺・角のフィレットの円弧・4 つの穴の円が、青緑の線で入ります。開いた端点（橙の点）は出ず、完全定義です。</figcaption></figure>
+<figure id="fig-04_face_projected"><a class="zoom" href="images/04_face_projected.png"><img src="images/04_face_projected.png" alt="穴付きの板の上面にスケッチを始めたところ。外周の 4 辺・角のフィレットの円弧・4 つの穴の円が、青緑の線で入ります。開いた端点（橙の点）は出ず、完全定義です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-55</span> 穴付きの板の上面にスケッチを始めたところ。外周の 4 辺・角のフィレットの円弧・4 つの穴の円が、青緑の線で入ります。開いた端点（橙の点）は出ず、完全定義です。</figcaption></figure>
 <p>フィレットで丸めた角の円弧や、穴の円も、そのまま投影されます。投影した線は、スケッチの形を決める基準になります。線の端点につなげて、図形を描けます。</p>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>面に置いたスケッチの自動の投影は、Inventor の既定と同じです。投影した線が固定になり、元に付いてくる点も同じです。</p></aside>
 
 <h3 id="project-tool">投影のツール</h3>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［投影］</span>の▼ → <span class="ui">［ジオメトリを投影］</span></span>をクリックします（<kbd>P</kbd>）。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［ジオメトリを投影］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックします（<kbd>P</kbd>）。</p></li>
   <li><p>3D ビューで、面・エッジ・頂点をクリックします。面をクリックすると、面の外周（フィレットの円弧を含む）と穴のエッジが全部入ります（すでに入っているエッジは入れ直しません）。続けて何度でも選べます。</p>
-    <figure id="fig-04_project_one_edge"><a class="zoom" href="images/04_project_one_edge.png"><img src="images/04_project_one_edge.png" alt="板の上面の右のエッジを 1 本クリックして投影したところ。" width="700" height="520" loading="lazy"></a><figcaption><span class="figno">図 4-51</span> 板の上面の右のエッジを 1 本クリックして投影したところ。</figcaption></figure></li>
+    <figure id="fig-04_project_one_edge"><a class="zoom" href="images/04_project_one_edge.png"><img src="images/04_project_one_edge.png" alt="板の上面の右のエッジを 1 本クリックして投影したところ。" width="700" height="520" loading="lazy"></a><figcaption><span class="figno">図 4-56</span> 板の上面の右のエッジを 1 本クリックして投影したところ。</figcaption></figure></li>
   <li><p><kbd>Esc</kbd> でツールを終えます。</p></li>
 </ol>
 <p><span class="ui">［切断エッジを投影］</span>は、スケッチの平面がボディを切る所の断面の線（ボディと平面の交線）を、選択なしですぐ投影します。作業平面にスケッチを置いて、その高さの断面を使うときに便利です。</p>
-<figure id="fig-04_cut_edges"><a class="zoom" href="images/04_cut_edges.png"><img src="images/04_cut_edges.png" alt="高さ 10 の作業平面に置いたスケッチへ［切断エッジを投影］した断面の長方形。背景の薄い橙の面が作業平面です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-52</span> 高さ 10 の作業平面に置いたスケッチへ<span class="ui">［切断エッジを投影］</span>した断面の長方形。背景の薄い橙の面が作業平面です。</figcaption></figure>
+<figure id="fig-04_cut_edges"><a class="zoom" href="images/04_cut_edges.png"><img src="images/04_cut_edges.png" alt="高さ 10 の作業平面に置いたスケッチへ［切断エッジを投影］した断面の長方形。背景の薄い橙の面が作業平面です。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-57</span> 高さ 10 の作業平面に置いたスケッチへ<span class="ui">［切断エッジを投影］</span>した断面の長方形。背景の薄い橙の面が作業平面です。</figcaption></figure>
 <p>投影した線を隠すには、<span class="ui">［投影ジオメトリを表示］</span>を切ります。線は消えず、見えなくなるだけです。</p>
+
+<p>スケッチの中でビューを回すには、<kbd>F4</kbd> を押しながら左ドラッグします（Inventor 風のマウス操作の場合）。スケッチの面に正対する表示に戻すには、<span class="ui">［ビュー面］</span>（<kbd>Ctrl</kbd>+<kbd>8</kbd>）を押します。何も選んでいなくても戻ります。</p>
 
 <h3 id="project-slice">断面の線を選んで投影する（スライス表示）</h3>
 <p>スケッチの平面がボディの中を通るとき（作業平面に置いたスケッチなど）、<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［形式］</span>パネル → <span class="ui">［スライス表示］</span></span>（<kbd>F7</kbd>）を入れると、スケッチの平面より手前（スケッチの法線の側）のモデルが取り去られ、平面でのボディの断面が、塗りつぶしとハッチングで見えます。ボディは半透明でなく、ふつうの色で表示されます。スケッチの背景の右クリックのメニューにもあります。</p>
 <ol class="steps">
   <li><p><span class="ui">［形式］</span>パネルの<span class="ui">［スライス表示］</span>をクリックします（もう一度クリックすると切れます）。</p></li>
-  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［投影］</span>の▼ → <span class="ui">［ジオメトリを投影］</span></span>をクリックし、断面の線（断面の塗りつぶしの縁）にカーソルを合わせます。線が橙の太線で強調されます。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［ジオメトリを投影］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックし、断面の線（断面の塗りつぶしの縁）にカーソルを合わせます。線が橙の太線で強調されます。</p></li>
   <li><p>クリックすると、その線 1 本だけが投影されます。<span class="ui">［切断エッジを投影］</span>と同じ、ボディと平面の交線で、上流の寸法を変えると付いてきます。投影した線は投影の色（青緑）で断面の上に表示されます。スライス表示の断面は塗りとハッチングだけで縁の線を描かないので、断面の縁に見える線は投影した線です。<span class="ui">［投影ジオメトリを表示］</span>が切れているときに投影すると、投影した線が見えるように自動で入ります（ステータスバーに知らせます）。すでに入っている線は強調されず、入れ直しません。</p></li>
   <li><p><kbd>Esc</kbd> でツールを終えます。</p></li>
 </ol>
@@ -661,7 +735,7 @@
 
 <h3 id="project-lost">投影元がなくなったとき</h3>
 <p>投影元の面やエッジがなくなると（元のフィーチャの抑制・削除など）、投影した線は<strong>茶色の破線</strong>になります。茶色の線は、最後に有効だった位置のまま残り、付いていた拘束は外して、ほかの要素で解きます。</p>
-<figure id="fig-04_lost_brown"><a class="zoom" href="images/04_lost_brown.png"><img src="images/04_lost_brown.png" alt="上面の手前のフィレットを抑制したため、フィレットとの境の投影元がなくなり、茶色の破線になった投影の線。両側の線の下の端は、茶色の線から離れて、橙の点（開いた端点）になります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-53</span> 上面の手前のフィレットを抑制したため、フィレットとの境の投影元がなくなり、茶色の破線になった投影の線。両側の線の下の端は、茶色の線から離れて、橙の点（開いた端点）になります。</figcaption></figure>
+<figure id="fig-04_lost_brown"><a class="zoom" href="images/04_lost_brown.png"><img src="images/04_lost_brown.png" alt="上面の手前のフィレットを抑制したため、フィレットとの境の投影元がなくなり、茶色の破線になった投影の線。両側の線の下の端は、茶色の線から離れて、橙の点（開いた端点）になります。" width="640" height="440" loading="lazy"></a><figcaption><span class="figno">図 4-58</span> 上面の手前のフィレットを抑制したため、フィレットとの境の投影元がなくなり、茶色の破線になった投影の線。両側の線の下の端は、茶色の線から離れて、橙の点（開いた端点）になります。</figcaption></figure>
 <p>投影元が戻れば（抑制を解くなど）、自動で直ります。別の元に付け直すこともできます。</p>
 <ol class="steps">
   <li><p>茶色の線をクリックして選びます。</p></li>
@@ -669,28 +743,28 @@
   <li><p>新しい元になるエッジか面を、3D ビューでクリックします。</p></li>
 </ol>
 <p>線はそのままで、付いていた拘束も変わりません。付け替えは 1 回の変更として履歴に入ります。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>投影元の種類が変わる（円が楕円になるなど）と、黙って別の種類にはならず、宙に浮いた線になります。名前の曖昧さによる候補の提示はありません。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>投影元の形の種類が変わる（円が楕円になるなど）と、線は宙に浮いた線（茶色の破線）になります。付け直し先の候補は示されません。</p></aside>
 
-<h2 id="redefine"><span class="secno">4.9</span> スケッチ平面の再定義</h2>
+<h2 id="redefine"><span class="secno">4.10</span> スケッチ平面の再定義</h2>
 <p>描いたスケッチの置き場所（平面や面）を、別の平面や面に付け替えます。スケッチの要素と拘束はそのままで、後ろのフィーチャが再計算されます。</p>
 <ol class="steps">
   <li><p>ブラウザでスケッチをクリックして選びます。</p></li>
   <li><p>リボンの<span class="ui">［3D モデル］</span>タブ →<span class="ui">［スケッチ］</span>パネルの ▼ →<span class="ui">［スケッチ平面を再定義］</span>をクリックします（スケッチの右クリックでも選べます）。</p></li>
   <li><p>プロパティ パネルの<span class="ui">［平面］</span>に、新しい平面を選びます（ブラウザの作業平面や、ビューの面をクリック）。</p>
-    <figure id="fig-04_redefine_form"><a class="zoom" href="images/04_redefine_form.png"><img src="images/04_redefine_form.png" alt="リブのスケッチの平面を、上の平面に付け替えるところ。" width="361" height="498" loading="lazy"></a><figcaption><span class="figno">図 4-54</span> リブのスケッチの平面を、<code>上の平面</code>に付け替えるところ。</figcaption></figure></li>
+    <figure id="fig-04_redefine_form"><a class="zoom" href="images/04_redefine_form.png"><img src="images/04_redefine_form.png" alt="リブのスケッチの平面を、上の平面に付け替えるところ。" width="361" height="498" loading="lazy"></a><figcaption><span class="figno">図 4-59</span> リブのスケッチの平面を、<code>上の平面</code>に付け替えるところ。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>で確定します。</p></li>
 </ol>
 <p>投影した線は、新しい平面に投影し直されます。元に戻すで、元の平面と形に戻ります。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>そのスケッチより後ろにできた面や平面は選べません（循環になるため）。</p></aside>
 
-<h2 id="copy"><span class="secno">4.10</span> コピーと貼り付け</h2>
-<p>スケッチの要素を、別のスケッチ・別のドキュメントにコピーできます。</p>
+<h2 id="copy"><span class="secno">4.11</span> コピーと貼り付け</h2>
+<p>スケッチの要素を、別のスケッチ・別のドキュメントにコピーできます。<span class="ui">［コピー］</span>・<span class="ui">［切り取り］</span>・<span class="ui">［貼り付け］</span>は、<span class="ui">［修正］</span>パネルの▼（パネル名の横の三角）の中か、キーで使います。要素の右クリックのメニューにも<span class="ui">［コピー］</span>・<span class="ui">［切り取り］</span>があります。パネルに見えている<span class="ui">［コピー］</span>は、基点を指定して写す<a href="#modify-move">別のコマンド</a>です。</p>
 <ol class="steps">
   <li><p>コピーする要素を選びます（窓選択が便利です）。</p>
-    <figure id="fig-04_copy_source"><a class="zoom" href="images/04_copy_source.png"><img src="images/04_copy_source.png" alt="長方形と円を窓選択したところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-55</span> 長方形と円を窓選択したところ。</figcaption></figure></li>
-  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［コピー］</span></span>（<kbd>Ctrl</kbd>+<kbd>C</kbd>）で写し、切り取りなら<span class="ui">［切り取り］</span>（<kbd>Ctrl</kbd>+<kbd>X</kbd>）を使います。</p></li>
-  <li><p>貼り付け先のスケッチ（別のスケッチ、別のドキュメントでも可）を開き、<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［貼り付け］</span></span>（<kbd>Ctrl</kbd>+<kbd>V</kbd>）を押します。</p>
-    <figure id="fig-04_paste_result"><a class="zoom" href="images/04_paste_result.png"><img src="images/04_paste_result.png" alt="XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-56</span> XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。</figcaption></figure></li>
+    <figure id="fig-04_copy_source"><a class="zoom" href="images/04_copy_source.png"><img src="images/04_copy_source.png" alt="長方形と円を窓選択したところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-60</span> 長方形と円を窓選択したところ。</figcaption></figure></li>
+  <li><p><span class="ui">［コピー］</span>は <kbd>Ctrl</kbd>+<kbd>C</kbd>、<span class="ui">［切り取り］</span>は <kbd>Ctrl</kbd>+<kbd>X</kbd> を押します。</p></li>
+  <li><p>貼り付け先のスケッチ（別のドキュメントでも可）を開き、<kbd>Ctrl</kbd>+<kbd>V</kbd>（<span class="ui">［貼り付け］</span>）を押します。</p>
+    <figure id="fig-04_paste_result"><a class="zoom" href="images/04_paste_result.png"><img src="images/04_paste_result.png" alt="XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-61</span> XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。</figcaption></figure></li>
 </ol>
 <ul>
   <li><p>貼り付けた図形は、少しずらした位置に置かれます。貼り付けは 1 回の変更です。</p></li>
@@ -699,21 +773,21 @@
   <li><p>他のアプリでコピーした文字を貼ろうとしても、何も起きず、知らせが出ます。</p></li>
 </ul>
 
-<h2 id="repair"><span class="secno">4.11</span> スケッチの修復</h2>
+<h2 id="repair"><span class="secno">4.12</span> スケッチの修復</h2>
 <p>手で描いた線の端点がわずかにずれていると、領域が閉じません。<span class="ui">［スケッチを修復］</span>は、次の問題を直します。</p>
 <ul>
   <li><p>長さ 0 の線や半径 0 の円などの<strong>縮退した要素</strong>を消します。</p></li>
   <li><p>同じ位置の重なった線を 1 本だけ残します（<strong>重複</strong>）。</p></li>
-  <li><p>近くにあるのにつながっていない端点を、一致の拘束で<strong>つなぎます</strong>。近さの許容は、スケッチの大きさの 1000 分の 1（0.0001〜1 mm）です。</p></li>
+  <li><p>近くにあるのにつながっていない端点を、近いものから順に、一致の拘束で<strong>つなぎます</strong>。近さの許容は、スケッチの大きさの 1000 分の 1（0.0001〜1 mm）です。もう閉じている角どうしはつなぎません。小さい穴や細い溝は、許容より小さくても形が変わりません。</p></li>
 </ul>
 <ol class="steps">
   <li><p>リボンの<span class="ui">［スケッチ］</span>タブ →<span class="ui">［修正］</span>パネルの ▼ →<span class="ui">［スケッチを修復］</span>をクリックします。</p></li>
 </ol>
-<figure id="fig-04_repair_before"><a class="zoom" href="images/04_repair_before.png"><img src="images/04_repair_before.png" alt="修復の前。左上の角に 0.03 mm の隙間があり、橙の点（開いた端点）が出ています。底辺には同じ線が 2 本重なっています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-57</span> 修復の前。左上の角に 0.03 mm の隙間があり、橙の点（開いた端点）が出ています。底辺には同じ線が 2 本重なっています。</figcaption></figure>
-<figure id="fig-04_repair_after"><a class="zoom" href="images/04_repair_after.png"><img src="images/04_repair_after.png" alt="修復のあと。重なりが消え、隙間がつながって、領域ができました。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-58</span> 修復のあと。重なりが消え、隙間がつながって、領域ができました。</figcaption></figure>
-<p>許容より離れた端点はつなぎません。<span class="ui">［スケッチの診断］</span>の<span class="ui">［スケッチを検査］</span>で、直ったかどうかを確かめられます。</p>
+<figure id="fig-04_repair_before"><a class="zoom" href="images/04_repair_before.png"><img src="images/04_repair_before.png" alt="修復の前。左上の角に 0.03 mm の隙間があり、橙の点（開いた端点）が出ています。底辺には同じ線が 2 本重なっています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-62</span> 修復の前。左上の角に 0.03 mm の隙間があり、橙の点（開いた端点）が出ています。底辺には同じ線が 2 本重なっています。</figcaption></figure>
+<figure id="fig-04_repair_after"><a class="zoom" href="images/04_repair_after.png"><img src="images/04_repair_after.png" alt="修復のあと。重なりが消え、隙間がつながって、領域ができました。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-63</span> 修復のあと。重なりが消え、隙間がつながって、領域ができました。</figcaption></figure>
+<p>許容より離れた端点はつなぎません。線の端が、ほかの線の途中の手前で止まっているすき間も、修復ではつながりません。<span class="ui">［延長］</span>で相手の線まで延ばします。<span class="ui">［スケッチの診断］</span>の<span class="ui">［スケッチを検査］</span>で、直ったかどうかを確かめられます。</p>
 
-<h2 id="construction"><span class="secno">4.12</span> 構築線と中心線</h2>
+<h2 id="construction"><span class="secno">4.13</span> 構築線と中心線</h2>
 <p>構築線は、形を作る手助けになる線です。実線にならず、閉じた領域にも使われません。</p>
 <div class="table-wrap"><table>
   <caption>補助の線</caption>
@@ -723,29 +797,33 @@
     <tr><th scope="row">中心線（一点鎖線）</th><td><span class="ui">［中心線］</span>で描く</td><td>回転の軸、ミラーの線、対称の基準</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-04_construction"><a class="zoom" href="images/04_construction.png"><img src="images/04_construction.png" alt="長方形、縦の中心線（一点鎖線）、対角の構築線（破線）、円。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-59</span> 長方形、縦の中心線（一点鎖線）、対角の構築線（破線）、円。</figcaption></figure>
+<figure id="fig-04_construction"><a class="zoom" href="images/04_construction.png"><img src="images/04_construction.png" alt="長方形、縦の中心線（一点鎖線）、対角の構築線（破線）、円。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-64</span> 長方形、縦の中心線（一点鎖線）、対角の構築線（破線）、円。</figcaption></figure>
 <p><span class="ui">［構築線を表示］</span>を切ると、構築線と中心線を隠せます（消しません）。</p>
 
-<h2 id="profile"><span class="secno">4.13</span> 閉じた領域（プロファイル）</h2>
-<p>曲線が閉じた輪郭をつくると、淡い青の網掛けの<strong>領域</strong>になります。領域は押し出し・回転などの<span class="ui">［プロファイル］</span>として使えます。</p>
-<figure id="fig-04_regions"><a class="zoom" href="images/04_regions.png"><img src="images/04_regions.png" alt="外側の長方形、中の円、縦の線で、3 つの領域ができています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-60</span> 外側の長方形、中の円、縦の線で、3 つの領域ができています。</figcaption></figure>
+<h2 id="profile"><span class="secno">4.14</span> 閉じた領域（プロファイル）</h2>
+<p>曲線が閉じた輪郭（線で囲まれた形）をつくると、淡い青の網掛けの<strong>領域</strong>になります。領域は押し出し・回転などの<span class="ui">［プロファイル］</span>として使えます。</p>
+<figure id="fig-04_regions"><a class="zoom" href="images/04_regions.png"><img src="images/04_regions.png" alt="外側の長方形、中の円、縦の線で、3 つの領域ができています。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-65</span> 外側の長方形、中の円、縦の線で、3 つの領域ができています。</figcaption></figure>
 <ul>
-  <li><p>輪郭が交わる所で、領域が分かれます。内側の閉じた輪郭は、外側の領域の穴になります。</p></li>
-  <li><p>開いた線は領域になりません。端の橙の点で見つけられます。</p></li>
+  <li><p>輪郭が交わる所と、線の端がほかの曲線の上で止まる所で、領域が分かれます。円・円弧・楕円・スプラインのどれでも同じで、曲線に接する線でもかまいません（例: 楕円と円を 2 本の接線で結ぶと、間が領域になります）。内側の閉じた輪郭は、外側の領域の穴になります。</p></li>
+  <li><p>開いた線は領域になりません。端の橙の点で見つけられます。曲線の近くで止まった端も、少しでも離れていれば橙の点が出ます。<span class="ui">［点を要素上に］</span>の拘束で曲線に載せると閉じます。</p></li>
   <li><p>同じ線を重ねて描くと、<span class="ui">［重なった曲線］</span>の警告が出ます。領域は 1 つにまとまります。</p></li>
   <li><p>文字の輪郭、投影した面の外周も領域になります。構築線と中心線は領域に使われません。</p></li>
 </ul>
-<p>押し出しを始めると、領域が 1 つだけのスケッチは<span class="ui">［プロファイル］</span>に自動で入ります。領域が複数あるときは、使う領域をビューでクリックします。<span class="ui">［全部の領域］</span>で全部を選び、<span class="ui">［外す］</span>で外します。</p>
+<p>押し出しを始めると、領域が 1 つだけのスケッチは<span class="ui">［プロファイル］</span>に自動で入ります。領域が複数あるときは、使う領域をビューでクリックします。<span class="ui">［全部の領域］</span>で全部を選び、<span class="ui">［外す］</span>で外します。文字の穴（<code>0</code> や <code>回</code> の中）のうち、文字の線だけで囲まれたものは、全部の領域に入りません。穴も使うときは、ビューで穴をクリックします。枠や円の中に置いた文字では、枠の中の全部が入ります。</p>
+<p>スケッチの寸法を変えたり、図形を動かしたりしても、選んだ領域はそのままです。たとえば、円を縦の線で分けた左半分を選んでいれば、円を動かしても左半分のままです。文字を丸ごと選んだときは、文字を動かしても大きさを変えても、字の形のままです。板を斜めの線で切った片も、線が板の角を越えて角の数が変わっても、線の同じ側の片のままです。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>選んだ領域を分ける線を後から足すと、領域が 2 つになり、どちらを使うかを決められません。このときは片方の領域を使い、ブラウザのフィーチャの行に印を付けて知らせます。形を確かめ、違っていれば<span class="ui">［プロファイル］</span>を選び直します。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>領域を分けていた線が形の外へ出て、隣の領域と 1 つになったときも、フィーチャの行に印が付きます。寸法を元の値に戻せば、選んだ領域に戻ります。戻しても印が残っているときは、領域が合っているかを確かめます。<span class="ui">［プロファイル］</span>を選び直すと、印が消えます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>選んだはずの領域より広く、中の領域の全部に色が付くときは、フィーチャを編集します。色の付いた領域を 1 回クリックして外してから、使う領域をクリックします。楕円やスプラインの上、円の接点で線が止まるスケッチの、古いファイルで起こります。</p></aside>
 <div class="figrow">
-  <figure id="fig-04_extrude_profile_form"><a class="zoom" href="images/04_extrude_profile_form.png"><img src="images/04_extrude_profile_form.png" alt="押し出しのパネル。［プロファイル］の欄に、選んだ領域が入ります。［全部の領域］と［外す］のボタンがあります。" width="360" height="364" loading="lazy"></a><figcaption><span class="figno">図 4-61</span> 押し出しのパネル。<span class="ui">［プロファイル］</span>の欄に、選んだ領域が入ります。<span class="ui">［全部の領域］</span>と<span class="ui">［外す］</span>のボタンがあります。</figcaption></figure>
-  <figure id="fig-04_extrude_profile"><a class="zoom" href="images/04_extrude_profile.png"><img src="images/04_extrude_profile.png" alt="ビューで穴のある領域をクリックして、緑で選ばれています（右の領域と円の領域は未選択）。" width="460" height="313" loading="lazy"></a><figcaption><span class="figno">図 4-62</span> ビューで穴のある領域をクリックして、緑で選ばれています（右の領域と円の領域は未選択）。</figcaption></figure>
+  <figure id="fig-04_extrude_profile_form"><a class="zoom" href="images/04_extrude_profile_form.png"><img src="images/04_extrude_profile_form.png" alt="押し出しのパネル。［プロファイル］の欄に、選んだ領域が入ります。［全部の領域］と［外す］のボタンがあります。" width="360" height="364" loading="lazy"></a><figcaption><span class="figno">図 4-66</span> 押し出しのパネル。<span class="ui">［プロファイル］</span>の欄に、選んだ領域が入ります。<span class="ui">［全部の領域］</span>と<span class="ui">［外す］</span>のボタンがあります。</figcaption></figure>
+  <figure id="fig-04_extrude_profile"><a class="zoom" href="images/04_extrude_profile.png"><img src="images/04_extrude_profile.png" alt="ビューで穴のある領域をクリックして、緑で選ばれています（右の領域と円の領域は未選択）。" width="460" height="313" loading="lazy"></a><figcaption><span class="figno">図 4-67</span> ビューで穴のある領域をクリックして、緑で選ばれています（右の領域と円の領域は未選択）。</figcaption></figure>
 </div>
 <p>1 つのスケッチの領域を、複数のフィーチャで使えます。使われたスケッチは、ブラウザで既定は非表示です。押し出しの詳しい使い方は<a href="06_features_basic.html">第 6 章</a>にあります。</p>
 <p>領域の面積・図心・断面二次モーメントは、<span class="path">リボンの<span class="ui">［検査］</span>タブ → <span class="ui">［計測］</span>パネル → <span class="ui">［領域のプロパティ］</span></span>で調べます。</p>
-<figure id="fig-04_region_props"><a class="zoom" href="images/04_region_props.png"><img src="images/04_region_props.png" alt="領域のプロパティ。チェックを付けた領域をまとめた面積・周長・図心位置・慣性が出ます。チェックを付け替えたら［計算］を押します。" width="278" height="578" loading="lazy"></a><figcaption><span class="figno">図 4-63</span> 領域のプロパティ。チェックを付けた領域をまとめた面積・周長・図心位置・慣性が出ます。チェックを付け替えたら<span class="ui">［計算］</span>を押します。</figcaption></figure>
+<figure id="fig-04_region_props"><a class="zoom" href="images/04_region_props.png"><img src="images/04_region_props.png" alt="領域のプロパティ。チェックを付けた領域をまとめた面積・周長・図心位置・慣性が出ます。チェックを付け替えたら［計算］を押します。" width="278" height="578" loading="lazy"></a><figcaption><span class="figno">図 4-68</span> 領域のプロパティ。チェックを付けた領域をまとめた面積・周長・図心位置・慣性が出ます。チェックを付け替えたら<span class="ui">［計算］</span>を押します。</figcaption></figure>
 <p>このダイアログは開いたまま、ビューやブラウザを操作できます。スケッチの形を変えても、開いている領域の一覧は自動では変わりません。変えたときは、開き直します。</p>
 
-<h2 id="settings"><span class="secno">4.14</span> スケッチの設定</h2>
+<h2 id="settings"><span class="secno">4.15</span> スケッチの設定</h2>
 <p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>の<span class="ui">［スケッチ］</span>ページで、スケッチの動きを決めます。</p>
 <div class="table-wrap"><table>
   <caption>［スケッチ］ページの設定</caption>
@@ -760,9 +838,19 @@
     <tr><th scope="row"><span class="ui">［寸法の表示方法］</span></th><td>値・名前・式</td></tr>
   </tbody>
 </table></div>
-<p>ほかに、ドラッグで形を解く方法の細かい設定（<span class="ui">［その場で解くスケッチの成分の最大］</span>など）があります。通常は変えません。</p>
+<p>大きなスケッチをドラッグするときの速さの設定もあります。通常は変えません。</p>
 
-<h2 id="try"><span class="secno">4.15</span> この機能を試す</h2>
+<h2 id="limits"><span class="secno">4.16</span> できないこと・限界</h2>
+<ul>
+  <li><p>双曲線・放物線は描けません。スプラインの接線や曲率の編集、制御点の追加・削除はできません。</p></li>
+  <li><p>フィレットと面取りは、線と線の角だけです（円弧が絡む角には使えません）。</p></li>
+  <li><p>移動・コピーに座標の数値入力はありません。ストレッチは、窓で囲んだ端点だけを動かす操作に対応していません。</p></li>
+  <li><p>トリム・延長では、境界にする曲線を選べません（一番近い交点までです）。楕円・楕円弧・スプライン・文字は、トリム・延長・分割ができません。</p></li>
+  <li><p>円弧の半径が 0 以下になるオフセットや、内側へ輪郭が裏返るオフセットはできません。</p></li>
+  <li><p>パターンの要素を抑制したり、関連付けを切ったりはできません。</p></li>
+</ul>
+
+<h2 id="try"><span class="secno">4.17</span> この機能を試す</h2>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/sketch_projection.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
   <p>ブラウザの<code>板のスケッチ</code>をダブルクリックして、幅の寸法（100）をダブルクリックし、<code>120</code> に変えます。<span class="ui">［2D スケッチを終了］</span>を押すと、板が広がり、<code>上面のスケッチ</code>の投影した線（青緑）とスプラインの両端が付いてきます。</p>
   <p><code>上面のスケッチ</code>をダブルクリックして、楕円の長軸の寸法やスプラインの通過点の寸法を変えます。投影した線は動かせません。右の<span class="ui">［拘束マネージャ］</span>で、拘束を絞り込んで無効にしてみます。</p>
@@ -783,8 +871,8 @@
 </aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="03_first_part.html"><span class="dir">前の章</span>第 3 章 はじめての部品</a><a class="next" rel="next" href="05_work_features.html"><span class="dir">次の章</span>第 5 章 作業フィーチャ</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="start_assembly.html"><span class="dir">前のページ</span>はじめてのアセンブリ</a><a class="next" rel="next" href="05_work_features.html"><span class="dir">次の章</span>第 5 章 作業フィーチャ</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

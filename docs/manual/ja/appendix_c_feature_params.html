@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -113,16 +116,16 @@
 <li><a href="#feature-lib-ball_bearing"><span class="secno">C.51</span> 深溝玉軸受</a></li>
 </ol>
 </nav>
-<p>フィーチャの型ごとに、プロパティのパネル（フォーム）の欄を一覧にしたものです。アプリのスキーマから自動で作るので、欄の表示名・既定値・説明は画面と同じです。押し出し・回転・ロフト・スイープ・コイルのフォームには、「入力ジオメトリ」「動作」「出力」「その他」の見出しがあります。「その他」は初めは畳まれています。</p>
-<p>欄の種類は、数値の欄（長さ・角度・数値・整数）は式やパラメータの名前（第 10 章）も入力できます。「選択」は選択肢から選び、「選択」を意味する名前（面・エッジ・スケッチなど）は、ビューかブラウザでクリックして入れます。欄は、ほかの欄の値によって隠れたり灰色になったりするものがあります。</p>
+<p>フィーチャの種類ごとに、プロパティ パネルの欄を一覧にしたものです。欄の表示名・既定値・説明は、画面に出るものと同じです。押し出し・回転・ロフト・スイープ・コイルのフォームには、「入力ジオメトリ」「動作」「出力」「その他」の見出しがあります。「その他」は初めは畳まれています。</p>
+<p>数値の欄（長さ・角度・数値・整数）には、式やパラメータの名前も入力できます（<a href="10_parameters.html#expression">式の書き方</a>）。種類が「選択: …」の欄は、一覧から選びます。種類が面・エッジ・スケッチなどの欄は、ビューかブラウザでクリックして入れます。欄は、ほかの欄の値によって隠れたり灰色になったりするものがあります。</p>
 <h2 id="feature-asm-mate-angle"><span class="secno">C.1</span> 角度</h2>
-<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="cid"><code>asm.mate.angle</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="guide">詳しく: <a href="19_assembly.html#constrain">19.5 拘束で位置を決める</a>・<a href="19_assembly.html#diagnose">19.14 拘束の診断</a></span><span class="cid"><code>asm.mate.angle</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">参照ベクトル（省略可）<span class="cid"><code>reference</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">参照ベクトル（省略可）<span class="cid"><code>reference</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">解<span class="cid"><code>solution</code></span></th><td>選択: 直接参照ベクトル・有向角・非有向角</td><td>直接参照ベクトル</td><td></td></tr>
 <tr><th scope="row">従動<span class="cid"><code>driven</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">角度<span class="cid"><code>angle</code></span></th><td>角度</td><td>0°</td><td></td></tr>
@@ -135,12 +138,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-mate-coincident"><span class="secno">C.2</span> メイト</h2>
-<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="cid"><code>asm.mate.coincident</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="guide">詳しく: <a href="19_assembly.html#constrain">19.5 拘束で位置を決める</a>・<a href="19_assembly.html#diagnose">19.14 拘束の診断</a></span><span class="cid"><code>asm.mate.coincident</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">解<span class="cid"><code>solution</code></span></th><td>選択: 今の姿勢に近い解・メイト・フラッシュ</td><td>今の姿勢に近い解</td><td></td></tr>
 <tr><th scope="row">従動<span class="cid"><code>driven</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">オフセット<span class="cid"><code>offset</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
@@ -153,12 +156,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-mate-insert"><span class="secno">C.3</span> 挿入</h2>
-<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="cid"><code>asm.mate.insert</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="guide">詳しく: <a href="19_assembly.html#constrain">19.5 拘束で位置を決める</a>・<a href="19_assembly.html#diagnose">19.14 拘束の診断</a></span><span class="cid"><code>asm.mate.insert</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">解<span class="cid"><code>solution</code></span></th><td>選択: 今の姿勢に近い解・反対・位置揃え</td><td>今の姿勢に近い解</td><td></td></tr>
 <tr><th scope="row">従動<span class="cid"><code>driven</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">オフセット<span class="cid"><code>offset</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
@@ -171,24 +174,24 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-mate-tangent"><span class="secno">C.4</span> 正接</h2>
-<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="cid"><code>asm.mate.tangent</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → 拘束。<span class="guide">詳しく: <a href="19_assembly.html#constrain">19.5 拘束で位置を決める</a>・<a href="19_assembly.html#diagnose">19.14 拘束の診断</a></span><span class="cid"><code>asm.mate.tangent</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 1（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">選択 2（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">解<span class="cid"><code>solution</code></span></th><td>選択: 外側・内側</td><td>外側</td><td></td></tr>
 <tr><th scope="row">オフセット<span class="cid"><code>offset</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">受け入れた矛盾<span class="cid"><code>accepted</code></span></th><td>チェック</td><td>オフ</td><td>［拘束を受け入れ］で付く印です。拘束が矛盾している間、この拘束は解に使いません</td></tr>
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-ball"><span class="secno">C.5</span> 玉</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.ball</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.ball</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -202,12 +205,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-cylindrical"><span class="secno">C.6</span> 円柱状</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.cylindrical</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.cylindrical</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -234,12 +237,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-planar"><span class="secno">C.7</span> 平面</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.planar</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.planar</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -254,12 +257,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-revolute"><span class="secno">C.8</span> 回転</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.revolute</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.revolute</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -280,12 +283,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-rigid"><span class="secno">C.9</span> リジッド</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.rigid</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.rigid</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -299,12 +302,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-joint-slider"><span class="secno">C.10</span> スライダ</h2>
-<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="cid"><code>asm.joint.slider</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → ジョイント。<span class="guide">詳しく: <a href="19_assembly.html#joint">19.13 ジョイントで動きを決める</a></span><span class="cid"><code>asm.joint.slider</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">1 番目の原点（必須）<span class="cid"><code>first</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">2 番目の原点（必須）<span class="cid"><code>second</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">接続を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">ギャップ<span class="cid"><code>gap</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
 <tr><th scope="row">現在の位置のまま<span class="cid"><code>as_built</code></span></th><td>チェック</td><td>オフ</td><td>コンポーネントを動かさず、今の位置からジョイントを始めます</td></tr>
@@ -324,11 +327,11 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-connector"><span class="secno">C.11</span> コネクタ</h2>
-<p class="where">作成: アセンブリ → 関係 → コネクタ。<span class="cid"><code>asm.connector</code></span></p>
+<p class="where">作成: アセンブリ → 関係 → コネクタ。<span class="guide">詳しく: <a href="19_assembly.html#connector">19.12 コネクタ</a></span><span class="cid"><code>asm.connector</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">原点（必須）<span class="cid"><code>ref</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">原点（必須）<span class="cid"><code>ref</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">Z を反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">Z 軸まわりの回転<span class="cid"><code>rotation</code></span></th><td>選択: 0°・90°・180°・270°</td><td>0°</td><td></td></tr>
 <tr><th scope="row">X のオフセット<span class="cid"><code>offset_x</code></span></th><td>長さ</td><td>0 mm</td><td></td></tr>
@@ -337,12 +340,12 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-pattern-circular"><span class="secno">C.12</span> 円形状コンポーネント パターン</h2>
-<p class="where">作成: アセンブリ → パターン → パターン。<span class="cid"><code>asm.pattern.circular</code></span></p>
+<p class="where">作成: アセンブリ → パターン → パターン。<span class="guide">詳しく: <a href="19_assembly.html#pattern">19.26 コンポーネントのパターン</a>・<a href="19_assembly.html#asm-work-use">19.24 拘束とパターンに使う</a></span><span class="cid"><code>asm.pattern.circular</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">コンポーネント（必須）<span class="cid"><code>seeds</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">回転軸（必須）<span class="cid"><code>axis</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">コンポーネント（必須）<span class="cid"><code>seeds</code></span></th><td>コンポーネントの選択（複数）</td><td>なし</td><td></td></tr>
+<tr><th scope="row">回転軸（必須）<span class="cid"><code>axis</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">個数<span class="cid"><code>count</code></span></th><td>整数</td><td>6</td><td></td></tr>
 <tr><th scope="row">角度<span class="cid"><code>angle</code></span></th><td>角度</td><td>360°</td><td></td></tr>
@@ -352,17 +355,17 @@
 </tbody>
 </table></div>
 <h2 id="feature-asm-pattern-linear"><span class="secno">C.13</span> 矩形状コンポーネント パターン</h2>
-<p class="where">作成: アセンブリ → パターン → パターン。<span class="cid"><code>asm.pattern.linear</code></span></p>
+<p class="where">作成: アセンブリ → パターン → パターン。<span class="guide">詳しく: <a href="19_assembly.html#pattern">19.26 コンポーネントのパターン</a>・<a href="19_assembly.html#asm-work-use">19.24 拘束とパターンに使う</a></span><span class="cid"><code>asm.pattern.linear</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
-<tr><th scope="row">コンポーネント（必須）<span class="cid"><code>seeds</code></span></th><td>その他</td><td>なし</td><td></td></tr>
-<tr><th scope="row">列の方向（必須）<span class="cid"><code>dir1</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">コンポーネント（必須）<span class="cid"><code>seeds</code></span></th><td>コンポーネントの選択（複数）</td><td>なし</td><td></td></tr>
+<tr><th scope="row">列の方向（必須）<span class="cid"><code>dir1</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">反転<span class="cid"><code>flip1</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">列の個数<span class="cid"><code>count1</code></span></th><td>整数</td><td>2</td><td></td></tr>
 <tr><th scope="row">列の間隔<span class="cid"><code>length1</code></span></th><td>長さ</td><td>10 mm</td><td></td></tr>
 <tr><th scope="row">長さの種類<span class="cid"><code>measure1</code></span></th><td>選択: 間隔・距離</td><td>間隔</td><td></td></tr>
-<tr><th scope="row">行の方向<span class="cid"><code>dir2</code></span></th><td>その他</td><td>なし</td><td></td></tr>
+<tr><th scope="row">行の方向<span class="cid"><code>dir2</code></span></th><td>コンポーネントの面・エッジ・点などの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">反転<span class="cid"><code>flip2</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
 <tr><th scope="row">行の個数<span class="cid"><code>count2</code></span></th><td>整数</td><td>1</td><td></td></tr>
 <tr><th scope="row">行の間隔<span class="cid"><code>length2</code></span></th><td>長さ</td><td>10 mm</td><td></td></tr>
@@ -372,7 +375,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-sketch"><span class="secno">C.14</span> スケッチ</h2>
-<p class="where">作成: 3D モデル → スケッチ → スケッチ。<span class="cid"><code>part.sketch</code></span></p>
+<p class="where">作成: 3D モデル → スケッチ → スケッチ。<span class="guide">詳しく: <a href="04_sketch.html#start">4.2 スケッチを始める・終える</a></span><span class="cid"><code>part.sketch</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -383,7 +386,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-extrude"><span class="secno">C.15</span> 押し出し</h2>
-<p class="where">作成: 3D モデル → 作成 → 押し出し。<span class="cid"><code>part.extrude</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 押し出し。<span class="guide">詳しく: <a href="06_features_basic.html#extrude">6.2 押し出し</a>・<a href="06_features_basic.html#common-flow">6.1 作成の流れ</a></span><span class="cid"><code>part.extrude</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -413,7 +416,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-revolve"><span class="secno">C.16</span> 回転</h2>
-<p class="where">作成: 3D モデル → 作成 → 回転。<span class="cid"><code>part.revolve</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 回転。<span class="guide">詳しく: <a href="06_features_basic.html#revolve">6.3 回転</a></span><span class="cid"><code>part.revolve</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -436,7 +439,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-loft"><span class="secno">C.17</span> ロフト</h2>
-<p class="where">作成: 3D モデル → 作成 → ロフト。<span class="cid"><code>part.loft</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → ロフト。<span class="guide">詳しく: <a href="07_features_advanced.html#loft">7.2 ロフト</a></span><span class="cid"><code>part.loft</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -455,7 +458,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-sweep"><span class="secno">C.18</span> スイープ</h2>
-<p class="where">作成: 3D モデル → 作成 → スイープ。<span class="cid"><code>part.sweep</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → スイープ。<span class="guide">詳しく: <a href="07_features_advanced.html#sweep">7.1 スイープ</a></span><span class="cid"><code>part.sweep</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -474,7 +477,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-rib"><span class="secno">C.19</span> リブ</h2>
-<p class="where">作成: 3D モデル → 作成 → リブ。<span class="cid"><code>part.rib</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → リブ。<span class="guide">詳しく: <a href="06_features_basic.html#rib">6.9 リブ</a></span><span class="cid"><code>part.rib</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -491,7 +494,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-coil"><span class="secno">C.20</span> コイル</h2>
-<p class="where">作成: 3D モデル → 作成 → コイル → コイル。<span class="cid"><code>part.coil</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → コイル。<span class="guide">詳しく: <a href="07_features_advanced.html#coil">7.3 コイル</a></span><span class="cid"><code>part.coil</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -516,7 +519,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-helix"><span class="secno">C.21</span> ヘリカル曲線</h2>
-<p class="where">作成: 3D モデル → 作成 → コイル → ヘリカル曲線。<span class="cid"><code>part.helix</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → コイル▼ → ヘリカル曲線。<span class="guide">詳しく: <a href="07_features_advanced.html#helix">7.4 ヘリカル曲線</a></span><span class="cid"><code>part.helix</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -532,7 +535,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_box"><span class="secno">C.22</span> 直方体</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → 直方体。<span class="cid"><code>part.primitive_box</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_box</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -548,7 +551,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_cylinder"><span class="secno">C.23</span> 円柱</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → 円柱。<span class="cid"><code>part.primitive_cylinder</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体▼ → 円柱。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_cylinder</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -563,7 +566,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_sphere"><span class="secno">C.24</span> 球</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → 球。<span class="cid"><code>part.primitive_sphere</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体▼ → 球。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_sphere</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -577,7 +580,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_torus"><span class="secno">C.25</span> トーラス</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → トーラス。<span class="cid"><code>part.primitive_torus</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体▼ → トーラス。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_torus</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -592,7 +595,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_cone"><span class="secno">C.26</span> 円錐</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → 円錐。<span class="cid"><code>part.primitive_cone</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体▼ → 円錐。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_cone</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -608,7 +611,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-primitive_wedge"><span class="secno">C.27</span> くさび</h2>
-<p class="where">作成: 3D モデル → 作成 → プリミティブ → くさび。<span class="cid"><code>part.primitive_wedge</code></span></p>
+<p class="where">作成: 3D モデル → 作成 → 直方体▼ → くさび。<span class="guide">詳しく: <a href="06_features_basic.html#primitives">6.10 プリミティブ</a></span><span class="cid"><code>part.primitive_wedge</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -626,16 +629,24 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-hole"><span class="secno">C.28</span> 穴</h2>
-<p class="where">作成: 3D モデル → 修正 → 穴。<span class="cid"><code>part.hole</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 穴。<span class="guide">詳しく: <a href="06_features_basic.html#hole">6.4 穴</a></span><span class="cid"><code>part.hole</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
+<tr><th scope="row">配置<span class="cid"><code>placement</code></span></th><td>選択: スケッチを参照・同心円状・直線</td><td>スケッチを参照</td><td></td></tr>
 <tr><th scope="row">位置（必須）<span class="cid"><code>points</code></span></th><td>スケッチの点の選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">同心円の参照（必須）<span class="cid"><code>circle</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">面（必須）<span class="cid"><code>face</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">参照 1（必須）<span class="cid"><code>ref1</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">距離 1<span class="cid"><code>dist1</code></span></th><td>長さ</td><td>10 mm</td><td></td></tr>
+<tr><th scope="row">参照 2（必須）<span class="cid"><code>ref2</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
+<tr><th scope="row">距離 2<span class="cid"><code>dist2</code></span></th><td>長さ</td><td>10 mm</td><td></td></tr>
 <tr><th scope="row">開始面<span class="cid"><code>start</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">穴の種類<span class="cid"><code>hole_type</code></span></th><td>選択: 単純穴・クリアランス穴・タップ穴・テーパ タップ穴</td><td>単純穴</td><td></td></tr>
 <tr><th scope="row">種類<span class="cid"><code>kind</code></span></th><td>選択: 単純・ザグリ・皿穴・スポットフェース</td><td>単純</td><td></td></tr>
 <tr><th scope="row">直径<span class="cid"><code>diameter</code></span></th><td>長さ</td><td>10 mm</td><td></td></tr>
 <tr><th scope="row">サイズ<span class="cid"><code>clearance_size</code></span></th><td>選択: M1.6・M2・M2.5・…（全 17 種）</td><td>M6</td><td></td></tr>
+<tr><th scope="row">締結タイプ<span class="cid"><code>fastener_type</code></span></th><td>選択: 指定なし・六角穴付きボルト・六角穴付き皿ボルト・皿小ねじ・六角ボルト</td><td>指定なし</td><td></td></tr>
 <tr><th scope="row">はめあい<span class="cid"><code>clearance_fit</code></span></th><td>選択: 1 級（精級）・2 級（中級）・3 級（粗級）</td><td>2 級（中級）</td><td></td></tr>
 <tr><th scope="row">規格からザグリの直径を決める<span class="cid"><code>std_counterbore</code></span></th><td>チェック</td><td>オン</td><td></td></tr>
 <tr><th scope="row">ねじの種類<span class="cid"><code>tap_series</code></span></th><td>選択: メートル並目（JIS B 0205）・メートル細目（JIS B 0205）・管用平行ねじ G（JIS B 0202）</td><td>メートル並目（JIS B 0205）</td><td></td></tr>
@@ -662,7 +673,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-fillet"><span class="secno">C.29</span> フィレット</h2>
-<p class="where">作成: 3D モデル → 修正 → フィレット。<span class="cid"><code>part.fillet</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → フィレット。<span class="guide">詳しく: <a href="06_features_basic.html#fillet">6.5 フィレット</a></span><span class="cid"><code>part.fillet</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -674,7 +685,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-chamfer"><span class="secno">C.30</span> 面取り</h2>
-<p class="where">作成: 3D モデル → 修正 → 面取り。<span class="cid"><code>part.chamfer</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 面取り。<span class="guide">詳しく: <a href="06_features_basic.html#chamfer">6.6 面取り</a></span><span class="cid"><code>part.chamfer</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -688,7 +699,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-cosmetic_thread"><span class="secno">C.31</span> ねじ</h2>
-<p class="where">作成: 3D モデル → 修正 → ねじ。<span class="cid"><code>part.cosmetic_thread</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → ねじ。<span class="guide">詳しく: <a href="07_features_advanced.html#thread">7.5 ねじ</a>・<a href="19_assembly.html#interference-thread">19.29 ねじ嵌合の条件</a></span><span class="cid"><code>part.cosmetic_thread</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -707,7 +718,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-shell"><span class="secno">C.32</span> シェル</h2>
-<p class="where">作成: 3D モデル → 修正 → シェル。<span class="cid"><code>part.shell</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → シェル。<span class="guide">詳しく: <a href="06_features_basic.html#shell">6.7 シェル</a></span><span class="cid"><code>part.shell</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -720,7 +731,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-draft"><span class="secno">C.33</span> 勾配</h2>
-<p class="where">作成: 3D モデル → 修正 → 勾配。<span class="cid"><code>part.draft</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 勾配。<span class="guide">詳しく: <a href="06_features_basic.html#draft">6.8 勾配</a></span><span class="cid"><code>part.draft</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -733,7 +744,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-boolean"><span class="secno">C.34</span> 結合</h2>
-<p class="where">作成: 3D モデル → 修正 → 結合。<span class="cid"><code>part.boolean</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 結合。<span class="guide">詳しく: <a href="08_bodies.html#combine">8.2 ボディを結合する</a></span><span class="cid"><code>part.boolean</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -744,7 +755,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-split"><span class="secno">C.35</span> 分割</h2>
-<p class="where">作成: 3D モデル → 修正 → 分割。<span class="cid"><code>part.split</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 分割。<span class="guide">詳しく: <a href="08_bodies.html#split">8.3 ボディを分割する</a></span><span class="cid"><code>part.split</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -752,10 +763,11 @@
 <tr><th scope="row">分割ツール（必須）<span class="cid"><code>tool</code></span></th><td>面・作業フィーチャなどの選択</td><td>なし</td><td></td></tr>
 <tr><th scope="row">ソリッド<span class="cid"><code>bodies</code></span></th><td>ボディの選択（複数）</td><td>なし</td><td></td></tr>
 <tr><th scope="row">反転<span class="cid"><code>flip</code></span></th><td>チェック</td><td>オフ</td><td></td></tr>
+<tr><th scope="row">捨てる側のソリッドも削除<span class="cid"><code>remove_outside</code></span></th><td>チェック</td><td>オン</td><td>分割ツールが切らず、全部が捨てる側にあるソリッドも削除します</td></tr>
 </tbody>
 </table></div>
 <h2 id="feature-part-move_body"><span class="secno">C.36</span> ボディを移動</h2>
-<p class="where">作成: 3D モデル → 修正 → ボディを移動。<span class="cid"><code>part.move_body</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → ボディを移動。<span class="guide">詳しく: <a href="08_bodies.html#move">8.4 ボディを移動する</a></span><span class="cid"><code>part.move_body</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -775,7 +787,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-delete_body"><span class="secno">C.37</span> ボディを削除</h2>
-<p class="where">作成: 3D モデル → 修正 → ボディを削除。<span class="cid"><code>part.delete_body</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → ボディを削除。<span class="guide">詳しく: <a href="08_bodies.html#delete">8.5 ボディを削除・保持する</a></span><span class="cid"><code>part.delete_body</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -784,7 +796,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-heal"><span class="secno">C.38</span> 修復</h2>
-<p class="where">作成: 3D モデル → 修正 → 修復。<span class="cid"><code>part.heal</code></span></p>
+<p class="where">作成: 3D モデル → 修正 → 修復。<span class="guide">詳しく: <a href="13_files.html#repair">13.7 形状チェックと修復</a></span><span class="cid"><code>part.heal</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -796,7 +808,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-datum_plane"><span class="secno">C.39</span> 平面</h2>
-<p class="where">作成: 3D モデル → 作業フィーチャ → 作業平面 → 平面。<span class="cid"><code>part.datum_plane</code></span></p>
+<p class="where">作成: 3D モデル → 作業フィーチャ → 平面。<span class="guide">詳しく: <a href="05_work_features.html#plane">5.2 作業平面を作る</a></span><span class="cid"><code>part.datum_plane</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -818,7 +830,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-datum_axis"><span class="secno">C.40</span> 軸</h2>
-<p class="where">作成: 3D モデル → 作業フィーチャ → 作業軸 → 軸。<span class="cid"><code>part.datum_axis</code></span></p>
+<p class="where">作成: 3D モデル → 作業フィーチャ → 軸。<span class="guide">詳しく: <a href="05_work_features.html#axis">5.3 作業軸を作る</a></span><span class="cid"><code>part.datum_axis</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -834,7 +846,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-datum_point"><span class="secno">C.41</span> 点</h2>
-<p class="where">作成: 3D モデル → 作業フィーチャ → 作業点 → 点。<span class="cid"><code>part.datum_point</code></span></p>
+<p class="where">作成: 3D モデル → 作業フィーチャ → 点。<span class="guide">詳しく: <a href="05_work_features.html#point">5.4 作業点を作る</a></span><span class="cid"><code>part.datum_point</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -854,7 +866,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-datum_csys"><span class="secno">C.42</span> UCS</h2>
-<p class="where">作成: 3D モデル → 作業フィーチャ → UCS。<span class="cid"><code>part.datum_csys</code></span></p>
+<p class="where">作成: 3D モデル → 作業フィーチャ → UCS。<span class="guide">詳しく: <a href="05_work_features.html#ucs-three-points">5.5 3 点で UCS を作る</a></span><span class="cid"><code>part.datum_csys</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -876,7 +888,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-pattern_linear"><span class="secno">C.43</span> 矩形状パターン</h2>
-<p class="where">作成: 3D モデル → パターン → 矩形状パターン。<span class="cid"><code>part.pattern_linear</code></span></p>
+<p class="where">作成: 3D モデル → パターン → 矩形状パターン。<span class="guide">詳しく: <a href="07_features_advanced.html#pattern-linear">7.6 矩形状パターン</a></span><span class="cid"><code>part.pattern_linear</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -901,7 +913,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-pattern_circular"><span class="secno">C.44</span> 円形状パターン</h2>
-<p class="where">作成: 3D モデル → パターン → 円形状パターン。<span class="cid"><code>part.pattern_circular</code></span></p>
+<p class="where">作成: 3D モデル → パターン → 円形状パターン。<span class="guide">詳しく: <a href="07_features_advanced.html#pattern-circular">7.6 円形状パターン</a></span><span class="cid"><code>part.pattern_circular</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -921,7 +933,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-pattern_points"><span class="secno">C.45</span> スケッチ駆動パターン</h2>
-<p class="where">作成: 3D モデル → パターン → スケッチ駆動パターン。<span class="cid"><code>part.pattern_points</code></span></p>
+<p class="where">作成: 3D モデル → パターン → スケッチ駆動パターン。<span class="guide">詳しく: <a href="07_features_advanced.html#pattern-points">7.6 スケッチ駆動パターン</a></span><span class="cid"><code>part.pattern_points</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -936,7 +948,7 @@
 </tbody>
 </table></div>
 <h2 id="feature-part-mirror"><span class="secno">C.46</span> ミラー</h2>
-<p class="where">作成: 3D モデル → パターン → ミラー。<span class="cid"><code>part.mirror</code></span></p>
+<p class="where">作成: 3D モデル → パターン → ミラー。<span class="guide">詳しく: <a href="07_features_advanced.html#mirror">7.7 ミラー</a></span><span class="cid"><code>part.mirror</code></span></p>
 <div class="table-wrap"><table class="params">
 <thead><tr><th>欄</th><th>種類</th><th>既定値</th><th>説明</th></tr></thead>
 <tbody>
@@ -998,8 +1010,8 @@
 </tbody>
 </table></div>
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="appendix_b_shortcuts.html"><span class="dir">前の章</span>付録 B ショートカット一覧</a><a class="next" rel="next" href="appendix_d_glossary.html"><span class="dir">次の章</span>付録 D 用語の対応表</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="appendix_b_shortcuts.html"><span class="dir">前の章</span>付録 B ショートカット一覧</a><a class="next" rel="next" href="appendix_d_glossary.html"><span class="dir">次の章</span>付録 D 用語の対応表</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

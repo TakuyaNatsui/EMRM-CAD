@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -61,6 +64,7 @@
 <p class="pagetoc-title">この章の内容</p>
 <ol>
 <li><a href="#options"><span class="secno">17.1</span> オプション</a></li>
+<li class="sub"><a href="#engine-settings">計算の細かい設定</a></li>
 <li><a href="#theme"><span class="secno">17.2</span> 配色（ライト・ダーク）</a></li>
 <li><a href="#language"><span class="secno">17.3</span> 表示言語</a></li>
 <li><a href="#units"><span class="secno">17.4</span> 単位と精度</a></li>
@@ -78,7 +82,7 @@
 <p>アプリケーション全体の設定は、<span class="ui">［オプション］</span>のダイアログにまとまっています。設定はドキュメントではなく、この PC の EMRM-CAD に保存されます。</p>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>をクリックします。左の一覧からページを選ぶと、右に設定の欄が出ます。</p>
-    <figure id="fig-17_options_ui"><a class="zoom" href="images/17_options_ui.png"><img src="images/17_options_ui.png" alt="［オプション］の［画面］ページ。左の一覧がページ、右が設定の欄です。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 17-1</span> <span class="ui">［オプション］</span>の<span class="ui">［画面］</span>ページ。左の一覧がページ、右が設定の欄です。</figcaption></figure></li>
+    <figure id="fig-17_options_ui"><a class="zoom" href="images/17_options_ui.png"><img src="images/17_options_ui.png" alt="［オプション］の［画面］ページ。左の一覧がページ、右が設定の欄です。" width="900" height="700" loading="lazy"></a><figcaption><span class="figno">図 17-1</span> <span class="ui">［オプション］</span>の<span class="ui">［画面］</span>ページ。左の一覧がページ、右が設定の欄です。</figcaption></figure></li>
   <li><p>値を変えて、<span class="ui">［OK］</span>（保存して閉じる）か<span class="ui">［適用］</span>（保存して開いたまま）を押します。<span class="ui">［キャンセル］</span>は何も保存しません。</p></li>
   <li><p>今のページの欄を全部、初期値に戻すときは、<span class="ui">［既定に戻す］</span>を押してから、<span class="ui">［OK］</span>か<span class="ui">［適用］</span>を押します。ほかのページの欄は変わりません。</p></li>
 </ol>
@@ -90,28 +94,48 @@
     <tr><th scope="row" rowspan="8"><span class="ui">［画面］</span></th><td><span class="ui">［表示言語］</span></td><td><span class="ui">［日本語］</span>か<span class="ui">［English］</span>（<a href="#language">表示言語</a>）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［配色］</span></td><td><span class="ui">［明るい］</span>か<span class="ui">［暗い］</span>（<a href="#theme">配色</a>）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［表示メッシュのメモリ（MB）］</span></td><td>ビューに出すメッシュに使うメモリの上限（512）</td><td>再起動</td></tr>
-    <tr><td><span class="ui">［コマンドの表示］</span></td><td><span class="ui">［リボン］</span>（Inventor と同じタブとパネル）か<span class="ui">［ツールバー］</span>（以前の版のメニュー バーとツールバー）</td><td>再起動</td></tr>
+    <tr><td><span class="ui">［コマンドの表示］</span></td><td><span class="ui">［リボン］</span>（Inventor と同じタブとパネル）か<span class="ui">［ツールバー］</span>（昔ながらのメニュー バーとツールバー）</td><td>再起動</td></tr>
     <tr><td><span class="ui">［リボンの上にメニュー バーも表示］</span></td><td>オフ。メニュー バーには、ファイルとヘルプのコマンドと<span class="ui">［最近使ったドキュメント］</span>が入ります</td><td>再起動</td></tr>
     <tr><td><span class="ui">［内部名を表示（開発用）］</span></td><td>オフ。入れると、選んだ面・エッジ・頂点の内部名とシグネチャが、プロパティ パネルに出ます（不具合を報告するときに使います）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［選択範囲の近くにミニ ツールバーを表示する］</span></td><td>オン。切ると、選択の近くの小さなツールバーが出なくなります</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［スケッチの入力ウィンドウをカーソルに付けて動かす］</span></td><td>オフ。オフのときは、作図・編集ツールの入力ウィンドウが、ビューの左上（ドラッグで動かした場所）に止まっていて、<span class="ui">［確定］</span>・<span class="ui">［終了］</span>などのボタンがあります（ツールによって変わります）。入れると、前の形（Inventor の動的入力のように、カーソルに付いて動き、ボタンの代わりに <kbd>Enter</kbd>・<kbd>Esc</kbd> の案内が出ます）になります（<a href="04_sketch.html#numeric">第 4 章</a>）</td><td>すぐ</td></tr>
-    <tr><th scope="row" rowspan="4"><span class="ui">［3D ビュー］</span></th><td><span class="ui">［表示の品質］</span></td><td>曲面を分割する細かさ（<span class="ui">［標準］</span>。<span class="ui">［粗い］</span>は速く、<span class="ui">［細かい］</span>はなめらか）</td><td>すぐ</td></tr>
+    <tr><th scope="row" rowspan="7"><span class="ui">［3D ビュー］</span></th><td><span class="ui">［表示の品質］</span></td><td>曲面を分割する細かさ（<span class="ui">［標準］</span>。<span class="ui">［粗い］</span>は速く、<span class="ui">［細かい］</span>はなめらか）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［アンチエイリアスのサンプル数］</span></td><td>ビューの線のなめらかさ（8。0 でなし）</td><td>再起動</td></tr>
     <tr><td><span class="ui">［ビューの切り替えの時間（ms）］</span></td><td>標準ビューなどへの切り替えのアニメーションの時間（200。0 でなし）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［背景］</span></td><td><span class="ui">［グラデーション］</span>か<span class="ui">［1 色］</span></td><td>すぐ</td></tr>
+    <tr><td><span class="ui">［断面図の切断面を塗りつぶす］</span></td><td>断面図の切り口をボディの色で塗ります（オン。<a href="02_view.html#section">断面図</a>）</td><td>すぐ</td></tr>
+    <tr><td><span class="ui">［断面図の切断面にハッチングを描く］</span></td><td>切り口に斜線を引きます（オン）</td><td>すぐ</td></tr>
+    <tr><td><span class="ui">［ViewCube を表示］</span></td><td>ビューの右上の立方体の表示（オン）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［元に戻す］</span></th><td><span class="ui">［元に戻せる回数］</span></td><td>戻せる操作の数（200）</td><td>あとで開くドキュメントから</td></tr>
     <tr><th scope="row" rowspan="2"><span class="ui">［自動回復］</span></th><td><span class="ui">［自動回復の間隔（秒）］</span></td><td>回復用の写しを書く間隔（120。0 で書きません）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［ドキュメントごとに保持する回復用の写しの数］</span></td><td>古い版をいくつ残すか（3）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［ファイル］</span></th><td>同梱キャッシュ・外部の格納先・バックアップ・ロック・テンプレートなど</td><td><a href="13_files.html#storage">第 13 章</a>にあります</td><td>すぐ</td></tr>
-    <tr><th scope="row"><span class="ui">［形状エンジン］</span></th><td><span class="ui">［ワーカーのプロセス］</span>・<span class="ui">［ワーカーごとのメモリ上限（MB）］</span>・<span class="ui">［取り込みを打ち切る時間（秒）］</span>など</td><td>形を計算するプロセスの設定です（<a href="20_troubleshooting.html#memory">第 20 章</a>）</td><td>再起動を含む</td></tr>
-    <tr><th scope="row"><span class="ui">［形状キャッシュ］</span></th><td><span class="ui">［ディスクキャッシュ（GB）］</span>など</td><td>計算結果の保存の設定です（4 GB）</td><td>すぐ</td></tr>
+    <tr><th scope="row"><span class="ui">［形状エンジン］</span></th><td><span class="ui">［ワーカーのプロセス］</span>・<span class="ui">［ワーカーごとのメモリ上限（MB）］</span>など</td><td>形を計算するプロセス（ワーカー）の設定です（<a href="#engine-settings">計算の細かい設定</a>）</td><td>再起動を含む</td></tr>
+    <tr><th scope="row"><span class="ui">［形状キャッシュ］</span></th><td><span class="ui">［ディスクキャッシュ（GB）］</span>など</td><td>計算結果の保存の設定です（<a href="#engine-settings">計算の細かい設定</a>）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［再計算］</span></th><td><span class="ui">［フィーチャが失敗したとき］</span></td><td><span class="ui">［続ける］</span>か<span class="ui">［止める］</span>（続ける）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［ライブプレビュー］</span></th><td><span class="ui">［ライブプレビュー］</span></td><td>値を入れている間の結果の表示（オン）</td><td>再起動</td></tr>
     <tr><th scope="row"><span class="ui">［解析］</span></th><td><span class="ui">［1 組の確認を打ち切る時間（秒）］</span></td><td>干渉解析で、1 つの組の計算がこの時間を超えたら止めて<span class="ui">［時間切れ］</span>の行にします（30。0 で制限なし。<a href="19_assembly.html#interference-limits">第 19 章</a>）</td><td>次の<span class="ui">［解析］</span>から</td></tr>
+    <tr><th scope="row"><span class="ui">［アセンブリ］</span></th><td><span class="ui">［このウィンドウで解く、つながったコンポーネントの群の上限（未知数）］</span></td><td>拘束でつながった部品のまとまりを、どの大きさまで画面の中で解くか（300）</td><td>すぐ</td></tr>
+    <tr><th scope="row" rowspan="2"><span class="ui">［図面］</span></th><td><span class="ui">［角の丸みにも中心マークを付ける］</span></td><td>図面の<span class="ui">［自動中心線］</span>で、角の丸み（フィレット）にも中心マークを付けます（オフ）</td><td>すぐ</td></tr>
+    <tr><td><span class="ui">［パターンにもピッチ円と並びの中心線を付ける］</span></td><td>並んだ穴に、ピッチ円や並びの中心線を付けます（オフ）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［スケッチ］</span></th><td>スナップの半径・拘束の推論・表示する記号など</td><td><a href="04_sketch.html">第 4 章</a>のスケッチの設定です</td><td>すぐ</td></tr>
   </tbody>
 </table></div>
 <p><span class="ui">［マウスと視点の操作］</span>のページは、<a href="#mouse">マウス操作のプリセット</a>の節にあります。</p>
+<h3 id="engine-settings">計算の細かい設定</h3>
+<p>次の項目は、ふだんは変えません。遅い・止まるなどの困りごとがあるときだけ見ます（<a href="20_troubleshooting.html#memory">第 20 章</a>）。</p>
+<div class="table-wrap"><table>
+  <caption>計算の細かい設定と初期値</caption>
+  <thead><tr><th>ページ</th><th>項目と初期値</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="ui">［形状エンジン］</span></th><td><span class="ui">［ワーカーのプロセス］</span>（<span class="ui">［標準］</span>。<span class="ui">［省メモリ］</span>は 1 つだけ）、<span class="ui">［予備のワーカーを待機させる］</span>（オン）、<span class="ui">［中断の猶予（ms）］</span>（1500）、<span class="ui">［ワーカーごとのメモリ上限（MB）］</span>（パソコンのメモリから決まる）、<span class="ui">［取り込みを打ち切る時間（秒）］</span>（120）、<span class="ui">［取り込めるファイルの最大の大きさ（MB）］</span>（2048）</td></tr>
+    <tr><th scope="row"><span class="ui">［形状キャッシュ］</span></th><td><span class="ui">［ワーカーごとのメモリキャッシュ（MB）］</span>（パソコンのメモリから決まる）、<span class="ui">［ディスクキャッシュ（GB）］</span>（4）、<span class="ui">［これより時間のかかった結果をディスクキャッシュに書く（ms）］</span>（20）、<span class="ui">［ドキュメントに同梱されたキャッシュを使う］</span>（オン）</td></tr>
+    <tr><th scope="row"><span class="ui">［再計算］</span></th><td><span class="ui">［フィーチャごとに形状全体を検査する］</span>（オフ）</td></tr>
+    <tr><th scope="row"><span class="ui">［ライブプレビュー］</span></th><td><span class="ui">［長いプレビューを打ち切る時間 (ms)］</span>（1500）</td></tr>
+    <tr><th scope="row"><span class="ui">［スケッチ］</span></th><td><span class="ui">［その場で解くスケッチの成分の最大］</span>（120）、<span class="ui">［ドラッグの 1 段の最大（ピクセル）］</span>（40）、<span class="ui">［ドラッグの 1 フレームの予算（ms）］</span>（8）</td></tr>
+    <tr><th scope="row"><span class="ui">［ファイル］</span></th><td><span class="ui">［埋め込むデータの最大（MB）］</span>（2048）、<span class="ui">［図面のビューをドキュメントに保存］</span>（オン）、<span class="ui">［保存する図面のビューの上限 (MB)］</span>（64）</td></tr>
+  </tbody>
+</table></div>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の「アプリケーション オプション」に当たります。EMRM-CAD のオプションは、ドキュメントごとの設定（単位と精度など）を含みません。ドキュメントの設定は、保存するドキュメントの中に入ります。</p></aside>
 
 <h2 id="theme"><span class="secno">17.2</span> 配色（ライト・ダーク）</h2>
@@ -154,11 +178,12 @@
 <p>すでに別のコマンドが使っているキーを入れると、割り当てる前に、赤い文で知らせます。</p>
 <figure id="fig-17_shortcuts_conflict"><a class="zoom" href="images/17_shortcuts_conflict.png"><img src="images/17_shortcuts_conflict.png" alt="衝突の知らせ。Ctrl+S は［保存］が使っています。" width="820" height="360" loading="lazy"></a><figcaption><span class="figno">図 17-6</span> 衝突の知らせ。<code>Ctrl+S</code> は<span class="ui">［保存］</span>が使っています。</figcaption></figure>
 <p>そのまま<span class="ui">［割り当て］</span>を押すと、「…は既に…で使われています。そちらから外して、ここで使いますか?」と確認します。<span class="ui">［はい］</span>を選ぶと、相手のキーを外してこちらに付けます。<span class="ui">［いいえ］</span>は何も変えません（既定）。</p>
-<figure id="fig-17_shortcuts_changed"><a class="zoom" href="images/17_shortcuts_changed.png"><img src="images/17_shortcuts_changed.png" alt="キーを変えたあと。［変更したものだけ］で絞ると、変えたコマンドだけが残ります。変えたキーは太字で、［既定］の列は変わりません（［全体表示］は、変えたあとも既定が &lt;kbd&gt;Home&lt;/kbd&gt; です）。" width="820" height="360" loading="lazy"></a><figcaption><span class="figno">図 17-7</span> キーを変えたあと。<span class="ui">［変更したものだけ］</span>で絞ると、変えたコマンドだけが残ります。変えたキーは太字で、<span class="ui">［既定］</span>の列は変わりません（<span class="ui">［全体表示］</span>は、変えたあとも既定が <kbd>Home</kbd> です）。</figcaption></figure>
+<figure id="fig-17_shortcuts_changed"><a class="zoom" href="images/17_shortcuts_changed.png"><img src="images/17_shortcuts_changed.png" alt="キーを変えたあと。［変更したものだけ］で絞ると、変えたコマンドだけが残ります。変えたキーは太字で、［既定］の列は変わりません（［全体表示］は、変えたあとも既定が Home です）。" width="820" height="360" loading="lazy"></a><figcaption><span class="figno">図 17-7</span> キーを変えたあと。<span class="ui">［変更したものだけ］</span>で絞ると、変えたコマンドだけが残ります。変えたキーは太字で、<span class="ui">［既定］</span>の列は変わりません（<span class="ui">［全体表示］</span>は、変えたあとも既定が <kbd>Home</kbd> です）。</figcaption></figure>
 <ul>
   <li><p>押している間にパン・ズーム・オービットをするキー（<span class="ui">［Inventor 風］</span>では <kbd>F2</kbd>〜<kbd>F4</kbd>）は、割り当てられません。「…は、押している間にパン・ズーム・オービットを行うマウス設定で使われています。別のキーを選んでください」と断られます。</p></li>
   <li><p>複数のキーを続けて押す組み合わせ（<code>V, F</code> など）は使えません。修飾キー（<kbd>Ctrl</kbd>・<kbd>Shift</kbd>・<kbd>Alt</kbd>）だけの割り当ても、できません。</p></li>
   <li><p>文字・数字・ファンクションキーのショートカットは、ウィンドウのどこでも効きます。文字を入れる欄・コンボボックス・数値の欄では、欄に入力されます。</p></li>
+  <li><p>自分で割り当てたキーは、いつも優先されます。新しい版の EMRM-CAD が同じキーを別のコマンドの既定にしても、プリセットを替えても、割り当ては変わりません。キーを使えなくなったコマンドは、右下の知らせで 1 回だけ伝えます。知らせの<span class="ui">［キーボード ショートカット］</span>から、別のキーを付けられます。</p></li>
 </ul>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor では、「ツール」タブの「オプション」パネルの「カスタマイズ」にある「キーボード」のタブで変えます。EMRM-CAD では、1 つの画面（上の一覧）で、検索・衝突の確認・変更ができます。</p></aside>
 <aside class="note" role="note"><p class="callout-title">注意</p><p><span class="ui">［既定］</span>の列は、今選んでいるマウス操作のプリセットのキーです。キーを変えたあとも、この列はプリセットのキーのままです。プリセットを替えると、既定のキーも替わります。変えたキーはプリセットを替えても残ります。変更は、設定のフォルダの <code>shortcuts.json</code> に保存されます。</p></aside>
@@ -168,30 +193,33 @@
 <p>3D ビューのオービット・画面移動・ズームのマウス操作は、16 種類のプリセットから選びます。初めて起動すると、普段使っている CAD を尋ねます。</p>
 <figure id="fig-00_first_run"><a class="zoom" href="images/00_first_run.png"><img src="images/00_first_run.png" alt="初回起動のダイアログ。選んだ CAD に合わせた早見表が出ます。" width="760" height="460" loading="lazy"></a><figcaption><span class="figno">図 17-8</span> 初回起動のダイアログ。選んだ CAD に合わせた早見表が出ます。</figcaption></figure>
 <p>後から替えるには、ステータスバーの右端のマウスのボタンか、<span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>の<span class="ui">［マウスと視点の操作］</span>ページを使います（<a href="02_view.html#mouse-preset">第 2 章</a>）。起動のときに <code>--preset inventor</code> のように ID を付けて決めることもできます。</p>
-<figure id="fig-02_options_mouse"><a class="zoom" href="images/02_options_mouse.png"><img src="images/02_options_mouse.png" alt="［マウスと視点の操作］ページ。プリセットの早見表と、すべてのプリセットに共通の設定があります。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 17-9</span> <span class="ui">［マウスと視点の操作］</span>ページ。プリセットの早見表と、すべてのプリセットに共通の設定があります。</figcaption></figure>
+<figure id="fig-02_options_mouse"><a class="zoom" href="images/02_options_mouse.png"><img src="images/02_options_mouse.png" alt="［マウスと視点の操作］ページ。プリセットの早見表と、すべてのプリセットに共通の設定があります。" width="900" height="700" loading="lazy"></a><figcaption><span class="figno">図 17-9</span> <span class="ui">［マウスと視点の操作］</span>ページ。プリセットの早見表と、すべてのプリセットに共通の設定があります。</figcaption></figure>
 <ul>
-  <li><p><span class="ui">［すべてのプリセットに共通］</span>の欄で、ホイールの向き・ズームの中心・オービットの方式・速さなどを、プリセットを変えずに上書きできます。<span class="ui">［（プリセットのまま）］</span>を選ぶと上書きしません。</p></li>
+  <li><p><span class="ui">［すべてのプリセットに共通］</span>の欄で、ホイールの向き・ズームの中心・オービットの方式・速さなどを、プリセットを変えずに上書きできます。<span class="ui">［（プリセットのまま）］</span>を選ぶと上書きしません。欄の続きは、下へスクロールすると出ます。</p></li>
+  <li><p><span class="ui">［ステータスバーにマウス操作のヒントを出す］</span>（オン）を切ると、ステータスバーの右の操作の案内が消えます。</p></li>
   <li><p><span class="ui">［タッチパッドの判定］</span>は、ノート PC のタッチパッドを、マウスのホイールと見分ける設定です。<span class="ui">［自動で判定する］</span>で足りないときに替えます。</p></li>
   <li><p><span class="ui">［複製して編集］</span>は、選んだプリセットの差分だけを書くファイルを、設定のフォルダの <code>navigation</code> に作り、フォルダを開きます。ファイルをテキスト エディタで直して<span class="ui">［再読み込み］</span>を押すと、自分のプリセットとして一覧に出ます。<span class="ui">［インポート］</span>・<span class="ui">［エクスポート］</span>で、ファイルをやり取りできます。</p></li>
 </ul>
 
 <h2 id="screen"><span class="secno">17.7</span> 画面の整え方</h2>
 <ul>
-  <li><p><strong>リボンかツールバーか</strong>: <span class="ui">［画面］</span>ページの<span class="ui">［コマンドの表示］</span>で選びます。<span class="ui">［ツールバー］</span>は、以前の版のメニュー バーと 2 段のツールバーです。変えたあとは、EMRM-CAD を起動し直します。</p></li>
+  <li><p><strong>リボンかツールバーか</strong>: <span class="ui">［画面］</span>ページの<span class="ui">［コマンドの表示］</span>で選びます。<span class="ui">［ツールバー］</span>は、メニュー バーと 2 段のツールバーを並べる昔ながらの画面です。変えたあとは、EMRM-CAD を起動し直します。</p></li>
   <li><p><strong>メニュー バー</strong>: <span class="ui">［リボンの上にメニュー バーも表示］</span>を入れると、リボンの上にメニュー バーが出ます。リボンのどのパネルにもないコマンドと、<span class="ui">［最近使ったドキュメント］</span>も、ここにあります。</p></li>
   <li><p><strong>全画面表示</strong>: <span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［全画面表示］</span></span>（<kbd>F11</kbd>）で、ウィンドウを画面いっぱいにします。もう一度押すと戻ります。</p></li>
-  <li><p><strong>ドック</strong>: 左のブラウザとプロパティのドックは、幅と高さをドラッグで変えられます。<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［変更履歴］</span></span>・<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［ログと通知］</span></span>のドックは、リボンの<span class="ui">［表示］</span>タブの<span class="ui">［ウィンドウ］</span>パネルで出し入れします。ウィンドウの大きさ・ドックの配置・リボンの最小化の状態は、閉じるときに保存され、次の起動で戻ります。</p></li>
+  <li><p><strong>ドック</strong>: 左のブラウザとプロパティのドックは、幅と高さをドラッグで変えられます。<span class="ui">［ブラウザ］</span>・<span class="ui">［プロパティ パネル］</span>・<span class="ui">［変更履歴］</span>・<span class="ui">［ログと通知］</span>のドックは、リボンの<span class="ui">［表示］</span>タブの<span class="ui">［ウィンドウ］</span>パネルで出し入れします。×で閉じたドックは、ここから同じ所に戻せます。ウィンドウの大きさ・ドックの配置・閉じたドック・リボンの最小化の状態は、閉じるときに保存され、次の起動で戻ります。</p></li>
   <li><p><strong>ミニ ツールバー</strong>: 出したくないときは、<span class="ui">［選択範囲の近くにミニ ツールバーを表示する］</span>を切ります。</p></li>
 </ul>
 
 <h2 id="startup"><span class="secno">17.8</span> 起動の引数と設定の場所</h2>
-<p>起動のコマンドに引数を付けると、設定を一時的に替えて起動できます。配布版は <code>EMRM-CAD.exe</code> に同じ引数を渡します。</p>
-<pre><code>python -m mcad --open part.mcad --language en --theme dark</code></pre>
+<p>起動のコマンドに引数を付けると、設定を一時的に替えて起動できます。ふだんは使いません。</p>
+<p>配布版では、PowerShell で <code>EMRM-CAD.exe</code> のあるフォルダへ移り、次のように打ちます。開発版では <code>.\EMRM-CAD.exe</code> の代わりに <code>python -m mcad</code> と打ちます（詳しくは<a href="18_automation.html#cli">コマンドライン</a>）。</p>
+<pre><code>.\EMRM-CAD.exe --open C:\work\plate.mcad --language en --theme dark</code></pre>
 <div class="table-wrap"><table>
   <caption>主な引数</caption>
   <thead><tr><th>引数</th><th>動作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>--open ファイル</code></th><td>ドキュメントを開いて起動します。繰り返すと複数を開きます。開けないときは、知らせに理由が出ます</td></tr>
+    <tr><th scope="row"><code>ファイル</code></th><td>ドキュメントを開きます。引数がファイルの名前だけ（と <code>--data-dir</code>）のとき、EMRM-CAD がもう動いていれば、そのウィンドウに開いて、このコマンドは終わります。いくつでも並べられます（例 <code>.\EMRM-CAD.exe C:\work\plate.mcad</code>）</td></tr>
+    <tr><th scope="row"><code>--open ファイル</code></th><td>新しいウィンドウを開いて、ドキュメントを開きます。繰り返すと複数を開きます。開けないときは、知らせに理由が出ます</td></tr>
     <tr><th scope="row"><code>--language ja|en</code></th><td>表示言語をこの起動だけ替えます（保存はしません）</td></tr>
     <tr><th scope="row"><code>--theme light|dark</code></th><td>配色をこの起動だけ替えます</td></tr>
     <tr><th scope="row"><code>--preset ID</code></th><td>マウス操作のプリセット（<code>inventor</code> など）を設定に保存します。ID が違うと、案内を出して終了します</td></tr>
@@ -224,8 +252,8 @@
 <aside class="note" role="note"><p class="callout-title">注意</p><p><code>--data-dir</code> のフォルダのパスが長いと、Windows のパスの長さの上限（260 文字）を超えることがあります。キャッシュ入りのドキュメントを開くときの作業フォルダ（<code>local\sessions</code> の下）は、長いパスでも扱えます。ディスクキャッシュ（<code>local\cache</code>）など、ほかのフォルダは、長いパスにまだ対応していません。短いフォルダ（<code>C:\mcad_data</code> など）を使います。</p></aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="16_em_solver.html"><span class="dir">前の章</span>第 16 章 電磁場解析で使うとき</a><a class="next" rel="next" href="18_automation.html"><span class="dir">次の章</span>第 18 章 自動化</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="16_em_solver.html"><span class="dir">前の章</span>第 16 章 電磁場解析で使うとき</a><a class="next" rel="next" href="18_automation.html"><span class="dir">次の章</span>第 18 章 自動化</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -73,7 +76,8 @@
 <p>この章では、1 つのパーツから、寸法や抑制の違う<strong>メンバー</strong>をいくつも作る機能（構成）を説明します。板の幅違いの 3 品種を 1 つのドキュメントで管理し、切り替えて確かめ、まとめて STEP に書き出せるようになります。Inventor の iPart の表に当たります。この章の写真は、<code>samples/parametric_plate.mcad</code> に 3 つのメンバーを作って撮りました。</p>
 
 <h2 id="overview"><span class="secno">11.1</span> 構成の考え方</h2>
-<p>パーツには<strong>基本</strong>（ベース モデル）と、いくつかの<strong>メンバー</strong>があります。メンバーは、基本との<strong>違いだけ</strong>を持ちます。違いにできるのは、次の 3 つです。</p>
+<p>例えば、長さだけが違うスペーサーを 3 種類使うとします。部品のファイルを 3 つ作る代わりに、1 つのパーツに 3 つのメンバーを作ります。</p>
+<p>パーツには<strong>ベース</strong>（元になる形）と、いくつかの<strong>メンバー</strong>があります。メンバーは、ベースとの<strong>違いだけ</strong>を持ちます。違いにできるのは、次の 3 つです。</p>
 <div class="table-wrap"><table>
   <caption>メンバーが持てる違い</caption>
   <thead><tr><th>違い</th><th>例</th></tr></thead>
@@ -83,7 +87,7 @@
     <tr><th scope="row">プロパティの値</th><td>部品番号 <code>PLT-L</code>（<a href="10_parameters.html#iproperties">iProperties</a>）</td></tr>
   </tbody>
 </table></div>
-<p>違いのない値は、基本のものを使います。基本の寸法を変えると、メンバーにも反映されます（メンバーが上書きしている値を除く）。メンバーの形は、1 つのドキュメントの中に定義だけが入り、使うときに計算されます。</p>
+<p>違いのない値は、ベースのものを使います。ベースの寸法を変えると、メンバーにも反映されます（メンバーが上書きしている値を除く）。メンバーの形は、1 つのドキュメントの中に定義だけが入り、使うときに計算されます。</p>
 
 <h2 id="table"><span class="secno">11.2</span> 構成の表</h2>
 <ol class="steps">
@@ -97,7 +101,7 @@
   <li><p><span class="ui">［メンバー］</span>の列に、メンバーの名前が出ます。</p></li>
   <li><p>その右には、メンバーが違いを持つ項目の列が並びます。パラメータは名前と単位（<span class="ui doc">［W (mm)］</span>）、フィーチャの抑制はチェック（<span class="ui doc">［中央の穴（抑制）］</span>）、プロパティは名前（<span class="ui doc">［part_number（プロパティ）］</span>）です。</p></li>
 </ul>
-<p>この表は、開いたまま、3D ビューとブラウザを操作できます（モードレスです）。表が開いているときに<span class="ui">［構成の表］</span>をもう一度押すと、開いている表が前に出ます。ドキュメントが変わったとき（Undo・Redo を含む）と、ビューに出すメンバーが変わったときは、表が読み直されます。</p>
+<p>この表は、開いたまま、3D ビューとブラウザを操作できます。別のドキュメントのタブに替えている間は、表は隠れます。表が開いているときに<span class="ui">［構成の表］</span>をもう一度押すと、開いている表が前に出ます。ドキュメントが変わったとき（Undo・Redo を含む）と、ビューに出すメンバーが変わったときは、表が読み直されます。</p>
 
 <h2 id="make"><span class="secno">11.3</span> メンバーを作る</h2>
 <ol class="steps">
@@ -105,13 +109,14 @@
   <li><p>メンバー名のセルをダブルクリックして、名前（<code>Short</code>・<code>Long</code>・<code>Plain</code>）を入力します。</p></li>
   <li><p><span class="ui">［列を追加］</span>を押し、メニューから、違いを持たせたい項目を選びます。<span class="ui">［パラメータ］</span>（例: <span class="ui doc">［W (mm)］</span>・<span class="ui doc">［n］</span>）・<span class="ui">［抑制］</span>（例: <span class="ui doc">［中央の穴（抑制）］</span>）・<span class="ui">［プロパティ］</span>（例: <span class="ui doc">［part_number（プロパティ）］</span>）のサブメニューにあります。</p></li>
   <li><p>メンバーの行と列の交わるセルをダブルクリックして、値の式を入力し、<kbd>Enter</kbd> を押します。抑制の列は、チェックを入れます。</p>
-    <figure id="fig-11_config_table"><a class="zoom" href="images/11_config_table.png"><img src="images/11_config_table.png" alt="3 つのメンバーを作った表。青い太字のセルが、そのメンバーが上書きしている値です。Plainは、中央の穴を抑制しています。" width="720" height="330" loading="lazy"></a><figcaption><span class="figno">図 11-2</span> 3 つのメンバーを作った表。青い太字のセルが、そのメンバーが上書きしている値です。<code>Plain</code>は、中央の穴を抑制しています。</figcaption></figure></li>
+    <figure id="fig-11_config_table"><a class="zoom" href="images/11_config_table.png"><img src="images/11_config_table.png" alt="3 つのメンバーを作った表。薄い青の地に青い字のセルが、そのメンバーが上書きしている値です。Plainは、中央の穴を抑制しています。" width="720" height="330" loading="lazy"></a><figcaption><span class="figno">図 11-2</span> 3 つのメンバーを作った表。薄い青の地に青い字のセルが、そのメンバーが上書きしている値です。<code>Plain</code>は、中央の穴を抑制しています。</figcaption></figure></li>
 </ol>
 <ul>
   <li><p>セルの式は、パラメータの式（<a href="10_parameters.html#expression">第 10 章</a>）と同じ書き方です。<code>W</code> に <code>H * 2</code> のように、ほかのパラメータを使ってもかまいません。</p></li>
-  <li><p>セルを空にして <kbd>Enter</kbd> を押すと、上書きが外れ、基本の値に戻ります。</p></li>
+  <li><p>セルを空にして <kbd>Enter</kbd> を押すと、上書きが外れ、ベースの値に戻ります。</p></li>
   <li><p>式が誤っているとき（構文・単位の違い・知らない名前・<code>0 mm</code> の寸法・型の違い）は、表の下に理由が出て、セルは元の値に戻ります。</p></li>
-  <li><p>抑制のチェックを、基本の抑制と同じ値にすると、上書きが外れます。基本で抑制されているフィーチャを、メンバーで抑制しないときは、チェックを外します。</p></li>
+  <li><p>材料の列には、材料の名前（<code>鋼</code> など）を入力します。ライブラリの材料（<a href="12_inspect.html#material">自分の材料</a>を含みます）は、このドキュメントに自動で追加されます。名前は全体を打ちます。無い名前は断られ、値は変わりません。打った文字を含む名前があるときは、知らせに出る名前の 1 つを打ち直します。</p></li>
+  <li><p>抑制のチェックを、ベースの抑制と同じ値にすると、上書きが外れます。ベースで抑制されているフィーチャを、メンバーで抑制しないときは、チェックを外します。</p></li>
   <li><p>セルの編集は、1 回が 1 つの Undo の項目です。</p></li>
 </ul>
 <div class="table-wrap"><table>
@@ -120,9 +125,9 @@
   <tbody>
     <tr><th scope="row"><span class="ui">［メンバーを追加］</span></th><td>メンバーを足します。名前は <code>構成1</code>、<code>構成2</code>…です</td></tr>
     <tr><th scope="row"><span class="ui">［メンバーをコピー］</span></th><td>選んだメンバーの上書きを写した、新しいメンバーを作ります</td></tr>
-    <tr><th scope="row"><span class="ui">［メンバーを削除］</span></th><td>選んだメンバーを消します（<kbd>Ctrl</kbd>+<kbd>Z</kbd> で戻せます）。今ビューに出しているメンバーを消すときは、先に基本に戻します</td></tr>
-    <tr><th scope="row"><span class="ui">［有効にする］</span></th><td>選んだ行を 3D ビューに出します（基本の行も選べます）</td></tr>
-    <tr><th scope="row"><span class="ui">［列を追加］</span></th><td>まだ表に出ていない項目の列を足します。値を入れるまで、列は文書に保存されません</td></tr>
+    <tr><th scope="row"><span class="ui">［メンバーを削除］</span></th><td>選んだメンバーを消します（<kbd>Ctrl</kbd>+<kbd>Z</kbd> で戻せます）。今ビューに出しているメンバーを消すときは、先にベースに戻します</td></tr>
+    <tr><th scope="row"><span class="ui">［有効にする］</span></th><td>選んだ行を 3D ビューに出します（ベースの行も選べます）</td></tr>
+    <tr><th scope="row"><span class="ui">［列を追加］</span></th><td>まだ表に出ていない項目の列を足します。値を入れるまで、列はドキュメントに保存されません</td></tr>
     <tr><th scope="row"><span class="ui">［列を削除］</span></th><td>選んでいるセルの列を外し、その列の全メンバーの上書きを消します（メンバーごとに 1 つの Undo の項目）</td></tr>
     <tr><th scope="row"><span class="ui">［エクスポート］</span></th><td>全メンバーを選んだ状態で、エクスポートのダイアログを開きます（<a href="#export">一括でエクスポート</a>）</td></tr>
   </tbody>
@@ -145,26 +150,29 @@
   <figure id="fig-11_view_plain"><a class="zoom" href="images/11_view_plain.png"><img src="images/11_view_plain.png" alt="Plain。幅 100 mm。中央の穴が無く、穴は 4 つです。" width="460" height="303" loading="lazy"></a><figcaption><span class="figno">図 11-6</span> <code>Plain</code>。幅 100 mm。中央の穴が無く、穴は 4 つです。</figcaption></figure>
 </div>
 <ul>
-  <li><p>基本でないメンバーを出している間は、ブラウザのパーツの行に <code>[Plain]</code> のようにメンバー名が付き、抑制しているフィーチャは灰色の斜体になります。</p></li>
-  <li><p>ステータスバーに、<code>構成: Plain</code> のボタンが出ます。押すと、構成の表が開きます。基本に戻すと消えます。</p></li>
+  <li><p>ベースでないメンバーを出している間は、ブラウザのパーツの行に <code>[Plain]</code> のようにメンバー名が付き、抑制しているフィーチャは灰色の斜体になります。</p></li>
+  <li><p>ステータスバーに、<code>構成: Plain</code> のボタンが出ます。押すと、構成の表が開きます。ベースに戻すと消えます。</p></li>
 </ul>
 <figure id="fig-11_tree_config"><a class="zoom" href="images/11_tree_config.png"><img src="images/11_tree_config.png" alt="ブラウザ。パーツの行に [Plain] が付きます。" width="360" height="302" loading="lazy"></a><figcaption><span class="figno">図 11-7</span> ブラウザ。パーツの行に <code>[Plain]</code> が付きます。</figcaption></figure>
 <figure id="fig-11_status_config"><a class="zoom" href="images/11_status_config.png"><img src="images/11_status_config.png" alt="ステータスバーの右側。構成: Plain のボタン。" width="800" height="28" loading="lazy"></a><figcaption><span class="figno">図 11-8</span> ステータスバーの右側。<code>構成: Plain</code> のボタン。</figcaption></figure>
 <ul>
-  <li><p>切り替えは<strong>表示の変更</strong>で、Undo の項目になりません。ドキュメントは変わらず、スケッチも解き直しません。メンバーの形は、初めて出すときに、基本と違う部分だけを計算します。計算した形は覚えているので、2 回目からはすぐ切り替わります。</p></li>
+  <li><p>切り替えは<strong>表示の変更</strong>で、Undo の項目になりません。ドキュメントは変わりません。メンバーの形は、初めて出すときに、ベースと違う部分だけを計算します。計算した形は覚えているので、2 回目からはすぐ切り替わります。</p></li>
   <li><p>物理プロパティ・iProperties の質量・エクスポートも、今のメンバーの値で出ます（<a href="12_inspect.html">第 12 章</a>）。</p></li>
   <li><p>どのメンバーを出していたかは、ドキュメントに保存されます。</p></li>
 </ul>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>寸法を変えるときは、<strong>全メンバー</strong>が解けるかを確かめます。解けないメンバーがあると、その変更は断られ、「<code>構成 … ではスケッチ … を解けません: …</code>」と出ます。ドキュメントは変わりません。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>ブラウザの<span class="ui">［抑制］</span>・<span class="ui">［抑制解除］</span>（右クリック）と、プロパティ パネルの<span class="ui">［抑制］</span>のチェックは、メンバーを出している間も、<strong>基本</strong>の抑制を変えます。メンバーごとの抑制は、構成の表のチェックで決めます。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>投影したジオメトリを持つスケッチの寸法は、メンバーでは変えられません（「<code>…投影のあるスケッチは基本の構成でだけ解きます</code>」）。そのスケッチは、基本の構成でだけ解かれます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>寸法を変えるときは、<strong>全メンバー</strong>が解けるかを確かめます。解けないメンバーがあると、その変更は断られ、「<code>構成 … ではスケッチ … を解けません: …</code>」と出ます。ドキュメントは変わりません。板の幅のように投影元の形を変えるメンバーでは、解けるかどうかが、形を計算するまで分からないことがあります。そのときは変更を受け付け、そのメンバーを出したときに、解けないスケッチに赤い印と理由が出ます。寸法か投影元の形を変えると直ります。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>ブラウザの<span class="ui">［抑制］</span>・<span class="ui">［抑制解除］</span>（右クリック）と、プロパティ パネルの<span class="ui">［抑制］</span>のチェックは、メンバーを出している間も、<strong>ベース</strong>の抑制を変えます。メンバーごとの抑制は、構成の表のチェックで決めます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>面の輪郭などを投影したスケッチの寸法も、メンバーで変えられます。板の幅を変えるメンバーでは、投影した辺も新しい幅の位置に動きます。その辺から付けた寸法（端から 20 mm の穴など）も付いていきます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>位置の寸法を付けていない図形は、メンバーでほかの寸法を変えても、できるだけ元の場所に残ります。長さだけを決めた穴なら、両側へ同じだけ伸びます。決まった位置に置きたいときは、位置の寸法も付けて<span class="ui">［完全定義］</span>にします。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>投影元の形を変えるメンバーでは、そのスケッチの従動寸法（括弧付きの寸法）を、ほかの式から読めません。読む式があるパーツでは、その上書きは断られ、読んでいる欄の名前が出ます。先に、そのメンバーでその欄の値を決めます。形を決めている寸法かパラメータを読む式に直してもかまいません。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>図面の表題欄の図番・名称・材料は、ビューに描いた構成のものです。部品のタブで見せる構成を替えても、図面は変わりません。</p></aside>
 
 <h2 id="export"><span class="secno">11.5</span> 一括でエクスポートする</h2>
 <p>メンバーを 1 つずつ STEP などのファイルに書き出します。電磁場解析のスタディ（寸法違いのモデルの一括生成）に使います。</p>
 <ol class="steps">
   <li><p>構成の表の<span class="ui">［エクスポート］</span>を押します。エクスポートのダイアログが開き、<span class="ui">［構成ごとにエクスポート］</span>にチェックが入って、全メンバーが選ばれています（リボンの<span class="ui">［管理］</span>タブ →<span class="ui">［挿入］</span>パネル →<span class="ui">［エクスポート］</span>から開いたときは、<span class="ui">［構成ごとにエクスポート］</span>に自分でチェックを入れます）。</p>
     <figure id="fig-11_export_dialog"><a class="zoom" href="images/11_export_dialog.png"><img src="images/11_export_dialog.png" alt="エクスポートのダイアログの下の部分。［構成ごとにエクスポート］に、メンバーの一覧と［ファイル名のテンプレート］があります。その下の［名前付き STEP（部品名 = 領域名）］は、STEP に書く部品名です。" width="520" height="478" loading="lazy"></a><figcaption><span class="figno">図 11-9</span> エクスポートのダイアログの下の部分。<span class="ui">［構成ごとにエクスポート］</span>に、メンバーの一覧と<span class="ui">［ファイル名のテンプレート］</span>があります。その下の<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>は、STEP に書く部品名です。</figcaption></figure></li>
-  <li><p>出力するメンバーのチェックを確かめます。<span class="ui">［すべて選択］</span>・<span class="ui">［選択をすべて解除］</span>で一度に変えられます。基本も書き出すときは、<span class="ui">［ベースの構成を含める］</span>にチェックを入れます。</p></li>
+  <li><p>出力するメンバーのチェックを確かめます。<span class="ui">［すべて選択］</span>・<span class="ui">［選択をすべて解除］</span>で一度に変えられます。ベースも書き出すときは、<span class="ui">［ベースの構成を含める］</span>にチェックを入れます。</p></li>
   <li><p><span class="ui">［ファイル］</span>に出力先（例 <code>C:\work\plate.step</code>）を入れ、<span class="ui">［エクスポート］</span>を押します。</p></li>
 </ol>
 <p>メンバーごとにファイルができます。書き出しは別のプロセスで行うので、ウィンドウは止まりません。</p>
@@ -172,7 +180,7 @@
   <caption>ファイル名の決まり</caption>
   <thead><tr><th>ファイル名のテンプレート</th><th>出力先 <code>plate.step</code> のときのファイル名</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>{name}_{config}</code>（既定）</th><td><code>plate_Short.step</code>・<code>plate_Long.step</code>・<code>plate_Plain.step</code>。基本は <code>plate_Base.step</code></td></tr>
+    <tr><th scope="row"><code>{name}_{config}</code>（既定）</th><td><code>plate_Short.step</code>・<code>plate_Long.step</code>・<code>plate_Plain.step</code>。ベースは <code>plate_Base.step</code></td></tr>
     <tr><th scope="row"><code>{config}-{name}</code></th><td><code>Short-plate.step</code>・<code>Long-plate.step</code>…</td></tr>
   </tbody>
 </table></div>
@@ -216,6 +224,9 @@
 
 <h2 id="cli"><span class="secno">11.6</span> コマンドラインで書き出す</h2>
 <p>ウィンドウを使わずに、メンバーを書き出せます。ドキュメントは変わりません。</p>
+<p>配布版（ZIP を展開したもの）では、PowerShell で <code>EMRM-CAD.exe</code> のあるフォルダへ移り、<code>python -m mcad</code> の代わりに <code>.\EMRM-CAD.exe</code> と打ちます。打つ場所と結果の出方は<a href="18_automation.html#cli">コマンドライン</a>にあります。</p>
+<pre><code>.\EMRM-CAD.exe convert C:\work\plate.mcad C:\work\out.step --all-configs</code></pre>
+<p>開発版（<code>python -m mcad</code>）では、次のように書きます。</p>
 <pre><code>python -m mcad convert plate.mcad out.step --config Long
 python -m mcad convert plate.mcad out.step --config Long --set W=140mm
 python -m mcad convert plate.mcad out.step --all-configs</code></pre>
@@ -231,7 +242,7 @@ python -m mcad convert plate.mcad out.step --all-configs</code></pre>
 <ul>
   <li><p>メンバーの並べ替え、表の列の並びの保存はありません。列は、上書きのある列と、ダイアログを開いている間に足した列が出ます。</p></li>
   <li><p>配列の中の項目（リストの欄の 1 つ 1 つ）は、上書きできません。</p></li>
-  <li><p>構成を持つパーツのコピーと、アセンブリでの構成の選択は、まだありません。</p></li>
+  <li><p>アセンブリに置くときの構成は、<a href="19_assembly.html#place">配置のダイアログ</a>の<span class="ui">［構成］</span>で選びます。<span class="ui">［構成］</span>が出るのは、部品のファイルを選んで置くときだけです。</p></li>
   <li><p>iProperties のダイアログで、メンバーごとにプロパティを編集することはできません。表の<span class="ui">［プロパティ］</span>の列で行います。</p></li>
 </ul>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/parametric_plate.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
@@ -239,8 +250,8 @@ python -m mcad convert plate.mcad out.step --all-configs</code></pre>
 </aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="10_parameters.html"><span class="dir">前の章</span>第 10 章 パラメータと式</a><a class="next" rel="next" href="12_inspect.html"><span class="dir">次の章</span>第 12 章 検査</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="10_parameters.html"><span class="dir">前の章</span>第 10 章 パラメータと式</a><a class="next" rel="next" href="12_inspect.html"><span class="dir">次の章</span>第 12 章 検査</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

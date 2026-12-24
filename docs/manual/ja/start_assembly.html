@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>はじめてのアセンブリ - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li class="current"><a href="start_assembly.html" aria-current="page">はじめてのアセンブリ</a><ol class="toc-sections"><li><a href="start_assembly.html#goal">作るもの</a></li><li><a href="start_assembly.html#new">アセンブリを作って保存する</a></li><li><a href="start_assembly.html#place">板を置く</a></li><li><a href="start_assembly.html#bolt">ボルトを置く</a></li><li><a href="start_assembly.html#insert">ボルトを穴に入れる</a></li><li><a href="start_assembly.html#move">残りの動きを確かめる</a></li><li><a href="start_assembly.html#pattern">4 つの穴に並べる</a></li><li><a href="start_assembly.html#interference">ぶつかりを調べる</a></li><li><a href="start_assembly.html#bom">部品表を見る</a></li><li><a href="start_assembly.html#save">保存する</a></li><li><a href="start_assembly.html#next">次に読む所</a></li></ol></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter ">
+<h1>はじめてのアセンブリ</h1>
+<nav class="pagetoc" aria-label="このページの内容">
+<p class="pagetoc-title">このページの内容</p>
+<ol>
+<li><a href="#goal">作るもの</a></li>
+<li><a href="#new">アセンブリを作って保存する</a></li>
+<li><a href="#place">板を置く</a></li>
+<li><a href="#bolt">ボルトを置く</a></li>
+<li><a href="#insert">ボルトを穴に入れる</a></li>
+<li><a href="#move">残りの動きを確かめる</a></li>
+<li><a href="#pattern">4 つの穴に並べる</a></li>
+<li><a href="#interference">ぶつかりを調べる</a></li>
+<li><a href="#bom">部品表を見る</a></li>
+<li><a href="#save">保存する</a></li>
+<li><a href="#next">次に読む所</a></li>
+</ol>
+</nav>
+<p>ここでは、<a href="03_first_part.html">第 3 章</a>で作った板に、ボルトを 4 本取り付けます。部品を置く → 合わせる → 並べる → 調べる、というアセンブリの一通りの流れを、写真を見ながら順に操作します。所要時間は 15〜20 分です。</p>
+
+<h2 id="goal">作るもの</h2>
+<p>100 × 60 × 10 mm の板の 4 つの穴に、M8 の六角ボルトを入れます。部品を組み合わせたドキュメントを<strong>アセンブリ</strong>と呼びます。部品とは別のファイルになります。</p>
+<figure id="fig-start_assembly_result"><a class="zoom" href="images/start_assembly_result.png"><img src="images/start_assembly_result.png" alt="できあがりの形。板は 1 枚、ボルトは 4 本です。" width="700" height="480" loading="lazy"></a><figcaption><span class="figno">図 1</span> できあがりの形。板は 1 枚、ボルトは 4 本です。</figcaption></figure>
+<p>使うのは、第 3 章で保存した板のファイルです。ここでは <code>my_plate.mcad</code> という名前だとして説明します。ボルトは、EMRM-CAD に入っている<strong>標準部品</strong>（規格の寸法でできた部品）を使うので、作る必要はありません。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>板をまだ作っていないときは、<a href="00_intro.html#samples">試用の題材</a>の <code>plate_with_holes.mcad</code> を開き、<span class="ui">［名前を付けて保存］</span>で自分のフォルダに <code>my_plate.mcad</code> の名前で保存します。同じ形の板です。</p></aside>
+
+<h2 id="new">アセンブリを作って保存する</h2>
+<p>部品を置く前に、アセンブリのファイルを保存します。板の<strong>ファイルの場所</strong>を覚えておくために、アセンブリの場所が決まっている必要があるからです。</p>
+<ol class="steps">
+  <li><p>画面の左上の<span class="ui">［ファイル］</span>を押して、<span class="ui">［新規アセンブリ］</span>を選びます。空のビューと、リボンの<span class="ui">［アセンブリ］</span>タブが出ます。</p></li>
+  <li><p><kbd>Ctrl</kbd>+<kbd>S</kbd>を押します。<strong>板のファイルと同じフォルダ</strong>に、<code>my_assembly.mcad</code> という名前で保存します。</p></li>
+</ol>
+<p>ビューの上のタブの名前が、<span class="ui doc">［my_assembly］</span>に変わります。</p>
+
+<h2 id="place">板を置く</h2>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［コンポーネント］</span>パネル → <span class="ui">［配置］</span></span>をクリックします。部品を選ぶダイアログが開きます。</p></li>
+  <li><p><span class="ui">［ファイルから］</span>を押して、<code>my_plate.mcad</code> を選びます。<span class="ui">［配置の方法］</span>は、上の<span class="ui">［参照する（元のファイルの変更を［更新］で取り込みます）］</span>のままにします。あとで板を直したとき、アセンブリにも取り込めます。</p>
+    <figure id="fig-start_assembly_place"><a class="zoom" href="images/start_assembly_place.png"><img src="images/start_assembly_place.png" alt="板のファイルを選んだところ。ファイルの場所の下に、部品の名前が出ます。" width="440" height="378" loading="lazy"></a><figcaption><span class="figno">図 2</span> 板のファイルを選んだところ。ファイルの場所の下に、部品の名前が出ます。</figcaption></figure></li>
+  <li><p><span class="ui">［OK］</span>を押します。板が置かれます。</p></li>
+  <li><p><kbd>Esc</kbd>を押して、配置を終えます。ビューの中でマウスを動かすと、2 枚目の板が半透明でカーソルに付いてきます。クリックすると、その所に置かれます。置いてしまったら、<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻します。</p></li>
+  <li><p><span class="ui">［ホーム ビュー］</span>（<kbd>F6</kbd>）を押すと、板の全体が斜めから見えます。</p></li>
+</ol>
+<figure id="fig-start_assembly_plate"><a class="zoom" href="images/start_assembly_plate.png"><img src="images/start_assembly_plate.png" alt="最初に置いた部品は、自動で［固定］されます（1）。ほかの部品は、この板を基準に合わせます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 3</span> 最初に置いた部品は、自動で<span class="ui">［固定］</span>されます（1）。ほかの部品は、この板を基準に合わせます。</figcaption></figure>
+<p>ブラウザの行 <span class="ui doc">［my_plate:1］</span> は、「板の 1 つ目」という意味です。後ろの「自由度 0」は、動ける向きが無いことを表します。</p>
+
+<h2 id="bolt">ボルトを置く</h2>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［コンポーネント］</span>パネル → <span class="ui">［標準部品］</span></span>をクリックします。</p></li>
+  <li><p>左の一覧で<span class="ui">［六角ボルト（全ねじ）］</span>を選びます。右の<span class="ui">［サイズ］</span>で <code>M8</code>、<span class="ui">［長さ］</span>で <code>25 mm</code> を選びます。</p>
+    <figure id="fig-start_assembly_standard"><a class="zoom" href="images/start_assembly_standard.png"><img src="images/start_assembly_standard.png" alt="標準部品のダイアログ。下の橙色の文は、規格の本で確かめてほしい値の知らせです。この練習では、そのまま進めます。" width="760" height="460" loading="lazy"></a><figcaption><span class="figno">図 4</span> 標準部品のダイアログ。下の橙色の文は、規格の本で確かめてほしい値の知らせです。この練習では、そのまま進めます。</figcaption></figure></li>
+  <li><p><span class="ui">［OK］</span>を押します。<strong>この時点では、ボルトはまだ置かれていません。</strong>ビューの中でマウスを動かすと、ボルトが半透明でカーソルに付いてきます。</p></li>
+  <li><p>ビューの、板の右下の何もない所をクリックします。クリックした所に、ボルトが 1 本置かれます。</p></li>
+  <li><p><kbd>Esc</kbd>を押して、配置を終えます。</p></li>
+</ol>
+<p>ブラウザに、ボルトの行 <span class="ui doc">［JIS B 1180 M8x25 (full):1］</span> が増えます。後ろに「自由度 6」と出ます（文字が切れているときは、行にマウスを重ねると、名前と自由度が全部出ます。ブラウザとビューの境目を右へドラッグして、幅を広げてもかまいません）。まだ何にも合わせていないので、前後・左右・上下に動き、3 つの向きに回れるという意味です。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>自分で作った部品を足すときも、同じ流れです。<span class="ui">［配置］</span>→<span class="ui">［ファイルから］</span>→<span class="ui">［OK］</span>→ビューをクリック、の順に操作します。</p></aside>
+
+<h2 id="insert">ボルトを穴に入れる</h2>
+<p>部品どうしを合わせる決まりを<strong>拘束</strong>と呼びます。ボルトを穴に入れるときは、拘束の<span class="ui">［挿入］</span>を使います。穴の縁の円と、ボルトの頭の下の円を選ぶと、中心と高さが一度に合います。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［関係］</span>パネル → <span class="ui">［拘束］</span></span>をクリックします（1）。左に<span class="ui">［プロパティ］</span>のパネルが出ます。</p></li>
+  <li><p>パネルの上の<span class="ui">［挿入］</span>タブを押します（2）。</p></li>
+  <li><p>板の上の面で、いちばん左の<strong>穴の縁の円</strong>をクリックします（3）。円が緑になり、パネルの<span class="ui">［選択 1］</span>に入ります。</p>
+    <figure id="fig-start_assembly_insert"><a class="zoom" href="images/start_assembly_insert.png"><img src="images/start_assembly_insert.png" alt="穴の縁の円をクリックしたところ。次は［選択 2］に、ボルトの円を入れます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 5</span> 穴の縁の円をクリックしたところ。次は<span class="ui">［選択 2］</span>に、ボルトの円を入れます。</figcaption></figure></li>
+  <li><p><kbd>Shift</kbd>を押しながらマウスの中ボタン（ホイール）を押して、<strong>上へ</strong>ドラッグします。視点が回り、板とボルトが下から見えます。</p></li>
+  <li><p>ボルトの頭の下で、<strong>軸の付け根の円</strong>にマウスを重ねます。円の色が変わったら、クリックします。小さくて選びにくいときは、ホイールで拡大します。</p>
+    <figure id="fig-start_assembly_under_head"><a class="zoom" href="images/start_assembly_under_head.png"><img src="images/start_assembly_under_head.png" alt="下から見たところ。軸の付け根の円にマウスを重ねると、色が変わります。" width="700" height="480" loading="lazy"></a><figcaption><span class="figno">図 6</span> 下から見たところ。軸の付け根の円にマウスを重ねると、色が変わります。</figcaption></figure></li>
+  <li><p>ボルトが穴に入った形が、ビューに出ます。パネルの<span class="ui">［OK］</span>を押します。</p></li>
+  <li><p><span class="ui">［ホーム ビュー］</span>（<kbd>F6</kbd>）で、元の向きに戻します。ボルトの頭が、板の上の面に載っています。</p></li>
+</ol>
+<p><strong>動いたのはボルトだけです。</strong>板は固定されているので動きません。選ぶ順を逆にしても、同じ結果になります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>違う所を選んだときは、パネルの<span class="ui">［外す］</span>を押して選び直します。<span class="ui">［挿入］</span>で使うのは円だけです。平らな面をクリックすると、パネルに理由が出て、<span class="ui">［選択 1］</span>には入りません。そのまま、円をクリックします。</p></aside>
+
+<h2 id="move">残りの動きを確かめる</h2>
+<p>ボルトの行の後ろが「自由度 1」に変わりました。残った 1 つの動きを、目で確かめます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［自由度］</span></span>をクリックします。ボルトのまわりに、回転を表す弧が出ます。</p>
+    <figure id="fig-start_assembly_inserted"><a class="zoom" href="images/start_assembly_inserted.png"><img src="images/start_assembly_inserted.png" alt="ボルトが穴に入りました。青い弧は、残っている動きが「軸のまわりの回転」だけであることを表します。" width="700" height="480" loading="lazy"></a><figcaption><span class="figno">図 7</span> ボルトが穴に入りました。青い弧は、残っている動きが「軸のまわりの回転」だけであることを表します。</figcaption></figure></li>
+  <li><p>ボルトの頭の上で左ボタンを押したまま、横へ動かします。ボルトが、穴の中でくるくる回ります。触ったボルトは青くなり、そばに小さなボタンの列が出ます。ここでは使わないので、<kbd>Esc</kbd>を押して消します。</p></li>
+  <li><p>もう一度<span class="ui">［自由度］</span>を押して、弧を消します。</p></li>
+</ol>
+<p>板の上から同じようにドラッグしても、板は動きません。画面の左下に「固定したコンポーネントは動かせません。先に固定を解除してください」と出ます。</p>
+
+<h2 id="pattern">4 つの穴に並べる</h2>
+<p>残りの 3 本は、<strong>パターン</strong>（同じ間隔で並べる操作）で作ります。穴の間隔は、横が 70 mm、縦が 30 mm です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［パターン］</span>パネル → <span class="ui">［パターン］</span></span>をクリックします。</p></li>
+  <li><p>ビューでボルトをクリックします。パネルの<span class="ui">［コンポーネント］</span>に入ります。</p></li>
+  <li><p>パネルの<span class="ui">［列の方向］</span>の欄をクリックします。ブラウザの上のほうの<span class="ui">［原点］</span>を左の矢印で開いて、<span class="ui">［X 軸］</span>をクリックします。</p></li>
+  <li><p><span class="ui">［列の個数］</span>に <code>2</code>、<span class="ui">［列の間隔］</span>に <code>70</code> と入れます。</p></li>
+  <li><p><span class="ui">［行の方向］</span>の欄をクリックして、ブラウザの<span class="ui">［Y 軸］</span>をクリックします。<span class="ui">［行の個数］</span>に <code>2</code>、<span class="ui">［行の間隔］</span>に <code>30</code> と入れます。</p>
+    <figure id="fig-start_assembly_pattern"><a class="zoom" href="images/start_assembly_pattern.png"><img src="images/start_assembly_pattern.png" alt="4 本の位置が、半透明で出ます。穴の上に無いときは、［反転］にチェックを入れるか、間隔を直します。いちばん左の穴でない穴にボルトを入れたときも、［反転］で向きを直せます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 8</span> 4 本の位置が、半透明で出ます。穴の上に無いときは、<span class="ui">［反転］</span>にチェックを入れるか、間隔を直します。いちばん左の穴でない穴にボルトを入れたときも、<span class="ui">［反転］</span>で向きを直せます。</figcaption></figure></li>
+  <li><p><span class="ui">［OK］</span>を押します。4 つの穴に、ボルトが入ります。</p></li>
+</ol>
+
+<h2 id="interference">ぶつかりを調べる</h2>
+<p>部品どうしが重なっていないかを、計算で確かめます。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［検査］</span>タブ → <span class="ui">［干渉］</span>パネル → <span class="ui">［干渉解析］</span></span>をクリックします。</p></li>
+  <li><p>何も選ばずに、<span class="ui">［解析］</span>を押します。全部の部品の組を調べます。</p></li>
+  <li><p>「干渉はありません。」と出ることを確かめて、<span class="ui">［閉じる］</span>を押します。</p></li>
+</ol>
+<figure id="fig-start_assembly_interference"><a class="zoom" href="images/start_assembly_interference.png"><img src="images/start_assembly_interference.png" alt="干渉解析の結果。［接触］は、頭の下の面が板に触れているだけで、重なってはいないという意味です。" width="700" height="470" loading="lazy"></a><figcaption><span class="figno">図 9</span> 干渉解析の結果。<span class="ui">［接触］</span>は、頭の下の面が板に触れているだけで、重なってはいないという意味です。</figcaption></figure>
+
+<h2 id="bom">部品表を見る</h2>
+<p><strong>部品表</strong>は、使っている部品と数の一覧です。</p>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［アセンブリ］</span>タブ → <span class="ui">［管理］</span>パネル → <span class="ui">［部品表］</span></span>をクリックします。画面の下に、表が出ます。</p></li>
+  <li><p>板が 1、ボルトが 4 になっていることを確かめます。</p>
+    <figure id="fig-start_assembly_bom"><a class="zoom" href="images/start_assembly_bom.png"><img src="images/start_assembly_bom.png" alt="部品表。項目 2 がボルトで、［数量］は 4 です。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 10</span> 部品表。項目 2 がボルトで、<span class="ui">［数量］</span>は 4 です。</figcaption></figure></li>
+  <li><p>もう一度<span class="ui">［部品表］</span>を押して、表を閉じます。</p></li>
+</ol>
+
+<h2 id="save">保存する</h2>
+<p><kbd>Ctrl</kbd>+<kbd>S</kbd>を押します。これで、板のファイルとアセンブリのファイルがそろいました。アセンブリは板のファイルを参照しているので、<strong>2 つのファイルは同じフォルダに置いたまま</strong>にします。渡すときも、一緒に渡します。</p>
+<p>板を直したくなったら、板のファイルを開いて直し、保存します。アセンブリに戻ると、板の行が<span class="ui">［更新可能］</span>になります。行を右クリックして<span class="ui">［更新］</span>を選ぶと、直した形になります。</p>
+
+<h2 id="next">次に読む所</h2>
+<ul>
+  <li><p>組立図を描く: <a href="19_assembly.html#assembly-drawing">第 19 章の組立図</a>。図面が初めてなら、先に<a href="start_drawing.html">はじめての図面</a>を試してください。</p></li>
+  <li><p>面をそろえる・回る部品を作る: <a href="19_assembly.html#constrain">拘束</a>と<a href="19_assembly.html#joint">ジョイント</a></p></li>
+  <li><p>ほかの操作を探す: <a href="19_assembly.html">第 19 章</a>の初めの表</p></li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="start_drawing.html"><span class="dir">前のページ</span>はじめての図面</a><a class="next" rel="next" href="04_sketch.html"><span class="dir">次の章</span>第 4 章 スケッチ</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>

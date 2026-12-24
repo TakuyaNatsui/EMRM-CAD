@@ -156,7 +156,7 @@ li { margin: 0.25em 0; }
 li > p { margin: 0.4em 0; }
 strong { font-weight: 700; }
 code, pre { font-family: var(--mono); font-size: 0.9em; }
-code { background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 4px; }
+code { background: var(--code-bg); padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }  /* 続いた英数字も幅で折り返す */
 pre { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.55; }
 pre code { background: none; padding: 0; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
@@ -217,6 +217,7 @@ figcaption { margin-top: 0.4em; font-size: 0.88rem; color: var(--muted); line-he
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; line-height: 1.6; }
 caption { text-align: left; font-weight: 700; padding: 0.3em 0; }
 th, td { padding: 0.4rem 0.7rem; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+th code, td code { overflow-wrap: break-word; }                /* 表の列を 1 字の幅までは縮めない（狭ければ表が横に動く） */
 thead th { background: var(--bg-soft); white-space: nowrap; }
 tbody th { font-weight: 600; background: var(--bg); }
 tr.group th { background: var(--accent-soft); }
@@ -225,6 +226,8 @@ table.commands, table.params, table.keys { font-size: 0.88rem; }
 .cid { display: block; font-size: 0.78em; font-weight: 400; color: var(--muted); }
 .cid code { background: none; padding: 0; }
 .where { color: var(--muted); font-size: 0.9rem; }
+.guide { display: block; margin-top: 0.15em; }
+p.where .guide { display: inline; color: var(--fg); }
 
 /* ---- ページ内の目次・前後の章 ---- */
 .pagetoc { max-width: 42em; margin: 1.2em 0 1.8em; padding: 0.7rem 1.1rem; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; font-size: 0.92rem; }
@@ -246,6 +249,14 @@ p.stub { color: var(--muted); font-style: italic; padding: 0.6rem 1rem; border: 
 .cover .subtitle { margin: -0.4em 0 0.2em; font-size: 1.15rem; color: var(--muted); }
 .cover .version { margin: 0 0 1em; font-size: 0.9rem; color: var(--muted); }
 .cover .lead { max-width: 40em; }
+.first { max-width: 48em; margin: 1.6em 0; padding: 0.7rem 1.2rem 0.9rem; background: var(--tip-bg); border-left: 5px solid var(--tip); border-radius: 0 8px 8px 0; }
+.first .first-title { margin: 0; padding: 0; border: 0; background: none; font-size: 1.15rem; color: var(--tip); }
+.first > p { margin: 0.2em 0 0.5em; }
+.first > ol + p { margin: 0.8em 0 0; }
+.first ol { margin: 0; }
+.first li { margin: 0.35em 0; }
+.first li a { font-weight: 700; }
+.first .summary { display: block; font-size: 0.9rem; color: var(--muted); }
 .contents { list-style: none; padding: 0; max-width: 48em; }
 .contents > li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
 .contents .chapter-link { font-size: 1.08rem; font-weight: 700; text-decoration: none; }
@@ -276,6 +287,8 @@ p.stub { color: var(--muted); font-style: italic; padding: 0.6rem 1rem; border: 
 @media (max-width: 520px) {
   .topbar .brand { display: none; }
   ol.steps > li { padding-left: 2.4rem; }
+  thead th { white-space: normal; }
+  th code, td code { overflow-wrap: anywhere; }
 }
 
 /* ---- 印刷 ---- */
@@ -289,7 +302,10 @@ p.stub { color: var(--muted); font-style: italic; padding: 0.6rem 1rem; border: 
   a[href]::after { content: none; }
   h1, h2, h3 { break-after: avoid; }
   h2 { background: none; }
-  figure, table, aside, pre, tr { break-inside: avoid; }
+  figure, aside, tr { break-inside: avoid; }                    /* 長い表は途中で分けてよい（丸ごと次のページへ送ると、前のページが空く） */
+  thead { display: table-header-group; }                        /* 分かれた表の見出しは、どのページにも出す */
+  pre { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; }     /* 紙は横に動かせない */
+  th code, td code { overflow-wrap: anywhere; }
   figure img { border-color: #999; }
   .table-wrap { overflow: visible; }
   .ui { color: #000; background: #eee; border-color: #999; }

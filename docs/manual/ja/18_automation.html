@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -43,7 +46,7 @@
 <li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
 <li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
 <li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
-<li class="current"><a href="18_automation.html" aria-current="page"><span class="chno">第 18 章</span> 自動化</a><ol class="toc-sections"><li><a href="18_automation.html#console"><span class="secno">18.1</span> Python コンソール</a></li><li><a href="18_automation.html#group"><span class="secno">18.2</span> まとめて 1 つの Undo にする</a></li><li><a href="18_automation.html#script-api"><span class="secno">18.3</span> スクリプトの API</a></li><li><a href="18_automation.html#assembly-script"><span class="secno">18.4</span> アセンブリのスクリプト</a></li><li><a href="18_automation.html#macro"><span class="secno">18.5</span> マクロの記録</a></li><li><a href="18_automation.html#cli"><span class="secno">18.6</span> コマンドライン</a></li><li><a href="18_automation.html#plugin"><span class="secno">18.7</span> プラグインを読み込む</a></li></ol></li>
+<li class="current"><a href="18_automation.html" aria-current="page"><span class="chno">第 18 章</span> 自動化</a><ol class="toc-sections"><li><a href="18_automation.html#console"><span class="secno">18.1</span> Python コンソール</a></li><li><a href="18_automation.html#group"><span class="secno">18.2</span> まとめて 1 つの Undo にする</a></li><li><a href="18_automation.html#script-api"><span class="secno">18.3</span> スクリプトの API</a></li><li><a href="18_automation.html#macro"><span class="secno">18.4</span> マクロの記録</a></li><li><a href="18_automation.html#cli"><span class="secno">18.5</span> コマンドライン</a></li><li><a href="18_automation.html#plugin"><span class="secno">18.6</span> プラグインを読み込む</a></li><li><a href="18_automation.html#assembly-script"><span class="secno">18.7</span> アセンブリのスクリプト</a></li></ol></li>
 <li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
 <li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
 <li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
@@ -65,16 +68,20 @@
 <li class="sub"><a href="#console-keys">コンソールの操作</a></li>
 <li><a href="#group"><span class="secno">18.2</span> まとめて 1 つの Undo にする</a></li>
 <li><a href="#script-api"><span class="secno">18.3</span> スクリプトの API</a></li>
-<li><a href="#assembly-script"><span class="secno">18.4</span> アセンブリのスクリプト</a></li>
-<li><a href="#macro"><span class="secno">18.5</span> マクロの記録</a></li>
-<li><a href="#cli"><span class="secno">18.6</span> コマンドライン</a></li>
+<li><a href="#macro"><span class="secno">18.4</span> マクロの記録</a></li>
+<li><a href="#cli"><span class="secno">18.5</span> コマンドライン</a></li>
+<li class="sub"><a href="#cli-where">打つ場所（配布版と開発版）</a></li>
 <li class="sub"><a href="#cli-check">check</a></li>
 <li class="sub"><a href="#cli-convert">convert</a></li>
 <li class="sub"><a href="#cli-exit">終了コードと注意</a></li>
-<li><a href="#plugin"><span class="secno">18.7</span> プラグインを読み込む</a></li>
+<li><a href="#plugin"><span class="secno">18.6</span> プラグインを読み込む</a></li>
+<li><a href="#assembly-script"><span class="secno">18.7</span> アセンブリのスクリプト</a></li>
+<li class="sub"><a href="#assembly-script-files">例の部品を作る</a></li>
+<li class="sub"><a href="#assembly-script-constrain">例: 拘束とコネクタを作る</a></li>
 </ol>
 </nav>
 <p>この章では、操作を Python で自動化する方法を説明します。コンソールからスクリプトでモデルを作り、操作をマクロとして記録し、コマンドラインから EMRM-CAD を起動せずに再計算や書き出しを行います。読み終えると、決まった形を何度も作る作業や、たくさんのファイルの変換を自動にできます。</p>
+<p>この章は、Python を少し書ける人向けです。画面の操作だけで使う人は、読まなくてもかまいません。</p>
 
 <h2 id="console"><span class="secno">18.1</span> Python コンソール</h2>
 <p>画面の下に Python コンソールを出して、EMRM-CAD の中で Python を実行します。スクリプトで行った操作は、画面での操作と同じに、元に戻したり、変更履歴に出たりします。</p>
@@ -89,15 +96,15 @@
   <tbody>
     <tr><th scope="row"><code>app</code></th><td>アプリケーション全体。ドキュメントを作る・開く・まとめて 1 つの Undo にする、など</td></tr>
     <tr><th scope="row"><code>doc</code></th><td>今のドキュメント。タブを替えると、そのドキュメントに替わります</td></tr>
-    <tr><th scope="row"><code>part</code></th><td>今のドキュメントの最初のパーツ（<code>Part1</code>）</td></tr>
+    <tr><th scope="row"><code>part</code></th><td>今のドキュメントの最初のパーツ（<code>Part1</code>）。部品が無いか 2 つ以上あるアセンブリでは <code>None</code> です。そのときは <code>doc.parts["部品の名前"]</code> で取り出します</td></tr>
     <tr><th scope="row"><code>sel</code></th><td>今の選択</td></tr>
-    <tr><th scope="row"><code>mcad</code>・<code>Datum</code>・<code>N_</code></th><td>mcad のモジュール、原点の平面などの参照（<code>Datum("origin.XY")</code>）、翻訳の印</td></tr>
+    <tr><th scope="row"><code>mcad</code>・<code>Datum</code></th><td>mcad のモジュール、原点の平面などの参照（<code>Datum("origin.XY")</code>）</td></tr>
   </tbody>
 </table></div>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p><code>help(part.extrude)</code> のように <code>help</code> を使うと、フィーチャの関数の引数（欄の名前・単位・選択肢・既定値）が出ます。</p></aside>
 
 <h3 id="console-example">例: 板と穴を作る</h3>
-<p>100 × 60 × 10 mm の板に、φ10 の貫通穴を 4 つ開けます。第 3 章の手順と同じ形です。次のコードを、コンソールに貼り付けます（複数行をまとめて貼り付けられます）。</p>
+<p>100 × 60 × 10 mm の板に、φ10 の貫通穴を 4 つ開けます。第 3 章の手順と同じ形です。例は今の部品にそのまま形を足すので、先に<span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span></span>で空のパーツを開きます。次に、下のコードを全部コピーし、コンソールの入力欄で <kbd>Ctrl</kbd>+<kbd>V</kbd> を押します。複数行は、貼り付けるとすぐに全部が実行されます。</p>
 <pre><code>with app.group("板と穴"):
     with part.new_sketch(Datum("origin.XY")) as sk:
         r = sk.rectangle((0, 0), (100, 60))
@@ -130,6 +137,7 @@ print(sum(b.volume for b in part.bodies))</code></pre>
   <thead><tr><th>キー</th><th>動作</th></tr></thead>
   <tbody>
     <tr><th scope="row"><kbd>Enter</kbd></th><td>1 行を実行します。ブロック（<code>with</code>・<code>for</code> など）は <code>...</code> の続きの行になり、空の行で実行します</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>V</kbd></th><td>貼り付けます。複数行のときは、すぐに全部を実行します。途中でエラーになると、そこで止まり、残りは実行しません。文法の誤りがあれば、何も実行しません</td></tr>
     <tr><th scope="row"><kbd>↑</kbd>・<kbd>↓</kbd></th><td>前に入力した行を呼び出します（履歴は <code>%APPDATA%\mcad\console_history.txt</code> に最大 500 行）</td></tr>
     <tr><th scope="row"><kbd>Tab</kbd></th><td>名前を補完します（行の先頭では字下げ）</td></tr>
     <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>L</kbd></th><td>出力欄を消します</td></tr>
@@ -154,7 +162,7 @@ print(sum(b.volume for b in part.bodies))</code></pre>
 </ul>
 
 <h2 id="script-api"><span class="secno">18.3</span> スクリプトの API</h2>
-<p>コンソールで使う API は、公開 API 1.x（<code>mcad.api.script</code>。今は 1.13）です。1.x の間は、機能が足されるだけで、今ある名前と引数は変わりません。画面で行える操作は、すべてこの API を通ります。主な名前は次のとおりです。</p>
+<p>コンソールで使う API は、公開 API 1.x（<code>mcad.api.script</code>）です。1.x の間は、機能が足されるだけで、今ある名前と引数は変わりません。画面で行える操作は、すべてこの API を通ります。主な名前は次のとおりです。</p>
 <div class="table-wrap"><table>
   <caption>主なオブジェクトと関数</caption>
   <thead><tr><th>オブジェクト</th><th>主なもの</th></tr></thead>
@@ -188,106 +196,36 @@ print(sum(b.volume for b in part.bodies))</code></pre>
     <tr><td><code>primitive_box</code>・<code>primitive_cylinder</code>・<code>primitive_sphere</code></td><td><span class="ui">［直方体］</span>・<span class="ui">［円柱］</span>・<span class="ui">［球］</span></td><td><code>primitive_torus</code>・<code>primitive_cone</code>・<code>primitive_wedge</code></td><td><span class="ui">［トーラス］</span>・<span class="ui">［円錐］</span>・<span class="ui">［くさび］</span></td></tr>
   </tbody>
 </table></div>
-<p>ドキュメントを変える操作（寸法の名前・パラメータ・構成・ボディ名・外観・表示など）は、<code>doc</code> の関数にもなっています。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです（<code>doc.body_rename(element=part, body="…", name="Vacuum")</code>・<code>doc.config_add(element=part, name="Short")</code>）。ほかの操作は <code>doc.run("操作の ID", 引数…)</code> で呼べます。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>引数の名前（<code>depth1</code>・<code>end</code> など）と選択肢の値は、<code>help</code> の出力で確かめます。値を間違えると、どの欄が間違いかが誤りの文で分かります。</p></aside>
+<p>ドキュメントを変える操作（寸法の名前・パラメータ・構成・ボディ名・外観・表示など）は、<code>doc</code> の関数にもなっています。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです（<code>doc.body_rename(element=part, body=part.bodies[0], name="Vacuum")</code>・<code>doc.config_add(element=part, name="Short")</code>）。ほかの操作は <code>doc.run("操作の ID", 引数…)</code> で呼べます。</p>
+<p>値を変えた次の行で書き出すと、変えた後の形が書かれます。計算の終わりを待つ <code>recompute()</code> は要りません。待つ間も画面は動きます。途中でやめるときは <kbd>Ctrl</kbd>+<kbd>C</kbd> を押します。次の例は、パラメータ <code>W</code> で幅を決めた板を作り、幅を 4 通りに変えながら STEP を 4 つ書きます。先に新しいパーツを開いて保存してから、全部をコピーして貼り付けます。ファイルは、保存したドキュメントと同じフォルダにできます。</p>
+<pre><code>w = doc.param_add("W", "100 mm")
+with part.new_sketch(Datum("origin.XY")) as sk:
+    r = sk.rectangle((0, 0), (100, 60))
+    _ = sk.constrain.fix(r.corner(0))
+    _ = sk.dim.distance(r.bottom, "W")        # 幅の寸法に W を使う
+    _ = sk.dim.distance(r.left, "60 mm")
 
-<h2 id="assembly-script"><span class="secno">18.4</span> アセンブリのスクリプト</h2>
-<p>アセンブリの拘束・コネクタ・名前は、<code>doc</code> の関数で作ります（部品のフィーチャの関数 <code>part.<em>名前</em>(…)</code> とは別です）。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです。拘束とコネクタを作る関数は、フィーチャを返します（<code>.fid</code> が ID、<code>.update(欄=値)</code> で編集）。</p>
+_ = part.extrude(sk.profile(), depth1="10 mm")
+for size in (80, 100, 120, 150):
+    _ = doc.param_set(w, expr=f"{size} mm")
+    _ = doc.export("step", f"plate_{size}.step")</code></pre>
+<p>もうあるパラメータを使うときは、最初の 1 行を <code>w = next(p.id for p in doc.state.parameters() if p.name == "W")</code> に替え、板を作る行を消します。</p>
 <div class="table-wrap"><table>
-  <caption>アセンブリの関数と画面の操作</caption>
-  <thead><tr><th>関数</th><th>画面の操作</th></tr></thead>
+  <caption>書き出しの形式の名前（<code>doc.export</code> の 1 つ目の引数）</caption>
+  <thead><tr><th>書くもの</th><th>形式の名前</th></tr></thead>
   <tbody>
-    <tr><td><code>doc.asm_place(path=…)</code></td><td><span class="ui">［配置］</span>（戻り値の <code>"occurrence"</code> がコンポーネントの ID、<code>"kind"</code> が <code>"part"</code> か <code>"assembly"</code>）。<code>path</code> にアセンブリのファイルを渡すと、サブアセンブリとして置きます。<code>assembly=</code>（置き先のサブアセンブリの ID。省くとルート）・<code>element=</code>（このドキュメントの部品かサブアセンブリ）・<code>transform=</code>・<code>ground=</code>・<code>name=</code>があります</td></tr>
-    <tr><td><code>doc.asm_new_subassembly(name=…)</code></td><td><span class="ui">［作成］</span>。戻り値は <code>{"element": 定義の ID, "occurrence": 出現の ID, "grounded": 真偽}</code>。<code>assembly=</code>で置き先、<code>ground=True</code>（既定）で原点に固定、<code>ground=False</code>で <code>transform=</code> の位置に固定しないで置きます。<code>name</code> を省くと、日本語の画面では「アセンブリ1」・「アセンブリ2」…、英語の画面では <code>Assembly1</code>・<code>Assembly2</code>…</td></tr>
-    <tr><td><code>doc.asm_new_part(name=…, on=…, constrain=True)</code></td><td><span class="ui">［作成］</span>で<span class="ui">［種類］</span>を<span class="ui">［パーツ］</span>にした操作（<a href="19_assembly.html#create-part">第 19 章</a>）。空の部品とコンポーネントを作ります。<code>on</code>は、置く面（<code>OccurrenceRef((コンポーネントの ID,), 面)</code>。平らな面か作業平面）で、省くと原点に固定して置きます。<code>constrain</code>（既定は<code>True</code>）が真で<code>on</code>があれば、部品の XY 平面と面を<span class="ui">［メイト］</span>（フラッシュ）で拘束して固定せず、偽なら固定します。<code>assembly=</code>で置き先を決められ、<code>name</code>の既定は「部品1」の形です。戻り値は <code>{"element": 部品の ID, "occurrence": 出現の ID, "grounded": 真偽, "constraint": 拘束の ID か None}</code>。画面の操作は、このあとインプレース編集に入ります（スクリプトは入りません）</td></tr>
-    <tr><td><code>doc.asm_copy(occurrences, delta=…, assembly=…)</code></td><td>コピーと貼り付け・<kbd>Ctrl</kbd>+ドラッグ（<a href="19_assembly.html#copy">第 19 章</a>）。<code>occurrences</code>は出現の ID（パターンの要素は <code>o5@f12[2,1]</code>）、<code>delta</code>は動かす量の 4 × 4 の行列、<code>assembly</code>は置き先です。戻り値は、新しい出現の ID の列（元と同じ順）です</td></tr>
-    <tr><td><code>doc.asm_pattern_linear(seeds, dir1, …)</code><br><code>doc.asm_pattern_circular(seeds, axis, …)</code></td><td><span class="ui">［パターン］</span>の<span class="ui">［矩形状］</span>・<span class="ui">［円形状］</span>。パターンのフィーチャを返します（<code>.fid</code> が ID）。引数は、付録 C の欄と同じです（<code>seeds</code>・<code>dir1</code>・<code>count1</code>・<code>length1</code>・<code>measure1</code>・<code>dir2</code>…、<code>axis</code>・<code>count</code>・<code>angle</code>・<code>placement</code>・<code>skip</code>）</td></tr>
-    <tr><td><code>doc.asm_pattern_skip(pattern, elements, skip=True)</code></td><td><span class="ui">［要素を抑制］</span>・<span class="ui">［要素の抑制を解除］</span>。<code>elements</code>は<code>["2,1", "3,2"]</code>（円形状は<code>["3"]</code>）。方向 2 の無い矩形状は、番号を 1 つ（<code>"2"</code>）でも書けます（<code>"2,1"</code>と同じ）。方向 2 があるときは<code>i,j</code>の形で書きます（「要素 … の書き方が違います。i,j の形で 2 つの番号を書いてください」と断ります。欄の<code>skip</code>に直接<code>"2"</code>と書くと、方向 2 があっても<code>2,1</code>と読みます）。<code>skip=False</code>で戻します</td></tr>
-    <tr><td><code>doc.asm_pattern_independent(pattern, elements)</code></td><td><span class="ui">［独立］</span>。戻り値は <code>{"occurrences": 新しい出現の ID, "segments": 元の要素の区間, "skipped": 外した番号}</code>（並びは対応します）</td></tr>
-    <tr><td><code>doc.asm_mate(first, second, solution=…)</code></td><td><span class="ui">［拘束］</span>の<span class="ui">［メイト］</span>タブ</td></tr>
-    <tr><td><code>doc.asm_mate_angle(first, second, angle=…)</code></td><td>同じ、<span class="ui">［角度］</span>タブ</td></tr>
-    <tr><td><code>doc.asm_mate_insert(first, second, solution=…)</code></td><td>同じ、<span class="ui">［挿入］</span>タブ</td></tr>
-    <tr><td><code>doc.asm_mate_tangent(first, second, solution=…)</code></td><td>同じ、<span class="ui">［正接］</span>タブ</td></tr>
-    <tr><td><code>doc.asm_connector(ref, …)</code></td><td><span class="ui">［コネクタ］</span></td></tr>
-    <tr><td><code>doc.asm_joint_rigid(first, second, …)</code><br><code>doc.asm_joint_revolute(…)</code><br><code>doc.asm_joint_slider(…)</code><br><code>doc.asm_joint_cylindrical(…)</code><br><code>doc.asm_joint_planar(…)</code><br><code>doc.asm_joint_ball(…)</code></td><td><span class="ui">［ジョイント］</span>の種類のアイコン（<span class="ui">［リジッド］</span>・<span class="ui">［回転］</span>・<span class="ui">［スライダ］</span>・<span class="ui">［円柱状］</span>・<span class="ui">［平面］</span>・<span class="ui">［玉］</span>）。<code>first</code>・<code>second</code>は原点。<code>flip=</code>（<span class="ui">［接続を反転］</span>）・<code>gap=</code>・<code>as_built=</code>（<span class="ui">［現在の位置のまま］</span>）と、制限の引数（<code>use_angle_start=</code>・<code>angle_start=</code>・<code>use_angle_current=</code>・<code>angle_current=</code>・<code>use_angle_end=</code>・<code>angle_end=</code>、線形は <code>use_linear_start=</code> など）を持ちます。制限の引数があるのは、角度が<span class="ui">［回転］</span>と<span class="ui">［円柱状］</span>、線形が<span class="ui">［スライダ］</span>と<span class="ui">［円柱状］</span>だけです</td></tr>
-    <tr><td><code>doc.asm_move_many(transforms, joints=…)</code></td><td>ドラッグの確定と同じ操作。<code>transforms</code>（コンポーネントの ID → 4 × 4 の行列）と、<code>joints</code>（ジョイントの ID → 積算の角 [rad]）を、1 つの履歴にまとめて書きます。<code>joints</code>は <code>{fid: rad}</code> でも <code>[[fid, rad], …]</code> でも構いません</td></tr>
-    <tr><td><code>doc.asm_suppress_and_solve(fids)</code></td><td>拘束の診断の<span class="ui">［抑制して解く］</span></td></tr>
-    <tr><td><code>doc.asm_flip_constraint(fid)</code></td><td><span class="ui">［解の切替］</span>（切り替えた後の解の名前を返します）</td></tr>
-    <tr><td><code>doc.asm_rename(occurrence, name)</code></td><td><span class="ui">［コンポーネントの名前を変更］</span></td></tr>
+    <tr><th scope="row">部品・アセンブリの形</th><td><code>step</code>・<code>iges</code>・<code>brep</code>・<code>stl</code>・<code>threemf</code>（.3mf）・<code>obj</code>・<code>ply</code></td></tr>
+    <tr><th scope="row">3D ビューの画像</th><td><code>png</code>・<code>jpg</code></td></tr>
+    <tr><th scope="row">図面</th><td><code>drawing.pdf</code>・<code>drawing.dxf</code>・<code>drawing.svg</code>・<code>drawing.png</code></td></tr>
   </tbody>
 </table></div>
-<p>拘束の<code>first</code>・<code>second</code>には、コンポーネントの中の面などを <code>OccurrenceRef((コンポーネントの ID,), 面)</code> で渡します。面は、部品のフィーチャの <code>faces("top")</code>・<code>faces("wall")</code>・<code>faces("side")</code> で取れます。コネクタを使う拘束（メイト・角度・挿入）には、<code>doc.asm_connector</code> が返したフィーチャをそのまま渡せます（ID の文字列でも構いません）。正接はコネクタを受けず、理由を付けて断ります。次の例は、板の穴の壁にピンを正接し、板の上面にコネクタを作ります。例の板は <code>primitive_box</code> で作った直方体、ピンは <code>primitive_cylinder</code> で作った円柱です（<code>faces("top")</code>・<code>faces("side")</code> は、直方体と円柱の面の名前です）。この章の「例: 板と穴を作る」のように押し出しで作った板では、上面は <code>faces("end")</code> で取ります（<code>faces("top")</code> は範囲外になります）。</p>
-<pre><code>from mcad.api import OccurrenceRef
+<p>知らない形式の名前を書くと、使える名前を並べて断ります。</p>
+<p>図面（PDF・DXF・SVG・PNG）と 3D ビューの画像は、前に出ているタブを書きます。別のドキュメントのタブが前にあるときは、書かずに誤りを知らせます。</p>
+<p><code>doc.run("file.save_all")</code> は、保存していない変更のあるドキュメントを全部保存します。ファイルの無いドキュメントがあるときは、<code>paths=</code> で保存先を渡します。例: <code>doc.run("file.save_all", paths={doc.state.doc_uuid: r"C:\work\a.mcad"})</code>（<code>doc.state.doc_uuid</code> は、そのドキュメントの ID です）。ファイルの無いドキュメントが 2 つ以上あるときは、全部の保存先を渡します。渡さないと、何も書かずに誤りになります。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>引数の名前（<code>depth1</code>・<code>end</code> など）と選択肢の値は、<code>help</code> の出力で確かめます。値を間違えると、どの欄が間違いかが誤りの文で分かります。</p></aside>
 
-plate = doc.asm_place(path=r"C:\work\plate.mcad")      # 最初のコンポーネントは原点に固定されます
-pin = doc.asm_place(path=r"C:\work\pin.mcad")
-doc.recompute()
-plate_part, pin_part = doc.parts["板"], doc.parts["ピン"]
-wall = next(f for f in plate_part.features if f.type_id == "part.hole").faces("wall")[0]
-side = pin_part.features[0].faces("side")[0]
-top = plate_part.features[0].faces("top")[0]
-tangent = doc.asm_mate_tangent(OccurrenceRef((plate["occurrence"],), wall),
-                               OccurrenceRef((pin["occurrence"],), side), solution="outside")
-c1 = doc.asm_connector(OccurrenceRef((plate["occurrence"],), top), offset_x="30 mm")
-doc.recompute()
-print(doc.asm_flip_constraint(tangent))                  # inside（内側）に切り替わります
-doc.asm_rename(pin["occurrence"], "ピン A")</code></pre>
-<ul>
-  <li><p>コネクタを 2 つ作ってメイトでつなぐときは、<code>doc.asm_mate(ca, cb, solution="mate")</code> のように、作ったコネクタをそのまま渡します。<code>flip=True</code>・<code>rotation="90"</code>・<code>offset_z="2 mm"</code> で反転・回転・オフセットを付けられます。</p></li>
-  <li><p>拘束を足したあとに結果を使うときは、<code>doc.recompute()</code> か <code>doc.wait()</code> で、拘束の解が出るまで待ちます（画面でも、解が出てから次の操作をする、と同じです）。</p></li>
-  <li><p><code>doc.asm_rename</code> は、同じ名前のコンポーネントがあるとき、名前が空のときに、理由を付けて断ります。</p></li>
-</ul>
-<p>ジョイントは、原点を結んで動き方を決めます。部品の原点は <code>DatumRef("origin")</code> で渡します（円のエッジや円筒の面は、拘束と同じく <code>OccurrenceRef</code> に面・エッジを入れます）。次の例は、板と腕を回転ジョイントで結び、腕を回した状態を、積算の角と一緒に書きます。</p>
-<pre><code>import math
-from mcad.api import DatumRef, OccurrenceRef
-
-origin = DatumRef("origin")                              # 部品の原点
-base = doc.asm_place(path=r"C:\work\base.mcad")          # 最初のコンポーネントは原点に固定されます
-arm = doc.asm_place(path=r"C:\work\arm.mcad")
-doc.recompute()
-hinge = doc.asm_joint_revolute(OccurrenceRef((arm["occurrence"],), origin),
-                               OccurrenceRef((base["occurrence"],), origin), flip=True,
-                               use_angle_start=True, angle_start="-30 deg",
-                               use_angle_end=True, angle_end="60 deg")
-doc.recompute()
-c, s = math.cos(math.radians(40)), math.sin(math.radians(40))
-turned = (c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)   # Z 軸のまわりに −40° 回した行列
-doc.asm_move_many({arm["occurrence"]: turned}, joints={hinge.fid: math.radians(40)})   # 40° 開いた状態を、1 つの履歴で書く</code></pre>
-<ul>
-  <li><p>積算の角は、<code>回転</code>・<code>円柱状</code>・<code>平面</code>のジョイントだけが持ちます。<code>joints</code> に別のフィーチャの ID、積算の角を持たないジョイント（<code>スライダ</code>・<code>リジッド</code>・<code>玉</code>。理由にジョイントの名前が出ます）、有限でない数や大きすぎる数（1e15 rad を越える）、数の文字列、同じジョイントを 2 度渡すと、理由を付けて断り、何も書きません。<code>transforms</code>と<code>joints</code>の両方が空のときも断ります。</p></li>
-  <li><p>角だけを書くときは、<code>doc.asm_move_many((), joints={hinge.fid: rad})</code> です。コンポーネントは動かさず、積算の角だけを書きます。向きと食い違う値を書くと、次の解でジョイントが積算の角に従って動くことがあるので、<code>transforms</code>と一緒に渡す形を勧めます。</p></li>
-  <li><p>ジョイントの積算の角は、ほかの式から読めません（<code>${回転1.accum}</code> と書くと、読む側が評価できずエラーになります）。<code>accum</code> の欄には、定数（数や、<code>2*pi*3 rad</code> のような参照を含まない式）だけを書けます。ほかの欄やパラメータは読めません。値は有限で、1e15 rad 以内にします。前の版などで範囲の外の値が入ったファイルは、その値を 0 と読み、次の解やドラッグの確定で今の角に書き直します。積算の角が 1e15 rad を越える回し方をしたときは、積算の角を書かずにそのままにします（コンポーネントは動きます）。</p></li>
-  <li><p><code>as_built=True</code> で作るときは、<code>built_tx</code> など（現在の位置のずれ）を渡さなければ、今のコンポーネントの位置から自動で入ります。</p></li>
-</ul>
-
-<p>サブアセンブリとパターンは、次のように書きます。<code>seeds</code>は、パターンにするコンポーネントの ID の列（このアセンブリの直下のコンポーネント）です。方向は、アセンブリの原点の軸は <code>OccurrenceRef((), DatumRef("origin.X"))</code>、コンポーネントの面やエッジは <code>OccurrenceRef((コンポーネントの ID,), 面)</code> で渡します。</p>
-<pre><code>from mcad.api import DatumRef, OccurrenceRef
-
-base = doc.asm_place(path=r"C:\work\base.mcad")              # 最初のコンポーネントは原点に固定されます
-pin = doc.asm_place(path=r"C:\work\pin.mcad")
-doc.recompute()
-pat = doc.asm_pattern_linear([pin["occurrence"]], OccurrenceRef((), DatumRef("origin.X")),
-                             count1=3, length1="20 mm",
-                             dir2=OccurrenceRef((), DatumRef("origin.Y")), count2=2, length2="20 mm",
-                             skip="2,2")                      # 列 3 × 行 2。要素 [2,2] は外します
-doc.recompute()
-doc.asm_pattern_skip(pat, ["3,1"])                            # 要素 [3,1] も外します
-new = doc.asm_pattern_independent(pat, ["1,2"])               # 要素 [1,2] を、同じ位置のふつうのコンポーネントにします
-sub = doc.asm_place(path=r"C:\work\hinge.mcad")              # アセンブリのファイル = サブアセンブリ
-empty = doc.asm_new_subassembly(name="Frame")                 # 空のサブアセンブリ（原点に固定）
-doc.asm_place(path=r"C:\work\plate.mcad", assembly=empty["element"])    # その中へ部品を置く
-doc.asm_copy([pin["occurrence"]], delta=(1, 0, 0, 50, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))   # X へ 50 mm 動かした写し</code></pre>
-<ul>
-  <li><p>パターンの方向がコンポーネントの面のときは、パターンを作ったあとに <code>doc.recompute()</code> か <code>doc.wait()</code> で、結果が届くまで待ちます。待たずに保存して開き直すと、次に何か操作をするまで、要素が出ません。アセンブリの原点の軸と平面を方向にしたときは、待たなくても要素が出ます。</p></li>
-  <li><p>パターンの要素への拘束は、要素の出現の ID（<code>o5@f12[2,1]</code>。<code>o5</code> がシード、<code>f12</code> がパターン、<code>[2,1]</code> が列と行の番号）を <code>OccurrenceRef</code> の ID の列に入れて渡します。要素を外す・個数を減らすと、その拘束は参照が切れ、戻すと付きます。</p></li>
-  <li><p>パターンの要素は、<code>doc.asm_move</code>・<code>doc.asm_ground</code>・<code>doc.asm_rename</code>・<code>doc.asm_remove</code>で扱えません（「… はパターン … の要素です。要素を抑制するか独立にしてください」）。<code>doc.asm_pattern_skip</code>か<code>doc.asm_pattern_independent</code>を使います。シード（<code>seeds</code>の 1 つ目の要素 <code>[1,1]</code>）は、抑制も独立もできません。</p></li>
-  <li><p><code>doc.asm_copy</code>の置き先が、コピーするものを含むサブアセンブリのときは、理由を付けて断ります。コピーは、固定・抑制・拘束を写しません。</p></li>
-  <li><p>画面でパターン・要素の抑制と独立・コピーを行った操作は、マクロに記録して再生できます（記録の前にあったコンポーネントを指すものは、同じドキュメントだけで再生できます）。</p></li>
-  <li><p>公開 API は 1.13 です（パターンの<code>seeds</code>の欄の型 <code>OccurrenceListParam</code> を足しました。1.0 の名前と引数は変わりません）。</p></li>
-</ul>
-
-<h2 id="macro"><span class="secno">18.5</span> マクロの記録</h2>
-<p>画面で行った操作を、マクロとして記録して、ファイルに保存できます。保存したファイルは、スクリプトの手順として読み返せます。</p>
+<h2 id="macro"><span class="secno">18.4</span> マクロの記録</h2>
+<p>画面で行った操作を、マクロとして記録して、ファイルに保存できます。今は記録だけで、再生するコマンドはまだありません。同じ作業を繰り返すときは、記録したファイルを手本にして、スクリプトに書き直します。</p>
 <figure id="fig-18_ribbon_macro"><a class="zoom" href="images/18_ribbon_macro.png"><img src="images/18_ribbon_macro.png" alt="リボンの［ツール］タブの［マクロ］パネル。コンソールの開閉・記録・保存があります。" width="226" height="90" loading="lazy"></a><figcaption><span class="figno">図 18-5</span> リボンの<span class="ui">［ツール］</span>タブの<span class="ui">［マクロ］</span>パネル。コンソールの開閉・記録・保存があります。</figcaption></figure>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［マクロ］</span>パネル → <span class="ui">［マクロを記録］</span></span>をクリックします。「…のマクロを記録しています。停止するには、コマンドをもう一度実行してください」と知らせが出ます。</p></li>
@@ -295,7 +233,7 @@ doc.asm_copy([pin["occurrence"]], delta=(1, 0, 0, 50, 0, 1, 0, 0, 0, 0, 1, 0, 0,
   <li><p>もう一度<span class="ui">［マクロを記録］</span>をクリックします。「マクロの記録を停止しました（4 ステップ）」のように、ステップの数が出ます。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［マクロ］</span>パネル → <span class="ui">［マクロを保存］</span></span>をクリックし、保存先と名前を入力します。拡張子は <code>.mcadmacro.json</code> です。</p></li>
 </ol>
-<pre><code>{"format": "mcad-macro", "version": 1, "app_version": "0.1.0.dev0", "api_version": "1.13",
+<pre><code>{"format": "mcad-macro", "version": 1, "app_version": "0.2.2", "api_version": "1.16",
  "steps": [
    {"action": "sketch.create", "bind": {"result": "$f1"},
     "args": {"element": "E1", "placement": {"$d": "origin.XY"}}},
@@ -307,14 +245,21 @@ doc.asm_copy([pin["occurrence"]], delta=(1, 0, 0, 50, 0, 1, 0, 0, 0, 0, 1, 0, 0,
 <ul>
   <li><p>記録するのは、<strong>記録を始めたドキュメント</strong>への、確定した操作です。マウスの途中の動きではなく、ツールで確定した結果（スケッチの図形・押し出しの値など）です。</p></li>
   <li><p>ファイルの保存・開く・エクスポート・終了のような、ドキュメントの外に作用する操作は、記録されません。ダイアログ（<span class="ui">［パラメータ］</span>・<span class="ui">［材料］</span>・<span class="ui">［構成］</span>・<span class="ui">［単位］</span>・参照の修復など）を開く操作そのものは記録されませんが、ダイアログの中で値を変えた操作は記録されます。書き出しのダイアログで書き出しても、記録されません。アセンブリの<span class="ui">［作成］</span>は新しいサブアセンブリを作る操作（<code>asm.new_subassembly</code>）か新しい部品を作る操作（<code>asm.new_part</code>）として、<span class="ui">［編集］</span>と<span class="ui">［戻る］</span>（インプレース編集に入る・戻る。<code>asm.enter_in_place</code>・<code>asm.exit_in_place</code>）は表示の状態を変えるだけなので記録されず、<span class="ui">［自由移動］</span>の右クリックの<span class="ui">［完了］</span>は部品を動かす操作（<code>asm.move</code>）として記録されます。</p></li>
-  <li><p>操作で作られたもの（スケッチ・フィーチャ）は、<code>$f1</code> のような記号で書かれ、再生のときに新しく作られたものに置き換わります。記録の前からあったものを使った操作は、同じドキュメントだけで再生できます。</p></li>
+  <li><p>操作で作られたもの（スケッチ・フィーチャ）は、<code>$f1</code> のような記号で書かれます。記録の前からあったものは、そのドキュメントの中の ID で書かれます。</p></li>
 </ul>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>マクロを再生するコマンド（画面）は、今の EMRM-CAD にはありません。今後の予定です。再生するときは、ドキュメントの外へ書く操作（ファイルの保存・エクスポートなど）を含むマクロは、実行する前に確認する仕組みになっています。同じ作業を繰り返すときは、今は、記録したファイルの手順を見ながら、スクリプトに書き直します。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>スクリプトでマクロを再生すると、全部のステップを 1 回の<span class="ui">［元に戻す］</span>で戻せます。途中のステップが失敗すると、全部が取り消されます。アセンブリのドキュメントでは、ステップごとに計算の結果を待って拘束を解くので、面合わせの後に固定・削除・抑制・自由移動をする手順も、記録したときと同じ配置になります。その分だけ、部品のドキュメントより時間がかかります。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>同じ配置になるのは、操作の結果が出てから次の操作をして記録したときです。スクリプトを記録するときは、操作の間に <code>doc.wait()</code> を入れてください。記録の間の<span class="ui">［元に戻す］</span>は記録されないので、戻した操作も再生されます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p><span class="ui">［すべて保存］</span>と<span class="ui">［直前のコマンドを繰り返す］</span>は、記録されません。</p></aside>
 
-<h2 id="cli"><span class="secno">18.6</span> コマンドライン</h2>
-<p>画面を出さずに、ドキュメントの再計算の確認と、書き出しを行えます。バッチ処理や、大量のファイルの変換に使います。配布版では、<code>python -m mcad</code> を <code>EMRM-CAD.exe</code> に読み替えます。</p>
+<h2 id="cli"><span class="secno">18.5</span> コマンドライン</h2>
+<p>画面を出さずに、ドキュメントの再計算の確認と、書き出しを行えます。バッチ処理や、大量のファイルの変換に使います。</p>
+<h3 id="cli-where">打つ場所（配布版と開発版）</h3>
+<p>配布版（ZIP を展開したもの）では、次のように打ちます。</p>
+<ol class="steps">
+  <li><p>エクスプローラーで、<code>EMRM-CAD.exe</code> のあるフォルダを開きます。</p></li>
+  <li><p>アドレス バーに <code>powershell</code> と打って <kbd>Enter</kbd> を押します。そのフォルダで PowerShell が開きます。</p></li>
+  <li><p>例えば <code>.\EMRM-CAD.exe convert C:\work\plate.mcad C:\work\plate.step</code> と打って <kbd>Enter</kbd> を押します。結果の文が、同じ窓に出ます。</p></li>
+</ol>
+<p>先頭の <code>.\</code> は「このフォルダの」という意味で、省けません。EMRM-CAD は画面のアプリなので、結果が出る前に次の入力の行が出ることがあります。結果が出るまで待ちます。</p>
+<p>開発版（ソースから動かすもの）では、<code>.\EMRM-CAD.exe</code> の代わりに <code>python -m mcad</code> と打ちます。下の例は、この書き方です。</p>
 <div class="table-wrap"><table>
   <caption>コマンド</caption>
   <thead><tr><th>コマンド</th><th>動作</th></tr></thead>
@@ -388,7 +333,7 @@ python -m mcad convert plate_configs.mcad out\plate.step --all-configs</code></p
   <li><p>ヘッドレスのコマンドは、ドキュメントを書き換えず、ロックもかけません。画面の EMRM-CAD で開いている最中のファイルにも使えます（保存前の変更は含みません）。</p></li>
 </ul>
 
-<h2 id="plugin"><span class="secno">18.7</span> プラグインを読み込む</h2>
+<h2 id="plugin"><span class="secno">18.6</span> プラグインを読み込む</h2>
 <p>プラグインは、フィーチャ・コマンド・出力形式などを足す Python のコードです。起動のときに、画面のアプリにも、<code>check</code>・<code>convert</code> にも読み込ませます。</p>
 <pre><code>python -m mcad --plugin C:\plugins\my_plugin.py
 python -m mcad --plugin my_package --plugin C:\plugins\other
@@ -397,7 +342,7 @@ python -m mcad --entry-point-plugins</code></pre>
 <ul>
   <li><p><code>--plugin</code> には、モジュール名（<code>pkg.mod</code>）、パッケージのフォルダ、<code>.py</code> のファイルを渡します。繰り返して複数を読めます。形状を計算する別プロセスにも、同じプラグインが読み込まれます。</p></li>
   <li><p><code>--entry-point-plugins</code> は、インストールされた配布物が <code>mcad.plugins</code> の entry point に登録したプラグインを、まとめて読みます。指定しなければ読みません。</p></li>
-  <li><p>プラグインは、対応する mcad の API の版を宣言します（<code>PluginInfo</code> の <code>api_version</code>。たとえば <code>"&gt;=1.0,&lt;2.0"</code>）。宣言がない・この mcad の API（1.0）に合わないプラグインは、読み込まれず、知らせが出ます（「プラグイン … は対応する mcad の API の版を宣言していません」「…の API の版が合いません。プラグインを更新してください」）。読み込めなかったことは、画面では警告の知らせ、コマンドラインでは標準エラーの <code>note:</code> で分かります。</p></li>
+  <li><p>プラグインは、対応する mcad の API の版を宣言します（<code>PluginInfo</code> の <code>api_version</code>。たとえば <code>"&gt;=1.0,&lt;2.0"</code>）。宣言がない・この mcad の API の版に合わないプラグインは、読み込まれず、知らせが出ます（「プラグイン … は対応する mcad の API の版を宣言していません」「プラグイン … が対応する mcad の API は … ですが、この EMRM-CAD の API は … です。プラグインを更新してください」）。読み込めなかったことは、画面では警告の知らせ、コマンドラインでは標準エラーの <code>note:</code> で分かります。</p></li>
   <li><p>最小のプラグインは、次の形です。<code>register</code> の中で、拡張点（フィーチャの型など）を登録します。</p></li>
 </ul>
 <pre><code>from mcad.api import PluginInfo
@@ -407,12 +352,134 @@ PLUGIN_INFO = PluginInfo("my.plugin", "1.0", api_version="&gt;=1.0,&lt;2.0")
 
 def register(ctx):
     pass     # ctx に、フィーチャの型・コマンドなどを登録する</code></pre>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>プラグインは、EMRM-CAD と同じ権限で動く Python のコードです。信頼できるものだけを読み込みます。プラグインのフィーチャを使ったドキュメントを、プラグインなしで開くと、そのフィーチャは「型が使えないので、変えずに残します」と知らせて、編集できない状態で残ります（プラグインを入れれば、また使えます）。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>プラグインは、EMRM-CAD と同じ権限で動く Python のコードです。信頼できるものだけを読み込みます。プラグインのフィーチャを使ったドキュメントを、プラグインなしで開くと、そのフィーチャは「… 型 '…' が使えないので、変えずに残します」と知らせて、編集できない状態で残ります（プラグインを入れれば、また使えます）。</p></aside>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>補完用の型情報（<code>.pyi</code>）は、開発版の <code>typings\mcad</code> にあります。エディタに読み込むと、<code>part.extrude(…)</code> などの引数が補完されます。</p></aside>
 
+<h2 id="assembly-script"><span class="secno">18.7</span> アセンブリのスクリプト</h2>
+<p>アセンブリの拘束・コネクタ・名前は、<code>doc</code> の関数で作ります（部品のフィーチャの関数 <code>part.<em>名前</em>(…)</code> とは別です）。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです。拘束とコネクタを作る関数は、フィーチャを返します（<code>.fid</code> が ID、<code>.update(欄=値)</code> で編集）。</p>
+<div class="table-wrap"><table>
+  <caption>アセンブリの関数と画面の操作</caption>
+  <thead><tr><th>関数</th><th>画面の操作</th></tr></thead>
+  <tbody>
+    <tr><td><code>doc.asm_place(path=…)</code></td><td><span class="ui">［配置］</span>（戻り値の <code>"occurrence"</code> がコンポーネントの ID、<code>"kind"</code> が <code>"part"</code> か <code>"assembly"</code>）。<code>path</code> にアセンブリのファイルを渡すと、サブアセンブリとして置きます。<code>assembly=</code>（置き先のサブアセンブリの ID。省くとルート）・<code>element=</code>（このドキュメントの部品かサブアセンブリ）・<code>transform=</code>・<code>ground=</code>・<code>name=</code>・<code>configuration=</code>（構成の ID。<code>doc.config_add</code> が返す値です。名前では選べません。例 <code>"g5"</code>）があります</td></tr>
+    <tr><td><code>doc.asm_new_subassembly(name=…)</code></td><td><span class="ui">［作成］</span>。戻り値は <code>{"element": 定義の ID, "occurrence": 出現の ID, "grounded": 真偽}</code>。<code>assembly=</code>で置き先、<code>ground=True</code>（既定）で原点に固定、<code>ground=False</code>で <code>transform=</code> の位置に固定しないで置きます。<code>name</code> を省くと、日本語の画面では「アセンブリ1」・「アセンブリ2」…、英語の画面では <code>Assembly1</code>・<code>Assembly2</code>…</td></tr>
+    <tr><td><code>doc.asm_new_part(name=…, on=…, constrain=True)</code></td><td><span class="ui">［作成］</span>で<span class="ui">［種類］</span>を<span class="ui">［パーツ］</span>にした操作（<a href="19_assembly.html#create-part">第 19 章</a>）。空の部品とコンポーネントを作ります。<code>on</code>は、置く面（<code>OccurrenceRef((コンポーネントの ID,), 面)</code>。平らな面か作業平面）で、省くと原点に固定して置きます。<code>constrain</code>（既定は<code>True</code>）が真で<code>on</code>があれば、部品の XY 平面と面を<span class="ui">［メイト］</span>（フラッシュ）で拘束して固定せず、偽なら固定します。<code>assembly=</code>で置き先を決められ、<code>name</code>の既定は「部品1」の形です。戻り値は <code>{"element": 部品の ID, "occurrence": 出現の ID, "grounded": 真偽, "constraint": 拘束の ID か None}</code>。画面の操作は、このあとインプレース編集に入ります（スクリプトは入りません）</td></tr>
+    <tr><td><code>doc.asm_copy(occurrences, delta=…, assembly=…)</code></td><td>コピーと貼り付け・<kbd>Ctrl</kbd>+ドラッグ（<a href="19_assembly.html#copy">第 19 章</a>）。<code>occurrences</code>は出現の ID（パターンの要素は <code>o5@f12[2,1]</code>）、<code>delta</code>は動かす量の 4 × 4 の行列、<code>assembly</code>は置き先です。戻り値は、新しい出現の ID の列（元と同じ順）です</td></tr>
+    <tr><td><code>doc.asm_pattern_linear(seeds, dir1, …)</code><br><code>doc.asm_pattern_circular(seeds, axis, …)</code></td><td><span class="ui">［パターン］</span>の<span class="ui">［矩形状］</span>・<span class="ui">［円形状］</span>。パターンのフィーチャを返します（<code>.fid</code> が ID）。引数は、付録 C の欄と同じです（<code>seeds</code>・<code>dir1</code>・<code>count1</code>・<code>length1</code>・<code>measure1</code>・<code>dir2</code>…、<code>axis</code>・<code>count</code>・<code>angle</code>・<code>placement</code>・<code>skip</code>）</td></tr>
+    <tr><td><code>doc.asm_pattern_skip(pattern, elements, skip=True)</code></td><td><span class="ui">［要素を抑制］</span>・<span class="ui">［要素の抑制を解除］</span>。<code>elements</code>は<code>["2,1", "3,2"]</code>（円形状は<code>["3"]</code>）。方向 2 の無い矩形状は、番号を 1 つ（<code>"2"</code>）でも書けます（<code>"2,1"</code>と同じ）。方向 2 があるときは<code>i,j</code>の形で書きます（「要素 … の書き方が違います。i,j の形で 2 つの番号を書いてください」と断ります。欄の<code>skip</code>に直接<code>"2"</code>と書くと、方向 2 があっても<code>2,1</code>と読みます）。<code>skip=False</code>で戻します</td></tr>
+    <tr><td><code>doc.asm_pattern_independent(pattern, elements)</code></td><td><span class="ui">［独立］</span>。戻り値は <code>{"occurrences": 新しい出現の ID, "segments": 元の要素の区間, "skipped": 外した番号}</code>（並びは対応します）</td></tr>
+    <tr><td><code>doc.asm_mate(first, second, solution=…)</code></td><td><span class="ui">［拘束］</span>の<span class="ui">［メイト］</span>タブ</td></tr>
+    <tr><td><code>doc.asm_mate_angle(first, second, angle=…)</code></td><td>同じ、<span class="ui">［角度］</span>タブ</td></tr>
+    <tr><td><code>doc.asm_mate_insert(first, second, solution=…)</code></td><td>同じ、<span class="ui">［挿入］</span>タブ</td></tr>
+    <tr><td><code>doc.asm_mate_tangent(first, second, solution=…)</code></td><td>同じ、<span class="ui">［正接］</span>タブ</td></tr>
+    <tr><td><code>doc.asm_connector(ref, …)</code></td><td><span class="ui">［コネクタ］</span></td></tr>
+    <tr><td><code>doc.asm_joint_rigid(first, second, …)</code><br><code>doc.asm_joint_revolute(…)</code><br><code>doc.asm_joint_slider(…)</code><br><code>doc.asm_joint_cylindrical(…)</code><br><code>doc.asm_joint_planar(…)</code><br><code>doc.asm_joint_ball(…)</code></td><td><span class="ui">［ジョイント］</span>の種類のアイコン（<span class="ui">［リジッド］</span>・<span class="ui">［回転］</span>・<span class="ui">［スライダ］</span>・<span class="ui">［円柱状］</span>・<span class="ui">［平面］</span>・<span class="ui">［玉］</span>）。<code>first</code>・<code>second</code>は原点。<code>flip=</code>（<span class="ui">［接続を反転］</span>）・<code>gap=</code>・<code>as_built=</code>（<span class="ui">［現在の位置のまま］</span>）と、制限の引数（<code>use_angle_start=</code>・<code>angle_start=</code>・<code>use_angle_current=</code>・<code>angle_current=</code>・<code>use_angle_end=</code>・<code>angle_end=</code>、線形は <code>use_linear_start=</code> など）を持ちます。制限の引数があるのは、角度が<span class="ui">［回転］</span>と<span class="ui">［円柱状］</span>、線形が<span class="ui">［スライダ］</span>と<span class="ui">［円柱状］</span>だけです</td></tr>
+    <tr><td><code>doc.asm_move_many(transforms, joints=…)</code></td><td>ドラッグの確定と同じ操作。<code>transforms</code>（コンポーネントの ID → 4 × 4 の行列）と、<code>joints</code>（ジョイントの ID → 積算の角 [rad]）を、1 つの履歴にまとめて書きます。<code>joints</code>は <code>{fid: rad}</code> でも <code>[[fid, rad], …]</code> でも構いません</td></tr>
+    <tr><td><code>doc.asm_suppress_and_solve(fids)</code></td><td>拘束の診断の<span class="ui">［抑制して解く］</span></td></tr>
+    <tr><td><code>doc.asm_flip_constraint(fid)</code></td><td><span class="ui">［解の切替］</span>（切り替えた後の解の名前を返します）</td></tr>
+    <tr><td><code>doc.asm_rename(occurrence, name)</code></td><td><span class="ui">［コンポーネントの名前を変更］</span></td></tr>
+  </tbody>
+</table></div>
+<p>拘束の<code>first</code>・<code>second</code>には、コンポーネントの中の面などを <code>OccurrenceRef((コンポーネントの ID,), 面)</code> で渡します。面は、部品のフィーチャの <code>faces("top")</code>・<code>faces("wall")</code>・<code>faces("side")</code> で取れます。コネクタを使う拘束（メイト・角度・挿入）には、<code>doc.asm_connector</code> が返したフィーチャをそのまま渡せます（ID の文字列でも構いません）。正接はコネクタを受けず、理由を付けて断ります。コンポーネントの原点の平面・軸・点は <code>OccurrenceRef((コンポーネントの ID,), DatumRef("origin.XY"))</code>（<code>origin.X</code>・<code>origin</code> など）、作業フィーチャは <code>DatumRef("f4")</code> のように部品の中のフィーチャの ID で渡します。UCS を座標系として渡すときは <code>DatumRef.frame_of("f7")</code> です。</p>
+
+<h3 id="assembly-script-files">例の部品を作る</h3>
+<p>下の例を試すには、先に部品のファイルを作ります。<code>C:\work</code> のフォルダを作ります。保存していないドキュメントがあるとコードが途中で止まるので、先に保存するか閉じます。次のコードをコンソールに貼り付けます。</p>
+<pre><code>def keep(d, name):                                       # C:\work に保存する
+    d.recompute()
+    d.run("file.save_all", paths={d.state.doc_uuid: rf"C:\work\{name}.mcad"})
+
+d = app.new_document()                                   # 板: 直方体に、φ10 の貫通穴を 1 つ
+box = d.part.primitive_box(length="100 mm", width="60 mm", height="10 mm")
+d.recompute()
+with d.part.new_sketch(box.faces("top")[0]) as hs:
+    _ = hs.point(15, 15)
+
+_ = d.part.hole(hs.points(), diameter="10 mm", end="through_all")
+keep(d, "plate")
+d = app.new_document()                                   # ピン: φ10 × 30 の円柱
+_ = d.part.primitive_cylinder(diameter="10 mm", height="30 mm")
+keep(d, "pin")
+d = app.new_document()                                   # 台と腕（ジョイントの例で使う）
+_ = d.part.primitive_box(length="100 mm", width="60 mm", height="10 mm")
+keep(d, "base")
+d = app.new_document()
+_ = d.part.primitive_box(length="80 mm", width="10 mm", height="10 mm")
+keep(d, "arm")</code></pre>
+
+<h3 id="assembly-script-constrain">例: 拘束とコネクタを作る</h3>
+<p><span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span>の▼ → <span class="ui">［新規アセンブリ］</span></span>で新しいアセンブリを開き、次の例を貼り付けます。板の穴の壁にピンを正接し、板の上面にコネクタを作ります。<code>faces("top")</code>・<code>faces("side")</code> は、直方体と円柱の面の名前です。この章の「例: 板と穴を作る」のように押し出しで作った板では、上面は <code>faces("end")</code> で取ります（<code>faces("top")</code> は範囲外になります）。</p>
+<pre><code>from mcad.api import OccurrenceRef
+
+plate = doc.asm_place(path=r"C:\work\plate.mcad")      # 最初のコンポーネントは原点に固定されます
+pin = doc.asm_place(path=r"C:\work\pin.mcad")
+doc.recompute()
+plate_part, pin_part = doc.part_of(plate["element"]), doc.part_of(pin["element"])
+wall = next(f for f in plate_part.features if f.type_id == "part.hole").faces("wall")[0]
+side = pin_part.features[0].faces("side")[0]
+top = plate_part.features[0].faces("top")[0]
+tangent = doc.asm_mate_tangent(OccurrenceRef((plate["occurrence"],), wall),
+                               OccurrenceRef((pin["occurrence"],), side), solution="outside")
+c1 = doc.asm_connector(OccurrenceRef((plate["occurrence"],), top), offset_x="30 mm")
+doc.recompute()
+print(doc.asm_flip_constraint(tangent))                  # inside（内側）に切り替わります
+doc.asm_rename(pin["occurrence"], "ピン A")</code></pre>
+<ul>
+  <li><p>部品の名前で取り出すときは <code>doc.parts["plate"]</code> と書きます。名前は、部品の名前を変えていなければファイルの名前です。</p></li>
+  <li><p>コネクタを 2 つ作ってメイトでつなぐときは、<code>doc.asm_mate(ca, cb, solution="mate")</code> のように、作ったコネクタをそのまま渡します。<code>flip=True</code>・<code>rotation="90"</code>・<code>offset_z="2 mm"</code> で反転・回転・オフセットを付けられます。</p></li>
+  <li><p>拘束を足したあとに結果を使うときは、<code>doc.recompute()</code> か <code>doc.wait()</code> で、拘束の解が出るまで待ちます（画面でも、解が出てから次の操作をする、と同じです）。</p></li>
+  <li><p><code>doc.asm_rename</code> は、同じ名前のコンポーネントがあるとき、名前が空のときに、理由を付けて断ります。</p></li>
+</ul>
+<p>ジョイントは、原点を結んで動き方を決めます。部品の原点は <code>DatumRef("origin")</code> で渡します（円のエッジや円筒の面は、拘束と同じく <code>OccurrenceRef</code> に面・エッジを入れます）。次の例は、台と腕を回転ジョイントで結び、腕を回した状態を、積算の角と一緒に書きます。新しいアセンブリを開いてから貼り付けます。貼り付けた後、<span class="path">クイック アクセス ツールバーの<span class="ui">［保存］</span></span>を押して、<code>C:\work</code> に <code>hinge</code> の名前で保存します。次の例で使います。</p>
+<pre><code>import math
+from mcad.api import DatumRef, OccurrenceRef
+
+origin = DatumRef("origin")                              # 部品の原点
+base = doc.asm_place(path=r"C:\work\base.mcad")          # 最初のコンポーネントは原点に固定されます
+arm = doc.asm_place(path=r"C:\work\arm.mcad")
+doc.recompute()
+hinge = doc.asm_joint_revolute(OccurrenceRef((arm["occurrence"],), origin),
+                               OccurrenceRef((base["occurrence"],), origin), flip=True,
+                               use_angle_start=True, angle_start="-30 deg",
+                               use_angle_end=True, angle_end="60 deg")
+doc.recompute()
+c, s = math.cos(math.radians(40)), math.sin(math.radians(40))
+turned = (c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)   # Z 軸のまわりに −40° 回した行列
+doc.asm_move_many({arm["occurrence"]: turned}, joints={hinge.fid: math.radians(40)})   # 40° 開いた状態を、1 つの履歴で書く</code></pre>
+<ul>
+  <li><p>積算の角は、<code>回転</code>・<code>円柱状</code>・<code>平面</code>のジョイントだけが持ちます。<code>joints</code> に別のフィーチャの ID、積算の角を持たないジョイント（<code>スライダ</code>・<code>リジッド</code>・<code>玉</code>。理由にジョイントの名前が出ます）、有限でない数や大きすぎる数（1e15 rad を越える）、数の文字列、同じジョイントを 2 度渡すと、理由を付けて断り、何も書きません。<code>transforms</code>と<code>joints</code>の両方が空のときも断ります。</p></li>
+  <li><p>角だけを書くときは、<code>doc.asm_move_many((), joints={hinge.fid: rad})</code> です。コンポーネントは動かさず、積算の角だけを書きます。向きと食い違う値を書くと、次の解でジョイントが積算の角に従って動くことがあるので、<code>transforms</code>と一緒に渡す形を勧めます。</p></li>
+  <li><p>ジョイントの積算の角は、ほかの式から読めません（<code>${回転1.accum}</code> と書くと、エラーになります）。<code>accum</code> の欄には、参照を含まない定数（数や <code>2*pi*3 rad</code>）だけを書けます。値は有限で、1e15 rad 以内にします。</p></li>
+  <li><p><code>as_built=True</code> で作るときは、<code>built_tx</code> など（現在の位置のずれ）を渡さなければ、今のコンポーネントの位置から自動で入ります。</p></li>
+</ul>
+
+<p>サブアセンブリとパターンは、次のように書きます。<code>seeds</code>は、パターンにするコンポーネントの ID の列（このアセンブリの直下のコンポーネント）です。方向は、アセンブリの原点の軸は <code>OccurrenceRef((), DatumRef("origin.X"))</code>、コンポーネントの面やエッジは <code>OccurrenceRef((コンポーネントの ID,), 面)</code> で渡します。次の例も、新しいアセンブリを開いてから貼り付けます。</p>
+<pre><code>from mcad.api import DatumRef, OccurrenceRef
+
+base = doc.asm_place(path=r"C:\work\base.mcad")              # 最初のコンポーネントは原点に固定されます
+pin = doc.asm_place(path=r"C:\work\pin.mcad")
+doc.recompute()
+pat = doc.asm_pattern_linear([pin["occurrence"]], OccurrenceRef((), DatumRef("origin.X")),
+                             count1=3, length1="20 mm",
+                             dir2=OccurrenceRef((), DatumRef("origin.Y")), count2=2, length2="20 mm",
+                             skip="2,2")                      # 列 3 × 行 2。要素 [2,2] は外します
+doc.recompute()
+doc.asm_pattern_skip(pat, ["3,1"])                            # 要素 [3,1] も外します
+new = doc.asm_pattern_independent(pat, ["1,2"])               # 要素 [1,2] を、同じ位置のふつうのコンポーネントにします
+sub = doc.asm_place(path=r"C:\work\hinge.mcad")              # アセンブリのファイル = サブアセンブリ
+empty = doc.asm_new_subassembly(name="Frame")                 # 空のサブアセンブリ（原点に固定）
+doc.asm_place(path=r"C:\work\plate.mcad", assembly=empty["element"])    # その中へ部品を置く
+doc.asm_copy([pin["occurrence"]], delta=(1, 0, 0, 50, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))   # X へ 50 mm 動かした写し</code></pre>
+<ul>
+  <li><p>パターンの方向がコンポーネントの面のときは、パターンを作ったあとに <code>doc.recompute()</code> か <code>doc.wait()</code> で、結果が届くまで待ちます。待たずに保存して開き直すと、次に何か操作をするまで、要素が出ません。アセンブリの原点の軸と平面を方向にしたときは、待たなくても要素が出ます。</p></li>
+  <li><p>パターンの要素への拘束は、要素の出現の ID（<code>o5@f12[2,1]</code>。<code>o5</code> がシード、<code>f12</code> がパターン、<code>[2,1]</code> が列と行の番号）を <code>OccurrenceRef</code> の ID の列に入れて渡します。要素を外す・個数を減らすと、その拘束は参照が切れ、戻すと付きます。</p></li>
+  <li><p>パターンの要素は、<code>doc.asm_move</code>・<code>doc.asm_ground</code>・<code>doc.asm_rename</code>・<code>doc.asm_remove</code>で扱えません（「… はパターン … の要素です。要素を抑制するか独立にしてください」）。<code>doc.asm_pattern_skip</code>か<code>doc.asm_pattern_independent</code>を使います。シード（<code>seeds</code>の 1 つ目の要素 <code>[1,1]</code>）は、抑制も独立もできません。</p></li>
+  <li><p><code>doc.asm_copy</code>の置き先が、コピーするものを含むサブアセンブリのときは、理由を付けて断ります。コピーは、固定・抑制・拘束を写しません。</p></li>
+  <li><p>画面でパターン・要素の抑制と独立・コピーを行った操作も、マクロに記録できます。</p></li>
+  </ul>
+
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="17_customize.html"><span class="dir">前の章</span>第 17 章 カスタマイズ</a><a class="next" rel="next" href="19_assembly.html"><span class="dir">次の章</span>第 19 章 アセンブリの基本</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="17_customize.html"><span class="dir">前の章</span>第 17 章 カスタマイズ</a><a class="next" rel="next" href="19_assembly.html"><span class="dir">次の章</span>第 19 章 アセンブリの基本</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

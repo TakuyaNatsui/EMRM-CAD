@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="tools/build_manual.py">
+<title>3D CAD の考え方 - EMRM-CAD ユーザーマニュアル</title>
+<link rel="stylesheet" href="assets/manual.css">
+<script src="assets/search_index.js" charset="utf-8" defer></script>
+<script src="assets/manual.js" charset="utf-8" defer></script>
+</head>
+<body class="page">
+<header class="topbar">
+<a class="brand" href="index.html">EMRM-CAD ユーザーマニュアル</a>
+<button class="toc-toggle" type="button" aria-controls="toc" aria-expanded="false">目次</button>
+<form class="search" role="search" action="#" onsubmit="return false">
+<input id="q" type="search" placeholder="マニュアルを検索（/）" aria-label="マニュアルを検索" autocomplete="off">
+</form>
+</header>
+<div id="search-results" class="search-results" hidden></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="目次">
+<details class="toc-box">
+<summary>目次</summary>
+<ol class="toc-chapters">
+<li class="toc-home"><a href="index.html">表紙・目次</a></li>
+<li><a href="00_intro.html">はじめに</a></li>
+<li class="current"><a href="start_concepts.html" aria-current="page">3D CAD の考え方</a><ol class="toc-sections"><li><a href="start_concepts.html#flow">部品ができるまで</a></li><li><a href="start_concepts.html#history">作った順番が残る</a></li><li><a href="start_concepts.html#colors">線の色が教えてくれること</a></li><li><a href="start_concepts.html#words">よく出る 8 つの言葉</a></li><li><a href="start_concepts.html#next">次に読む所</a></li></ol></li>
+<li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
+<li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
+<li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
+<li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
+<li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
+<li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
+<li><a href="07_features_advanced.html"><span class="chno">第 7 章</span> フィーチャ（スイープ・ロフト・コイル・パターンなど）</a></li>
+<li><a href="08_bodies.html"><span class="chno">第 8 章</span> ボディの操作</a></li>
+<li><a href="09_browser.html"><span class="chno">第 9 章</span> ブラウザとフィーチャの管理</a></li>
+<li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
+<li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
+<li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
+<li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
+<li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
+<li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
+<li><a href="16_em_solver.html"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a></li>
+<li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
+<li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
+<li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
+<li><a href="20_troubleshooting.html"><span class="chno">第 20 章</span> 困ったとき</a></li>
+<li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
+<li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
+<li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
+<li class="appendix"><a href="appendix_d_glossary.html"><span class="chno">付録 D</span> 用語の対応表</a></li>
+</ol>
+</details>
+</nav>
+<main class="content" id="main">
+<article class="chapter ">
+<h1>3D CAD の考え方</h1>
+<nav class="pagetoc" aria-label="このページの内容">
+<p class="pagetoc-title">このページの内容</p>
+<ol>
+<li><a href="#flow">部品ができるまで</a></li>
+<li><a href="#history">作った順番が残る</a></li>
+<li><a href="#colors">線の色が教えてくれること</a></li>
+<li><a href="#words">よく出る 8 つの言葉</a></li>
+<li><a href="#next">次に読む所</a></li>
+</ol>
+</nav>
+<p>3D CAD を初めて使う方のためのページです。部品がどんな順番でできるのか、なぜ後から直せるのか、よく出る 8 つの言葉は何を指すのかを、5 分で読めるようにまとめました。ここでは操作はしません。読み終わったら、<a href="03_first_part.html">第 3 章</a>で実際に部品を作ります。</p>
+
+<h2 id="flow">部品ができるまで</h2>
+<p>EMRM-CAD では、平らな図を描いて、それを立体にします。粘土のように、いきなり立体をこねるのではありません。</p>
+<ol>
+  <li><p><strong>スケッチ</strong>を描きます。平面の上に、線や円で形を描いた図です。</p></li>
+  <li><p>スケッチに厚みを付けて、立体にします。穴を開けたり、角を丸めたりします。この 1 つ 1 つの加工を<strong>フィーチャ</strong>と呼びます。</p></li>
+  <li><p>フィーチャを重ねると、<strong>部品</strong>が 1 つできます。</p></li>
+</ol>
+<div class="figrow">
+  <figure id="fig-start_concepts_sketch"><a class="zoom" href="images/start_concepts_sketch.png"><img src="images/start_concepts_sketch.png" alt="スケッチ。平面に描いた長方形です。" width="340" height="234" loading="lazy"></a><figcaption><span class="figno">図 1</span> スケッチ。平面に描いた長方形です。</figcaption></figure>
+  <figure id="fig-start_concepts_extrude"><a class="zoom" href="images/start_concepts_extrude.png"><img src="images/start_concepts_extrude.png" alt="押し出し。長方形に厚みが付いて、板になりました。" width="340" height="234" loading="lazy"></a><figcaption><span class="figno">図 2</span> 押し出し。長方形に厚みが付いて、板になりました。</figcaption></figure>
+  <figure id="fig-start_concepts_part"><a class="zoom" href="images/start_concepts_part.png"><img src="images/start_concepts_part.png" alt="穴を開け、角を丸めて、部品ができました。" width="340" height="234" loading="lazy"></a><figcaption><span class="figno">図 3</span> 穴を開け、角を丸めて、部品ができました。</figcaption></figure>
+</div>
+<p>部品ができたら、2 つの使い道があります。部品どうしを組み合わせたものが<strong>アセンブリ</strong>です。部品を作る人に渡す紙や PDF が<strong>図面</strong>です。図面の線は、3D の形から自動で作られます。線を 1 本ずつ引き直す必要はありません。</p>
+<div class="figrow">
+  <figure id="fig-start_concepts_assembly"><a class="zoom" href="images/start_concepts_assembly.png"><img src="images/start_concepts_assembly.png" alt="アセンブリ。2 枚の板を、穴の所でつないだヒンジです。" width="460" height="319" loading="lazy"></a><figcaption><span class="figno">図 4</span> アセンブリ。2 枚の板を、穴の所でつないだヒンジです。</figcaption></figure>
+  <figure id="fig-start_concepts_drawing"><a class="zoom" href="images/start_concepts_drawing.png"><img src="images/start_concepts_drawing.png" alt="図面。板の 3D の形から、上から見た図・横から見た図・切り口を見せる図（断面図）などを作りました。" width="460" height="319" loading="lazy"></a><figcaption><span class="figno">図 5</span> 図面。板の 3D の形から、上から見た図・横から見た図・切り口を見せる図（断面図）などを作りました。</figcaption></figure>
+</div>
+
+<h2 id="history">作った順番が残る</h2>
+<p>スケッチとフィーチャは、作った順に画面の左の<strong>ブラウザ</strong>に並びます。これが部品の<strong>履歴</strong>です。料理の手順書のようなもので、上から順に実行すると、部品ができます。</p>
+<p>履歴があるので、後から直せます。前の行のスケッチを開いて寸法を変えると、その後のフィーチャも、順に作り直されます。描き直しは要りません。</p>
+<div class="figrow">
+  <figure id="fig-start_concepts_before"><a class="zoom" href="images/start_concepts_before.png"><img src="images/start_concepts_before.png" alt="板の幅が 100 mm のとき。" width="460" height="316" loading="lazy"></a><figcaption><span class="figno">図 6</span> 板の幅が 100 mm のとき。</figcaption></figure>
+  <figure id="fig-start_concepts_after"><a class="zoom" href="images/start_concepts_after.png"><img src="images/start_concepts_after.png" alt="最初のスケッチの寸法を 120 mm に変えたところ。角の丸みも、ふちを斜めに落とした所（面取り）も、そのまま付いてきます。" width="460" height="316" loading="lazy"></a><figcaption><span class="figno">図 7</span> 最初のスケッチの寸法を 120 mm に変えたところ。角の丸みも、ふちを斜めに落とした所（面取り）も、そのまま付いてきます。</figcaption></figure>
+</div>
+<p>だから、最初から正しい大きさで描く必要はありません。だいたいの形を描き、後から寸法で大きさを決めます。間違えても、<kbd>Ctrl</kbd>+<kbd>Z</kbd> で戻せます。</p>
+
+<h2 id="colors">線の色が教えてくれること</h2>
+<p>スケッチの線は、大きさと位置が決まると色が変わります。</p>
+<div class="figrow">
+  <figure id="fig-start_concepts_under"><a class="zoom" href="images/start_concepts_under.png"><img src="images/start_concepts_under.png" alt="青い線。まだ寸法が足りず、マウスで引っぱると動きます。" width="460" height="330" loading="lazy"></a><figcaption><span class="figno">図 8</span> 青い線。まだ寸法が足りず、マウスで引っぱると動きます。</figcaption></figure>
+  <figure id="fig-start_concepts_full"><a class="zoom" href="images/start_concepts_full.png"><img src="images/start_concepts_full.png" alt="黒い線。寸法が全部そろい、形が 1 つに決まりました（完全定義）。" width="460" height="330" loading="lazy"></a><figcaption><span class="figno">図 9</span> 黒い線。寸法が全部そろい、形が 1 つに決まりました（完全定義）。</figcaption></figure>
+</div>
+<p>青いままでも立体にはできます。ただ、後で寸法を変えたときに、思わぬ所が動くことがあります。黒になるまで決めておくと安心です。</p>
+
+<h2 id="words">よく出る 8 つの言葉</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>言葉</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">スケッチ</th><td>平面の上に描いた、線や円の図。立体のもとになります</td></tr>
+    <tr><th scope="row">プロファイル</th><td>スケッチの線で囲まれた領域。押し出しなどで立体にするのは、この領域です。線に隙間があると、領域になりません</td></tr>
+    <tr><th scope="row">フィーチャ</th><td>押し出し・穴・フィレット（角を丸めること）のような、1 つ 1 つの加工。ブラウザの 1 行が 1 つのフィーチャです</td></tr>
+    <tr><th scope="row">ボディ（ソリッド）</th><td>フィーチャでできた、中身の詰まった立体のかたまり。1 つの部品に、いくつあってもかまいません</td></tr>
+    <tr><th scope="row">拘束</th><td>「水平」「平行」「同じ長さ」のような、形の約束。寸法を変えても、約束は守られます</td></tr>
+    <tr><th scope="row">寸法</th><td>長さや角度を決める数値。書き込むと、形がその大きさになります</td></tr>
+    <tr><th scope="row">パラメータ</th><td>寸法などの値に付いた名前。<code>W / 2</code> のような式で、ほかの寸法とつなげられます</td></tr>
+    <tr><th scope="row">完全定義</th><td>寸法と拘束がそろって、スケッチの形が 1 つに決まった状態。線が黒くなります</td></tr>
+  </tbody>
+</table></div>
+<p>ほかの言葉は、<a href="appendix_d_glossary.html#words">付録 D</a>の「言葉の意味」にあります。</p>
+
+<h2 id="next">次に読む所</h2>
+<ul>
+  <li><p>実際に作ってみる: <a href="03_first_part.html">第 3 章 はじめての部品</a>（20〜30 分）</p></li>
+  <li><p>画面のどこに何があるかを先に見る: <a href="01_screen.html">第 1 章 画面の構成</a></p></li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="00_intro.html"><span class="dir">前のページ</span>はじめに</a><a class="next" rel="next" href="01_screen.html"><span class="dir">次の章</span>第 1 章 画面の構成</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
+</main>
+</div>
+</body>
+</html>

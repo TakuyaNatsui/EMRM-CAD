@@ -33,111 +33,207 @@
     if (cur && cur.scrollIntoView) { cur.scrollIntoView({ block: 'nearest' }); }
   }
 
-  /* ---- 全文検索（日本語は語に区切らず、空白で区切った語がすべて含まれる節を探す） ---- */
+  /* ---- 全文検索（日本語は語に区切らず、空白で区切った語がすべて含まれる節を探す） ----
+     索引の 1 件: [場所, 章の題, 節の題, 本文, ふだんの言葉, コマンド検索の言葉]。後の 2 つは画面に出さない
+     （本文に無い言い方（「重さ」「三面図」）で打っても、その節が見つかる）。 */
   var input = doc.getElementById('q');
   var panel = doc.getElementById('search-results');
   var index = (window.MANUAL_INDEX && window.MANUAL_INDEX.entries) || [];
   var cache = null;
   var active = -1;
 
-  function norm(s) { return String(s).normalize('NFKC').toLowerCase(); }
-  function terms(q) { return norm(q).split(/\s+/).filter(function (t) { return t.length > 0; }); }
-  /* 本文は正規化した文字列と、正規化した位置 → 元の文字の位置の表を持つ（正規化で長さが変わっても、元の文字で抜粋する） */
+  function isKatakana(c) { return c !== undefined && c >= '\u30a1' && c <= '\u30fc'; }
+  /* 比べるための形と、その位置 → 元の文字の位置の表。全角・半角、大文字・小文字、片仮名・平仮名を区別しない（ネジ = ねじ）。
+     語の終わりの長音（プリンター = プリンタ。「キー」のような短い語は残す）と、日本語の間の空白（ホーム ビュー = ホームビュー）も落とす */
+  function latin(c) { return c !== undefined && /[A-Za-z0-9]/.test(c); }
   function mapped(text) {
     var out = [], map = [], i = 0;
+    text = String(text);
     while (i < text.length) {
       var ch = String.fromCodePoint(text.codePointAt(i));
-      var n = ch.normalize('NFKC').toLowerCase();
-      for (var k = 0; k < n.length; k++) { out.push(n.charAt(k)); map.push(i); }
+      var tail = ch === '\u30fc' && isKatakana(text[i - 1]) && isKatakana(text[i - 2]) && !isKatakana(text[i + 1]);
+      var gap = /\s/.test(ch) && !(latin(text[i - 1]) && latin(text[i + 1]));
+      var n = tail || gap ? '' : ch.normalize('NFKC').toLowerCase();
+      for (var k = 0; k < n.length; k++) {
+        var c = n.charAt(k);
+        if (c >= '\u30a1' && c <= '\u30f6') { c = String.fromCharCode(c.charCodeAt(0) - 0x60); }
+        out.push(c); map.push(i);
+      }
       i += ch.length;
     }
-    return { s: out.join(''), map: map };
+    return { s: out.join(''), map: map, text: text };
+  }
+  function norm(s) { return mapped(s).s; }
+  function squeeze(s) { return norm(s).replace(/\s+/g, ''); }
+  function terms(q) { return String(q).split(/\s+/).map(squeeze).filter(function (t) { return t.length > 0; }); }
+  /* 文のように打った言葉を、助詞で分ける（「図面の作り方」→「図面」「作り方」）。前後が漢字・片仮名・英数字のときだけ分ける */
+  function pieces(q) {
+    var solid = '[\u30a1-\u30fc\u4e00-\u9fff\u3005A-Za-z0-9]';
+    return terms(String(q).normalize('NFKC')
+      .replace(new RegExp('(' + solid + ')[\u306e\u304c\u306b\u3067\u3068\u306f\u3078](?=' + solid + ')', 'g'), '$1 ')
+      .replace(/(.)\u3092/g, '$1 '));
   }
   function build() {
     cache = index.map(function (e) {
-      var m = mapped(e[3]);
-      return { url: e[0], page: e[1], title: e[2], text: e[3], nt: norm(e[2]), np: norm(e[1]), nx: m.s, map: m.map };
+      return { url: e[0], page: e[1], title: e[2], body: mapped(e[3]), nt: norm(e[2]), np: norm(e[1]), sq: squeeze(e[2]),
+               words: (e[4] || []).map(squeeze), names: (e[5] || []).map(squeeze), appendix: e[1].indexOf('\u4ed8\u9332') === 0 };
     });
   }
+  /* hay の中の t の位置（from から）。英字の言葉は、英字の途中（「Ra」と「Draft」）では一致しない */
+  function find(hay, t, from) {
+    var i = hay.indexOf(t, from), word = /^[a-z]/.test(t);
+    while (word && i > 0 && /[a-z0-9]/.test(hay.charAt(i - 1))) { i = hay.indexOf(t, i + 1); }
+    return i;
+  }
   function count(hay, t) {
-    var n = 0, i = hay.indexOf(t);
-    while (i >= 0 && n < 20) { n++; i = hay.indexOf(t, i + t.length); }
+    var n = 0, i = find(hay, t, 0);
+    while (i >= 0 && n < 20) { n++; i = find(hay, t, i + t.length); }
     return n;
   }
-  function search(q) {
-    var ts = terms(q);
-    if (!ts.length) { return []; }
-    if (!cache) { build(); }
+  function has(list, t) { return list.some(function (w) { return find(w, t, 0) >= 0; }); }
+  /* 打った文 full の中にある、節の題・ふだんの言葉のうち一番長いものの字数（「部品の重さを知りたい」の「重さ」。1 字の言葉は見ない） */
+  function inside(e, full) {
+    return [e.sq].concat(e.words, e.names).reduce(function (n, w) {
+      return w.length > Math.max(n, 1) && find(full, w, 0) >= 0 ? w.length : n;
+    }, 0);
+  }
+  /* 節 e の点（0 は出さない）。full は打った文字全体（空白なし）: ふだんの言葉・節の題とちょうど同じなら、本文に無くても出す。
+     mode: 'all' = ts の全部がある節、'text' = 文のように打ったとき（全部があるか、文の中に節の題・ふだんの言葉がある節）、
+     'some' = ts のどれかがある節（ほかに無いとき） */
+  function scoreOf(e, ts, full, mode) {
+    var s = 0, found = 0;
+    if (e.words.indexOf(full) >= 0) { s += 400; }
+    if (e.names.indexOf(full) >= 0) { s += 150; }
+    if (e.sq === full) { s += 300; }
+    if (mode !== 'all') { s += inside(e, full) * 50; }
+    var exact = s > 0;
+    for (var k = 0; k < ts.length; k++) {
+      var t = ts[k];
+      var inTitle = count(e.nt, t), inPage = count(e.np, t), inText = count(e.body.s, t);
+      var inWords = has(e.words, t) || has(e.names, t);
+      if (!inTitle && !inPage && !inText && !inWords) { continue; }
+      found++;
+      s += (e.nt === t ? 60 : 0) + inTitle * 30 + inPage * 4 + Math.min(inText, 8) + (inWords ? 10 : 0);
+    }
+    var all = found === ts.length;
+    if (!exact && !(mode === 'some' ? found > 0 : all)) { return 0; }
+    return (s + (mode === 'some' ? found * 100 : mode === 'text' && all ? 60 : 0)) * (e.appendix ? 0.4 : 1);
+  }
+  function rank(ts, full, mode) {
     var out = [];
+    if (!cache) { build(); }
     cache.forEach(function (e) {
-      var score = 0;
-      for (var k = 0; k < ts.length; k++) {
-        var t = ts[k];
-        var inTitle = count(e.nt, t), inPage = count(e.np, t), inText = count(e.nx, t);
-        if (!inTitle && !inPage && !inText) { return; }
-        score += inTitle * 30 + inPage * 4 + Math.min(inText, 8);
-      }
-      out.push({ e: e, score: score });
+      var s = scoreOf(e, ts, full, mode);
+      if (s > 0) { out.push({ e: e, score: s }); }
     });
     out.sort(function (a, b) { return b.score - a.score; });
     return out.slice(0, 40).map(function (x) { return x.e; });
   }
-  /* text の中の ts（正規化済みの語）の位置を強調して parent に足す。text を正規化しても長さが同じときだけ強調する（見出し用） */
-  function highlight(parent, text, ts) {
-    var low = norm(text);
-    if (low.length !== text.length) { parent.appendChild(doc.createTextNode(text)); return; }
-    var pos = 0;
-    while (pos < text.length) {
+  /* 画面の文をそのまま写したとき: 文には名前・ファイルの場所・数が入るので、全部がそのままある節は無い（表では「…」と書いてある）。
+     runs は、文 s と本文 hay の両方にある、続いた文字（5 字以上。長い順、重なりなし） */
+  function runs(s, hay) {
+    var len = [], out = [], n = 0, i, j;
+    for (i = 0; i < s.length; i++) {
+      n = Math.max(n - 1, 0);                             /* 1 つ前から始まる続きの長さ - 1 より短くはならない */
+      while (i + n < s.length && hay.indexOf(s.slice(i, i + n + 1)) >= 0) { n++; }
+      len.push(n);
+    }
+    for (;;) {
+      i = len.indexOf(Math.max.apply(null, len));
+      n = len[i];
+      if (!(n >= 5)) { return out; }
+      out.push(s.slice(i, i + n));
+      for (j = 0; j < i + n; j++) { len[j] = j < i ? Math.min(len[j], i - j) : 0; }
+    }
+  }
+  /* 画面の文に近い節と、その続き。8 字以上続いて同じ所があるか、2 つ以上の続きで文の 6 割が同じ節を、続きの長さの 2 乗の和の順に出す（知らせの表の
+     ある第 20 章を先に）。画面の文は「です・ます」で書いてあるので、そうでない言葉（「ボルトの長さを変える」）では探さない */
+  function rankMessage(q) {
+    var s = norm(q).trim().slice(0, 150), found = [], words = [];
+    if (s.length < 10 || !/(ます|です|ません|ました|ください)/.test(s)) { return { hits: [], terms: [] }; }
+    cache.forEach(function (e) {
+      var r = runs(s, e.body.s);
+      if (!r.length || (r[0].length < 8 && (r.length < 2 || r.join('').length < s.length * 0.6))) { return; }
+      var sum = r.reduce(function (n, w) { return n + w.length * w.length; }, 0);
+      found.push({ e: e, runs: r, score: sum * (e.url.indexOf('20_') === 0 ? 1.5 : e.appendix ? 0.4 : 1) });
+    });
+    found.sort(function (a, b) { return b.score - a.score; });
+    found = found.filter(function (x) { return x.score * 2 >= found[0].score; }).slice(0, 5);
+    found.forEach(function (x) { x.runs.forEach(function (w) { if (words.indexOf(w) < 0) { words.push(w); } }); });
+    words.sort(function (a, b) { return b.length - a.length; });
+    return { hits: found.map(function (x) { return x.e; }), terms: words };
+  }
+  /* 探す: 打ったとおり（語がばらばらにあるだけなら、画面の文に近い節を先に）→ 画面の文 → 文を助詞で分けて → 分けた言葉のどれか（near = 近い節だけ）。打ったとおりの節が 1〜2 件しか無いときは、
+     分けて探した節を後ろに足す（「ファイルが開けない」が 1 か所にだけ書いてあっても、「開けない」の節も出す） */
+  function search(q) {
+    var ts = terms(q), full = squeeze(q);
+    if (!ts.length) { return { hits: [], terms: ts, near: false }; }
+    var hits = rank(ts, full, 'all'), parts = pieces(q), message = { hits: [], terms: [] };
+    var others = function (list) { return message.hits.concat(list.filter(function (e) { return message.hits.indexOf(e) < 0; })); };
+    if (!hits.length || (ts.length > 1 && !hits.some(function (e) { return e.body.s.indexOf(norm(q).trim()) >= 0; }))) {
+      message = rankMessage(q);
+    }
+    if (hits.length) {
+      hits = others(hits);
+      if (hits.length < 3) {
+        hits = hits.concat(rank(parts, full, 'text').filter(function (e) { return hits.indexOf(e) < 0; }));
+      }
+      return { hits: hits, terms: message.terms.concat(ts), near: false };
+    }
+    hits = others(rank(parts, full, 'text'));
+    if (hits.length) { return { hits: hits, terms: message.terms.concat(parts), near: true }; }
+    /* 名詞らしい言葉（漢字 2 字・片仮名・英数字 2 字以上）だけで探す。「作る」「する」などでは探さない */
+    var nouns = pieces(String(q)).filter(function (t) { return /[\u4e00-\u9fff]{2}|[a-z0-9]{2}/.test(t) || (t.length > 2 && !/[\u4e00-\u9fff]/.test(t)); });
+    hits = nouns.length ? rank(nouns, full, 'some') : [];
+    return { hits: hits, terms: nouns, near: hits.length > 0 };
+  }
+  /* m（mapped）の from〜to（比べる形の位置）を parent に足し、ts の語を強調する。文字は元のまま（語の後ろの空白は強調しない） */
+  function show(parent, m, from, to, ts) {
+    var at = function (i) { return i < m.map.length ? m.map[i] : m.text.length; };
+    var pos = from, raw = at(from), stop = at(to);
+    var plain = function (end) { if (end > raw) { parent.appendChild(doc.createTextNode(m.text.slice(raw, end))); raw = end; } };
+    while (pos < to) {
       var best = -1, len = 0;
       for (var k = 0; k < ts.length; k++) {
-        var i = low.indexOf(ts[k], pos);
-        if (i >= 0 && (best < 0 || i < best)) { best = i; len = ts[k].length; }
+        var i = find(m.s, ts[k], pos);
+        if (i >= 0 && i + ts[k].length <= to && (best < 0 || i < best)) { best = i; len = ts[k].length; }
       }
       if (best < 0) { break; }
-      if (best > pos) { parent.appendChild(doc.createTextNode(text.slice(pos, best))); }
-      var m = doc.createElement('mark');
-      m.textContent = text.slice(best, best + len);
-      parent.appendChild(m);
+      plain(at(best));
       pos = best + len;
+      var word = m.text.slice(raw, at(pos)).replace(/\s+$/, '');
+      var mk = doc.createElement('mark');
+      mk.textContent = word;
+      parent.appendChild(mk);
+      raw += word.length;
     }
-    if (pos < text.length) { parent.appendChild(doc.createTextNode(text.slice(pos))); }
+    plain(stop);
   }
-  /* 本文の抜粋（最初の語の前後）を元の文字で作り、語を強調する */
+  /* 本文の抜粋（最初の語の前後。語が本文に無ければ節の初め） */
   function snippet(parent, e, ts) {
     var at = -1;
-    for (var k = 0; k < ts.length && at < 0; k++) { at = e.nx.indexOf(ts[k]); }
-    var from = Math.max(0, at < 0 ? 0 : at - 40), to = Math.min(e.nx.length, from + 140);
-    var o0 = e.map[from] || 0, o1 = to < e.map.length ? e.map[to] : e.text.length;
-    var hits = [];
-    ts.forEach(function (t) {
-      var i = e.nx.indexOf(t, from);
-      while (i >= 0 && i < to) { hits.push([e.map[i], i + t.length < e.map.length ? e.map[i + t.length] : e.text.length]); i = e.nx.indexOf(t, i + t.length); }
-    });
-    hits.sort(function (a, b) { return a[0] - b[0]; });
-    var pos = o0;
-    if (from > 0) { parent.appendChild(doc.createTextNode('…')); }
-    hits.forEach(function (h) {
-      if (h[0] < pos) { return; }
-      if (h[0] > pos) { parent.appendChild(doc.createTextNode(e.text.slice(pos, h[0]))); }
-      var mk = doc.createElement('mark');
-      mk.textContent = e.text.slice(h[0], h[1]);
-      parent.appendChild(mk);
-      pos = h[1];
-    });
-    if (pos < o1) { parent.appendChild(doc.createTextNode(e.text.slice(pos, o1))); }
+    for (var k = 0; k < ts.length && at < 0; k++) { at = find(e.body.s, ts[k], 0); }
+    var from = Math.max(0, at < 0 ? 0 : at - 40), to = Math.min(e.body.s.length, from + 140);
+    if (from > 0) { parent.appendChild(doc.createTextNode('\u2026')); }
+    show(parent, e.body, from, to, ts);
   }
   function hrefOf(e, q) {
     var parts = e.url.split('#');
     return parts[0] + '?q=' + encodeURIComponent(q) + (parts[1] ? '#' + parts[1] : '');
   }
+  function headText(r) {
+    if (!r.hits.length) { return '見つかりません。短い言葉（「穴」「寸法」など）に変えるか、目次から探してください。'; }
+    var n = r.hits.length + ' 件' + (r.hits.length >= 40 ? '（上位 40 件）' : '');
+    return r.near ? '打った言葉がそのままある節はありません。近い節: ' + n : n;
+  }
   function render(q) {
-    var hits = search(q), ts = terms(q);
+    var r = search(q), hits = r.hits, ts = r.terms;
     panel.textContent = '';
     active = -1;
-    if (!ts.length) { panel.hidden = true; return; }
+    if (!terms(q).length) { panel.hidden = true; return; }
     var head = doc.createElement('p');
     head.className = 'count';
-    head.textContent = hits.length ? hits.length + ' 件' + (hits.length >= 40 ? '（上位 40 件）' : '') : '見つかりません';
+    head.textContent = headText(r);
     panel.appendChild(head);
     hits.forEach(function (e) {
       var a = doc.createElement('a');
@@ -145,7 +241,8 @@
       a.href = hrefOf(e, q);
       var t = doc.createElement('span');
       t.className = 'hit-title';
-      highlight(t, e.title || e.page, ts);
+      var name = mapped(e.title || e.page);
+      show(t, name, 0, name.s.length, ts);
       var p = doc.createElement('span');
       p.className = 'hit-page';
       p.textContent = e.title ? e.page : '';
@@ -165,6 +262,7 @@
     items[active].classList.add('active');
     items[active].scrollIntoView({ block: 'nearest' });
   }
+  window.MANUAL_SEARCH = search;            /* 試験（tests/arch/test_manual_search.py）が使う */
   if (input && panel) {
     input.addEventListener('input', function () { render(input.value); });
     input.addEventListener('focus', function () { if (input.value) { render(input.value); } });

@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li class="current"><a href="02_view.html" aria-current="page"><span class="chno">第 2 章</span> 視点の操作</a><ol class="toc-sections"><li><a href="02_view.html#mouse"><span class="secno">2.1</span> マウスの操作</a></li><li><a href="02_view.html#keys"><span class="secno">2.2</span> キーでの視点操作</a></li><li><a href="02_view.html#viewcube"><span class="secno">2.3</span> ViewCube</a></li><li><a href="02_view.html#std-views"><span class="secno">2.4</span> 標準ビューとホーム ビュー</a></li><li><a href="02_view.html#look-at"><span class="secno">2.5</span> ビュー面</a></li><li><a href="02_view.html#named-views"><span class="secno">2.6</span> 名前付きビュー</a></li><li><a href="02_view.html#zoom"><span class="secno">2.7</span> ズームと前後のビュー</a></li><li><a href="02_view.html#projection"><span class="secno">2.8</span> 投影法</a></li><li><a href="02_view.html#style"><span class="secno">2.9</span> ビジュアル スタイル</a></li><li><a href="02_view.html#section"><span class="secno">2.10</span> 断面図</a></li><li><a href="02_view.html#visibility"><span class="secno">2.11</span> 表示と非表示</a></li><li><a href="02_view.html#selection"><span class="secno">2.12</span> 選択の方法</a></li></ol></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -75,28 +78,29 @@
 <li><a href="#selection"><span class="secno">2.12</span> 選択の方法</a></li>
 </ol>
 </nav>
-<p>この章では、3D ビューの視点を動かす方法と、見え方（投影・ビジュアル スタイル・断面図・表示と非表示）を変える方法を説明します。マウスの動きは、初回起動で選んだ「普段使っている CAD」に合わせてあります。この章は既定の<span class="ui">［Inventor 風］</span>で説明します。</p>
+<p>この章では、3D ビューの視点を動かす方法と、見え方（投影・ビジュアル スタイル・断面図・表示と非表示）を変える方法を説明します。マウスの動きは、初回起動で選んだ「普段使っている CAD」に合わせてあります。この章は、初めから選ばれている<span class="ui">［Inventor 風］</span>で説明します。言葉の意味は<a href="appendix_d_glossary.html#words">付録 D</a>にあります。</p>
 
 <h2 id="mouse"><span class="secno">2.1</span> マウスの操作</h2>
-<p><span class="ui">［Inventor 風］</span>のマウス操作は次のとおりです。ほかのプリセットの割り当ては<a href="appendix_b_shortcuts.html#mouse">付録 B</a>にあります。</p>
-<div class="table-wrap"><table class="keys"><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody><tr><td>左クリック</td><td>選択</td></tr><tr><td>左ドラッグ</td><td>範囲選択</td></tr><tr><td>右クリック</td><td>コンテキストメニュー</td></tr><tr><td>中ドラッグ</td><td>画面移動</td></tr><tr><td>Shift+中ドラッグ</td><td>オービット</td></tr><tr><td>中ダブルクリック</td><td>全体表示</td></tr><tr><td>F4+左ドラッグ</td><td>オービット</td></tr><tr><td>F2+左ドラッグ</td><td>画面移動</td></tr><tr><td>F3+左ドラッグ</td><td>ズーム</td></tr><tr><td>ホイール</td><td>ズーム（前に回すとズームアウト）</td></tr></tbody></table></div>
+<p>視点の操作は 3 つです。</p>
 <ul>
-  <li><p><strong>オービット</strong>（回転）は、<kbd>Shift</kbd> を押しながら中ドラッグします。回転の中心は、カーソルの下の点か、モデルの中心です。</p></li>
-  <li><p><strong>画面移動</strong>は、中ドラッグです。</p></li>
-  <li><p><strong>ズーム</strong>は、ホイールです。カーソルの位置を中心にズームします。ホイールを前（奥）に回すとズームアウトします。</p></li>
-  <li><p>中ボタンを<strong>ダブルクリック</strong>すると、全体表示になります。</p></li>
-  <li><p>マウスにホイールボタンがないときは、<kbd>F4</kbd>・<kbd>F2</kbd>・<kbd>F3</kbd> を<strong>押している間</strong>、左ドラッグでオービット・画面移動・ズームができます。</p></li>
+  <li><p><strong>ズーム</strong>（大きく・小さく見る）: ホイールを回します。カーソルのある所を中心に、大きさが変わります。前（奥）に回すと小さく、手前に回すと大きくなります。</p></li>
+  <li><p><strong>画面移動</strong>（上下左右にずらす）: 中ドラッグします。中ボタンは、ホイールのことです。中ドラッグは、ホイールを<strong>押し込んだまま</strong>マウスを動かす操作です。</p></li>
+  <li><p><strong>オービット</strong>（回して見る）: <kbd>Shift</kbd> を押しながら中ドラッグします。カーソルの下の点か、モデルの中心のまわりに回ります。</p></li>
 </ul>
-<aside class="tip" role="note"><p class="callout-title">ヒント</p><p><kbd>F2</kbd>〜<kbd>F4</kbd> は、ブラウザなどにフォーカスがあっても、カーソルが 3D ビューの上にあれば効きます（文字を入力する欄では効きません）。</p></aside>
+<p>ホイールを押し込みにくいときや、ホイールが無いときは、キーを<strong>押している間</strong>、左ドラッグで同じことができます。<kbd>F4</kbd> がオービット、<kbd>F2</kbd> が画面移動、<kbd>F3</kbd> がズームです。</p>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>モデルが画面から消えたり、向きが分からなくなったりしたら、<kbd>Home</kbd>（<span class="ui">［全体表示］</span>）を押します。立体がまだ無いときは、スケッチの全体が見えます。それでも分かりにくいときは、<kbd>F6</kbd>（<span class="ui">［ホーム ビュー］</span>）で斜め上からの向きに戻します。中ボタンのダブルクリックでも、全体表示になります。</p></aside>
+<p><span class="ui">［Inventor 風］</span>の割り当ての一覧です。ほかのプリセットの割り当ては<a href="appendix_b_shortcuts.html#mouse">付録 B</a>にあります。</p>
+<div class="table-wrap"><table class="keys"><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody><tr><td>左クリック</td><td>選択</td></tr><tr><td>左ドラッグ</td><td>範囲選択</td></tr><tr><td>右クリック</td><td>コンテキストメニュー</td></tr><tr><td>中ドラッグ</td><td>画面移動</td></tr><tr><td>Shift+中ドラッグ</td><td>オービット</td></tr><tr><td>中ダブルクリック</td><td>全体表示</td></tr><tr><td>F4+左ドラッグ</td><td>オービット</td></tr><tr><td>F2+左ドラッグ</td><td>画面移動</td></tr><tr><td>F3+左ドラッグ</td><td>ズーム</td></tr><tr><td>ホイール</td><td>ズーム（前に回すとズームアウト）</td></tr></tbody></table></div>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p><kbd>F2</kbd>〜<kbd>F4</kbd> は、ブラウザや入力欄をクリックした後でも、カーソルが 3D ビューの上にあれば効きます。ただし、ブラウザの行をクリックした後の <kbd>F2</kbd> は、<span class="ui">［名前の変更］</span>になります。このときは、ビューの何もない所を 1 回クリックしてから使います。</p></aside>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor では右クリックでマーキング メニューが出ますが、EMRM-CAD ではコンテキスト メニューが出ます。ほかの違いは、プリセットごとに付録 B の「このプリセットで変わるキー」にあります。</p></aside>
 
 <h3 id="mouse-preset">プリセットを切り替える</h3>
 <p>プリセットは 16 種類あります。初回起動で選んだものは、いつでも変えられます。</p>
 <ol class="steps">
-  <li><p>ステータスバーの右端のマウスのボタン（<code>マウス: Inventor 風</code>）を押して、一覧から選びます。ボタンの上にマウスを置くと、そのプリセットの早見表が出ます。</p>
+  <li><p>ステータスバーの右端のマウスのボタン（<code>マウス: Inventor 風</code>）を押して、一覧から選びます。ボタンの上にマウスを置くと、そのプリセットの早見表が出ます。図面のタブでは、図面で使える操作の表になります。</p>
     <figure id="fig-02_status_mouse"><a class="zoom" href="images/02_status_mouse.png"><img src="images/02_status_mouse.png" alt="ステータスバーの右端。ここでプリセットを切り替えます。" width="400" height="28" loading="lazy"></a><figcaption><span class="figno">図 2-1</span> ステータスバーの右端。ここでプリセットを切り替えます。</figcaption></figure></li>
   <li><p>または、<span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>を開き、<span class="ui">［マウスと視点の操作］</span>のページで選びます。</p>
-    <figure id="fig-02_options_mouse"><a class="zoom" href="images/02_options_mouse.png"><img src="images/02_options_mouse.png" alt="［オプション］の［マウスと視点の操作］のページ。プリセットを選び、ホイールの向きや回転の速さなど共通の設定を変えられます。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 2-2</span> <span class="ui">［オプション］</span>の<span class="ui">［マウスと視点の操作］</span>のページ。プリセットを選び、ホイールの向きや回転の速さなど共通の設定を変えられます。</figcaption></figure></li>
+    <figure id="fig-02_options_mouse"><a class="zoom" href="images/02_options_mouse.png"><img src="images/02_options_mouse.png" alt="［オプション］の［マウスと視点の操作］のページ。プリセットを選び、ホイールの向きや回転の速さなど共通の設定を変えられます。" width="900" height="700" loading="lazy"></a><figcaption><span class="figno">図 2-2</span> <span class="ui">［オプション］</span>の<span class="ui">［マウスと視点の操作］</span>のページ。プリセットを選び、ホイールの向きや回転の速さなど共通の設定を変えられます。</figcaption></figure></li>
 </ol>
 <p>プリセットを選ぶと、キーボードのショートカットもそのプリセットのものに替わります（たとえば <span class="ui">［Inventor 風］</span>では、全体表示が <kbd>Home</kbd>、フィレットが <kbd>F</kbd> です）。設定の詳しい説明は<a href="17_customize.html">第 17 章</a>にあります。</p>
 
@@ -108,14 +112,25 @@
     <tr><th scope="row"><kbd>F6</kbd></th><td><span class="ui">［ホーム ビュー］</span></td></tr>
     <tr><th scope="row"><kbd>F5</kbd>・<kbd>Shift</kbd>+<kbd>F5</kbd></th><td><span class="ui">［前のビューを表示］</span>・<span class="ui">［次のビューを表示］</span>（最大 20 回前まで）</td></tr>
     <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>1</kbd>〜<kbd>Ctrl</kbd>+<kbd>7</kbd></th><td>標準ビュー（<span class="ui">［正面］</span>・<span class="ui">［背面］</span>・<span class="ui">［左］</span>・<span class="ui">［右］</span>・<span class="ui">［上］</span>・<span class="ui">［下］</span>・<span class="ui">［アイソメ ビュー］</span>）</td></tr>
-    <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>8</kbd></th><td><span class="ui">［ビュー面］</span>。選んだ面に正対します</td></tr>
-    <tr><th scope="row"><kbd>←</kbd>・<kbd>→</kbd>・<kbd>↑</kbd>・<kbd>↓</kbd></th><td>15° ずつオービットします（<kbd>Shift</kbd> を押しながらで 90°、<kbd>Ctrl</kbd> を押しながらで 5°）</td></tr>
-    <tr><th scope="row"><kbd>Alt</kbd>+<kbd>Left</kbd>・<kbd>Alt</kbd>+<kbd>Right</kbd></th><td>視線のまわりに 90° 回します（画面でモデルが反時計回り・時計回りに回ります）。正面に正対した後で、縦の Z 軸を横にするときなどに使います</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>8</kbd></th><td><span class="ui">［ビュー面］</span>。選んだ面を真正面から見ます（正対）</td></tr>
+    <tr><th scope="row"><kbd>←</kbd>・<kbd>→</kbd>・<kbd>↑</kbd>・<kbd>↓</kbd></th><td>画面の横・縦の向きに、15° ずつオービットします（<kbd>Shift</kbd> を押しながらで 90°、<kbd>Ctrl</kbd> を押しながらで 5°）</td></tr>
+    <tr><th scope="row"><kbd>Alt</kbd>+<kbd>←</kbd>・<kbd>Alt</kbd>+<kbd>→</kbd></th><td>視線のまわりに 90° 回します（画面でモデルが反時計回り・時計回りに回ります）。正面に正対した後で、縦の Z 軸を横にするときなどに使います</td></tr>
     <tr><th scope="row"><kbd>Shift</kbd>+<kbd>F3</kbd></th><td><span class="ui">［窓ズーム］</span>。ドラッグした枠に合わせてズームします</td></tr>
   </tbody>
 </table></div>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p><kbd>Home</kbd> と矢印キー（<kbd>Alt</kbd> と一緒に押すときも）は、ビューで使うキーです。直前にブラウザや入力欄をクリックしていると、視点は動きません。ビューの何もない所を 1 回クリックしてから押してください。<kbd>F5</kbd>・<kbd>F6</kbd>・<kbd>Ctrl</kbd>+数字は、どこをクリックした後でも効きます。</p></aside>
 <p>操作はリボンの<span class="ui">［表示］</span>タブの<span class="ui">［ナビゲート］</span>パネルにも並んでいます。</p>
-<figure id="fig-02_ribbon_navigate"><a class="zoom" href="images/02_ribbon_navigate.png"><img src="images/02_ribbon_navigate.png" alt="［表示］タブの［ナビゲート］パネル。標準ビュー・ビュー面・ホーム ビュー・ズームなどがあります。" width="349" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-3</span> <span class="ui">［表示］</span>タブの<span class="ui">［ナビゲート］</span>パネル。標準ビュー・ビュー面・ホーム ビュー・ズームなどがあります。</figcaption></figure>
+<figure id="fig-02_ribbon_navigate"><a class="zoom" href="images/02_ribbon_navigate.png"><img src="images/02_ribbon_navigate.png" alt="［表示］タブの［ナビゲート］パネル。名前の無い小さなボタンは、下の表と見比べてください。" width="349" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-3</span> <span class="ui">［表示］</span>タブの<span class="ui">［ナビゲート］</span>パネル。名前の無い小さなボタンは、下の表と見比べてください。</figcaption></figure>
+<p>アイコンだけのボタンは、マウスを上に置くと名前が出ます。</p>
+<div class="table-wrap"><table>
+  <caption><span class="ui">［ナビゲート］</span>パネルの、アイコンだけのボタン</caption>
+  <thead><tr><th>段</th><th>左の列</th><th>中の列</th><th>右の列</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">上</th><td><span class="ui">［ホーム ビュー］</span>（家）</td><td><span class="ui">［窓ズーム］</span>（虫めがね）</td><td><span class="ui">［ビューを削除］</span></td></tr>
+    <tr><th scope="row">中</th><td><span class="ui">［前のビューを表示］</span></td><td><span class="ui">［ビューを保存］</span>（カメラ）</td><td></td></tr>
+    <tr><th scope="row">下</th><td><span class="ui">［次のビューを表示］</span></td><td><span class="ui">［ビューを復元］</span></td><td></td></tr>
+  </tbody>
+</table></div>
 
 <h2 id="viewcube"><span class="secno">2.3</span> ViewCube</h2>
 <p>ビューの右上のキューブをクリックすると、その向きから見ます。面・エッジ・コーナーの 26 か所が押せて、0.2 秒ほどで滑らかに回ります。</p>
@@ -123,7 +138,7 @@
 <ul>
   <li><p>キューブをドラッグすると、オービットします。</p></li>
   <li><p>左上の<strong>家のボタン</strong>は、<span class="ui">［ホーム ビュー］</span>へ戻ります。</p></li>
-  <li><p>面を正面にしているときは、周りの三角形で隣の面へ移ります。右上の<strong>回転の矢印</strong>を押すと、モデルが矢印の向きに 90° 回ります（たとえば縦の Z 軸が横になります）。矢印はカーソルが離れていても薄く出ます。<kbd>Alt</kbd>+<kbd>Left</kbd>・<kbd>Alt</kbd>+<kbd>Right</kbd> でも同じように回せます（面を正面にしていなくても使えます）。</p></li>
+  <li><p>面を正面にしているときは、周りの三角形で隣の面へ移ります。右上の<strong>回転の矢印</strong>を押すと、モデルが矢印の向きに 90° 回ります（たとえば縦の Z 軸が横になります）。矢印はカーソルが離れていても薄く出ます。<kbd>Alt</kbd>+<kbd>←</kbd>・<kbd>Alt</kbd>+<kbd>→</kbd> でも同じように回せます（面を正面にしていなくても使えます）。</p></li>
   <li><p>右クリックのメニューには、ホーム ビューの設定・ビューの回転・直交投影とパースの切り替え・表示モード・ビューの保存と復元があります。</p></li>
 </ul>
 <figure id="fig-02_viewcube_roll"><a class="zoom" href="images/02_viewcube_roll.png"><img src="images/02_viewcube_roll.png" alt="正面のビューの ViewCube。周りの三角形と、右上の 2 つの回転の矢印（左が反時計回り、右が時計回り）。カーソルを重ねた矢印が光ります。" width="116" height="116" loading="lazy"></a><figcaption><span class="figno">図 2-5</span> 正面のビューの ViewCube。周りの三角形と、右上の 2 つの回転の矢印（左が反時計回り、右が時計回り）。カーソルを重ねた矢印が光ります。</figcaption></figure>
@@ -131,7 +146,7 @@
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>ViewCube のメニューは、Inventor のものの一部です（直交面でパース投影にする項目と、コンパス・大きさの設定はありません）。</p></aside>
 
 <h2 id="std-views"><span class="secno">2.4</span> 標準ビューとホーム ビュー</h2>
-<p>標準ビューは、<span class="ui">［表示］</span>タブの<span class="ui">［ナビゲート］</span>パネルの<span class="ui">［標準ビュー］</span>▼で選びます。キーは <kbd>Ctrl</kbd>+<kbd>1</kbd>〜<kbd>Ctrl</kbd>+<kbd>7</kbd> です。上方向は Inventor と同じです。</p>
+<p>標準ビューは、<span class="ui">［表示］</span>タブの<span class="ui">［ナビゲート］</span>パネルの、立方体のボタンの▼で選びます。ボタンの名前は、最後に使ったビュー（初めは<span class="ui">［正面］</span>）です。キーは <kbd>Ctrl</kbd>+<kbd>1</kbd>〜<kbd>Ctrl</kbd>+<kbd>7</kbd> です。Z 軸が上になります。</p>
 <div class="figrow">
   <figure id="fig-02_view_iso"><a class="zoom" href="images/02_view_iso.png"><img src="images/02_view_iso.png" alt="［アイソメ ビュー］。" width="460" height="288" loading="lazy"></a><figcaption><span class="figno">図 2-6</span> <span class="ui">［アイソメ ビュー］</span>。</figcaption></figure>
   <figure id="fig-02_view_front"><a class="zoom" href="images/02_view_front.png"><img src="images/02_view_front.png" alt="［正面］。" width="460" height="288" loading="lazy"></a><figcaption><span class="figno">図 2-7</span> <span class="ui">［正面］</span>。</figcaption></figure>
@@ -141,14 +156,14 @@
 <p><span class="ui">［ホーム ビュー］</span>は、決めておいた「帰る視点」です（<kbd>F6</kbd>）。ホーム ビューは変えられます。</p>
 <ol class="steps">
   <li><p>視点を決めます。</p></li>
-  <li><p>ViewCube の右クリックメニュー（か、<span class="ui">［ナビゲート］</span>パネルのドロップダウン）の<span class="ui">［現在のビューをホーム ビューに設定（ビューにフィット）］</span>か<span class="ui">［現在のビューをホーム ビューに設定（固定間隔）］</span>を選びます。</p></li>
+  <li><p>ViewCube の右クリックメニュー（か、<span class="ui">［ナビゲート］</span>パネルの▼）の<span class="ui">［現在のビューをホーム ビューに設定（ビューにフィット）］</span>か<span class="ui">［現在のビューをホーム ビューに設定（固定間隔）］</span>を選びます。</p></li>
 </ol>
 <p><span class="ui">［ホーム ビューをリセット］</span>で、初めのホーム ビュー（アイソメ）に戻ります。ホーム ビューはドキュメントに保存されます。</p>
 
 <h2 id="look-at"><span class="secno">2.5</span> ビュー面</h2>
 <p>選んだ面・平面に正対します。スケッチの前に、平らな面を真正面から見たいときに使います。</p>
 <ol class="steps">
-  <li><p>ビューで面をクリックして選びます（ブラウザで原点平面を選んでもかまいません）。</p></li>
+  <li><p>ビューで面をクリックして選びます。ブラウザで原点の平面や作業平面を選んでもかまいません。アセンブリでは、部品の行の中にある平面も選べます（その部品が置かれている位置で正対します）。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ナビゲート］</span>パネル → <span class="ui">［ビュー面］</span></span>をクリックするか、<kbd>Ctrl</kbd>+<kbd>8</kbd> を押します。</p>
     <div class="figrow">
       <figure id="fig-02_look_at_before"><a class="zoom" href="images/02_look_at_before.png"><img src="images/02_look_at_before.png" alt="面を選ぶ前（アイソメ ビュー）。" width="460" height="288" loading="lazy"></a><figcaption><span class="figno">図 2-10</span> 面を選ぶ前（アイソメ ビュー）。</figcaption></figure>
@@ -182,7 +197,7 @@
 
 <h2 id="style"><span class="secno">2.9</span> ビジュアル スタイル</h2>
 <p><span class="ui">［表示］</span>タブの<span class="ui">［外観］</span>パネルの<span class="ui">［ビジュアル スタイル］</span>で、見え方を 6 種類から選びます。</p>
-<figure id="fig-02_ribbon_appearance"><a class="zoom" href="images/02_ribbon_appearance.png"><img src="images/02_ribbon_appearance.png" alt="［外観］パネル。ビジュアル スタイル・投影・透明・シルエット エッジ・断面図があります。" width="447" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-14</span> <span class="ui">［外観］</span>パネル。ビジュアル スタイル・投影・透明・シルエット エッジ・断面図があります。</figcaption></figure>
+<figure id="fig-02_ribbon_appearance"><a class="zoom" href="images/02_ribbon_appearance.png"><img src="images/02_ribbon_appearance.png" alt="［外観］パネル。左から 2 番目の、アイコンだけの列は、上から［投影］・［透明］・［シルエット エッジ］です。" width="447" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-14</span> <span class="ui">［外観］</span>パネル。左から 2 番目の、アイコンだけの列は、上から<span class="ui">［投影］</span>・<span class="ui">［透明］</span>・<span class="ui">［シルエット エッジ］</span>です。</figcaption></figure>
 <div class="table-wrap"><table>
   <thead><tr><th>スタイル</th><th>見え方</th></tr></thead>
   <tbody>
@@ -205,7 +220,7 @@
 <p>同じパネルの<span class="ui">［透明］</span>はボディを半透明にし、<span class="ui">［シルエット エッジ］</span>は曲面の輪郭線を描きます。ワイヤフレーム系のスタイルでは、曲面の輪郭も描きます（視点を止めると更新します）。どのスタイルでも、同じ要素を選べます。ただしワイヤフレーム系では面は選べず、エッジと頂点を選びます。</p>
 
 <h2 id="section"><span class="secno">2.10</span> 断面図</h2>
-<p>モデルを平面で切って、中を見ます。Inventor と同じ 3 種類です。<span class="ui">［表示］</span>タブの<span class="ui">［外観］</span>パネルの<span class="ui">［断面図］</span>▼にあります。</p>
+<p>モデルを平面で切って、中を見ます。切り方は 3 種類です。<span class="ui">［表示］</span>タブの<span class="ui">［外観］</span>パネルの、初めは<span class="ui">［1/2 断面図］</span>と出ているボタンと、その▼にあります（ボタンの名前は、最後に使ったものに変わります）。</p>
 <ul>
   <li><p><span class="ui">［1/2 断面図］</span>: 平面の片側を取り去ります。</p></li>
   <li><p><span class="ui">［1/4 断面図］</span>: 2 つの平面で、1/4 だけを残します。</p></li>
@@ -215,8 +230,8 @@
   <p>題材を開き、断面図のツールを始めて、<span class="ui">［XZ 平面（正面）］</span>を選びます。矢印を材料の中へドラッグするか、<span class="ui">［オフセット］</span>に <code>-30 mm</code> と入力すると、板が半分に切れます。</p>
 </aside>
 <ol class="steps">
-  <li><p><span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［外観］</span>パネル → <span class="ui">［断面図］</span>の▼ → <span class="ui">［1/2 断面図］</span></span>をクリックします。</p></li>
-  <li><p>切る平面を選びます。ブラウザの原点の平面（<span class="ui">［XZ 平面（正面）］</span>など）か、ビューの平らな面を選べます。先に平面を選んでから始めてもかまいません。</p>
+  <li><p><span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［外観］</span>パネル → <span class="ui">［1/2 断面図］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>をクリックします。</p></li>
+  <li><p>切る平面を選びます。ブラウザの原点の平面（<span class="ui">［XZ 平面（正面）］</span>など）か、ビューの平らな面を選べます。先に平面を選んでから始めてもかまいません。アセンブリでは、部品の行の中にある平面も選べます（その部品が置かれている位置で切れます）。</p>
     <figure id="fig-02_section_tool"><a class="zoom" href="images/02_section_tool.png"><img src="images/02_section_tool.png" alt="断面図のツール。平面の中央に橙の矢印が出て、ビューにオフセットの欄が出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 2-21</span> 断面図のツール。平面の中央に橙の矢印が出て、ビューにオフセットの欄が出ます。</figcaption></figure></li>
   <li><p>橙の矢印を左ドラッグして平面を動かします（1・2・5 の刻みで動きます。<kbd>Shift</kbd> を押している間は刻みません）。矢印の先の欄の<span class="ui">［オフセット］</span>に、式（<code>10 mm + 2</code>）を入れてもかまいません。</p></li>
   <li><p>取り去る側を変えるときは、<span class="ui">［反転］</span>にチェックを入れます。</p></li>
@@ -241,19 +256,19 @@
 
 <h2 id="visibility"><span class="secno">2.11</span> 表示と非表示</h2>
 <p>ボディ・スケッチ・作業フィーチャなどを、一時的に隠せます。<span class="ui">［表示］</span>タブの<span class="ui">［表示設定］</span>パネルにあります。</p>
-<figure id="fig-02_ribbon_visibility"><a class="zoom" href="images/02_ribbon_visibility.png"><img src="images/02_ribbon_visibility.png" alt="［表示設定］パネル。選んだものの表示・非表示、分離、種類ごとの表示の切り替えがあります。" width="219" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-25</span> <span class="ui">［表示設定］</span>パネル。選んだものの表示・非表示、分離、種類ごとの表示の切り替えがあります。</figcaption></figure>
+<figure id="fig-02_ribbon_visibility"><a class="zoom" href="images/02_ribbon_visibility.png"><img src="images/02_ribbon_visibility.png" alt="［表示設定］パネル。右の、アイコンだけの列は、上から［分離］・［分離を解除］・［オブジェクトの表示設定］です。" width="219" height="90" loading="lazy"></a><figcaption><span class="figno">図 2-25</span> <span class="ui">［表示設定］</span>パネル。右の、アイコンだけの列は、上から<span class="ui">［分離］</span>・<span class="ui">［分離を解除］</span>・<span class="ui">［オブジェクトの表示設定］</span>です。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［非表示］</span>・<span class="ui">［表示］</span>: 選んだボディ・スケッチなどを隠す・出す。ブラウザの行のチェックでも同じです。</p></li>
   <li><p><span class="ui">［すべて表示］</span>・<span class="ui">［表示の反転］</span>: 全部出す・表示と非表示を入れ替える。</p></li>
-  <li><p><span class="ui">［分離］</span>: 選んだボディだけを表示します。<span class="ui">［分離を解除］</span>で戻ります（分離は保存されません）。</p></li>
-  <li><p><span class="ui">［オブジェクトの表示設定］</span>▼: 原点の平面・原点の軸・作業平面・スケッチ・寸法・ボディなど、種類ごとにまとめて出す・隠す。</p></li>
+  <li><p><span class="ui">［分離］</span>: 選んだボディだけを表示します。<span class="ui">［分離を解除］</span>で戻ります（分離は保存されません）。アセンブリでは、コンポーネント（置いた部品）か、その中の作業平面・軸・点の行を選びます。ほかのものだけを選んで押すと、何を選べばよいかが知らせに出ます。</p></li>
+  <li><p><span class="ui">［オブジェクトの表示設定］</span>（目のアイコンの▼）: 原点の平面・原点の軸・作業平面・スケッチ・寸法・ボディなど、種類ごとにまとめて出す・隠す。</p></li>
 </ul>
 <div class="figrow">
   <figure id="fig-02_hide_before"><a class="zoom" href="images/02_hide_before.png"><img src="images/02_hide_before.png" alt="2 つのボディがある題材で、片方のボディを選んだところ。" width="460" height="288" loading="lazy"></a><figcaption><span class="figno">図 2-26</span> 2 つのボディがある題材で、片方のボディを選んだところ。</figcaption></figure>
   <figure id="fig-02_hide_after"><a class="zoom" href="images/02_hide_after.png"><img src="images/02_hide_after.png" alt="［非表示］を実行して、選択を解除したところ。選んでいたボディが消えます。" width="460" height="288" loading="lazy"></a><figcaption><span class="figno">図 2-27</span> <span class="ui">［非表示］</span>を実行して、選択を解除したところ。選んでいたボディが消えます。</figcaption></figure>
   <figure id="fig-02_hide_tree"><a class="zoom" href="images/02_hide_tree.png"><img src="images/02_hide_tree.png" alt="ブラウザ。隠したボディのチェックが外れます。" width="360" height="210" loading="lazy"></a><figcaption><span class="figno">図 2-28</span> ブラウザ。隠したボディのチェックが外れます。</figcaption></figure>
 </div>
-<p><span class="ui">［原点］</span>の平面は、初めは隠してあります（Inventor と同じ）。ブラウザの<span class="ui">［原点］</span>のチェックで、半透明の矩形と名前が 3D に出ます。ブラウザの行にカーソルを合わせると、その平面が一時的に出て光ります。新しいスケッチを始めて平面を選ぶ間は、3 つの平面が出るので、ビューで平面をクリックして選べます。</p>
+<p><span class="ui">［原点］</span>の平面は、初めは隠してあります。ブラウザの<span class="ui">［原点］</span>のチェックで、半透明の矩形と名前が 3D に出ます。ブラウザの行にカーソルを合わせると、その平面が一時的に出て光ります。新しいスケッチを始めて平面を選ぶ間は、3 つの平面が出るので、ビューで平面をクリックして選べます。</p>
 
 <h2 id="selection"><span class="secno">2.12</span> 選択の方法</h2>
 <ul>
@@ -266,8 +281,8 @@
 </aside>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="01_screen.html"><span class="dir">前の章</span>第 1 章 画面の構成</a><a class="next" rel="next" href="03_first_part.html"><span class="dir">次の章</span>第 3 章 はじめての部品</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="01_screen.html"><span class="dir">前の章</span>第 1 章 画面の構成</a><a class="next" rel="next" href="03_first_part.html"><span class="dir">次の章</span>第 3 章 はじめての部品</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>

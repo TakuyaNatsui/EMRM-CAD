@@ -26,9 +26,12 @@
 <ol class="toc-chapters">
 <li class="toc-home"><a href="index.html">表紙・目次</a></li>
 <li><a href="00_intro.html">はじめに</a></li>
+<li><a href="start_concepts.html">3D CAD の考え方</a></li>
 <li><a href="01_screen.html"><span class="chno">第 1 章</span> 画面の構成</a></li>
 <li><a href="02_view.html"><span class="chno">第 2 章</span> 視点の操作</a></li>
 <li><a href="03_first_part.html"><span class="chno">第 3 章</span> はじめての部品</a></li>
+<li><a href="start_drawing.html">はじめての図面</a></li>
+<li><a href="start_assembly.html">はじめてのアセンブリ</a></li>
 <li><a href="04_sketch.html"><span class="chno">第 4 章</span> スケッチ</a></li>
 <li><a href="05_work_features.html"><span class="chno">第 5 章</span> 作業フィーチャ</a></li>
 <li><a href="06_features_basic.html"><span class="chno">第 6 章</span> フィーチャ（押し出し・回転・穴・フィレットなど）</a></li>
@@ -41,7 +44,7 @@
 <li><a href="13_files.html"><span class="chno">第 13 章</span> ファイル</a></li>
 <li><a href="14_drawing_basics.html"><span class="chno">第 14 章</span> 図面の基本</a></li>
 <li><a href="15_dimensions.html"><span class="chno">第 15 章</span> 寸法と注記</a></li>
-<li class="current"><a href="16_em_solver.html" aria-current="page"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a><ol class="toc-sections"><li><a href="16_em_solver.html#overview"><span class="secno">16.1</span> EMRM-CAD でできることと、今後のこと</a></li><li><a href="16_em_solver.html#regions"><span class="secno">16.2</span> 領域をボディで作る</a></li><li><a href="16_em_solver.html#names"><span class="secno">16.3</span> ボディ名が領域名になる</a></li><li><a href="16_em_solver.html#export"><span class="secno">16.4</span> 名前付き STEP を書き出す</a></li><li><a href="16_em_solver.html#handoff"><span class="secno">16.5</span> Cav3D Studio に渡す</a></li><li><a href="16_em_solver.html#config"><span class="secno">16.6</span> 構成で寸法違いを一括して出す</a></li><li><a href="16_em_solver.html#symmetry"><span class="secno">16.7</span> 対称モデルを作る</a></li><li><a href="16_em_solver.html#later"><span class="secno">16.8</span> 今後のこと</a></li></ol></li>
+<li class="current"><a href="16_em_solver.html" aria-current="page"><span class="chno">第 16 章</span> 電磁場解析で使うとき</a><ol class="toc-sections"><li><a href="16_em_solver.html#overview"><span class="secno">16.1</span> EMRM-CAD でできることと、今後のこと</a></li><li><a href="16_em_solver.html#regions"><span class="secno">16.2</span> 領域をボディで作る</a></li><li><a href="16_em_solver.html#names"><span class="secno">16.3</span> ボディ名が領域名になる</a></li><li><a href="16_em_solver.html#export"><span class="secno">16.4</span> 名前付き STEP を書き出す</a></li><li><a href="16_em_solver.html#handoff"><span class="secno">16.5</span> 解析ソフトに渡す</a></li><li><a href="16_em_solver.html#config"><span class="secno">16.6</span> 構成で寸法違いを一括して出す</a></li><li><a href="16_em_solver.html#symmetry"><span class="secno">16.7</span> 対称モデルを作る</a></li><li><a href="16_em_solver.html#later"><span class="secno">16.8</span> 今後のこと</a></li></ol></li>
 <li><a href="17_customize.html"><span class="chno">第 17 章</span> カスタマイズ</a></li>
 <li><a href="18_automation.html"><span class="chno">第 18 章</span> 自動化</a></li>
 <li><a href="19_assembly.html"><span class="chno">第 19 章</span> アセンブリの基本</a></li>
@@ -65,7 +68,7 @@
 <li><a href="#names"><span class="secno">16.3</span> ボディ名が領域名になる</a></li>
 <li class="sub"><a href="#names-rules">ラベルの規則</a></li>
 <li><a href="#export"><span class="secno">16.4</span> 名前付き STEP を書き出す</a></li>
-<li><a href="#handoff"><span class="secno">16.5</span> Cav3D Studio に渡す</a></li>
+<li><a href="#handoff"><span class="secno">16.5</span> 解析ソフトに渡す</a></li>
 <li><a href="#config"><span class="secno">16.6</span> 構成で寸法違いを一括して出す</a></li>
 <li class="sub"><a href="#config-dialog">ダイアログで書き出す</a></li>
 <li class="sub"><a href="#config-cli">コマンドラインで書き出す</a></li>
@@ -76,14 +79,14 @@
 <p>この章では、電磁場解析（高周波の空洞や電磁石など）の計算コードに形を渡すための使い方を説明します。真空・コイル・ヨークなどの領域を別のボディで作り、ボディの名前を領域名にして、名前付き STEP で書き出します。寸法違いを一度に出す方法と、対称モデルを作る方法も説明します。</p>
 
 <h2 id="overview"><span class="secno">16.1</span> EMRM-CAD でできることと、今後のこと</h2>
-<p>EMRM-CAD は、解析の前の<strong>形づくり</strong>を受け持ちます。今の EMRM-CAD でできるのは次のことです。</p>
+<p>EMRM-CAD は、解析の前の<strong>形づくり</strong>を受け持ちます。名前付き STEP は普通の STEP ファイルなので、いろいろな解析ソフトで開けます（部品名の扱いはソフトごとに違います）。EMRM-CAD でできるのは次のことです。</p>
 <ul>
   <li><p>領域ごとに別のボディを作り、名前を付ける。</p></li>
-  <li><p>ボディの名前を領域名とした<strong>名前付き STEP</strong>を書き出す。受け取る側のプログラム（Cav3D Studio）は、ボディの名前を領域名の初期値として読みます。</p></li>
+  <li><p>ボディの名前を領域名とした<strong>名前付き STEP</strong>を書き出す。STEP の部品名を読む解析ソフトでは、ボディの名前が領域名になります。</p></li>
   <li><p>寸法違いの形を、構成とコマンドラインで一括して書き出す。</p></li>
   <li><p>対称面でボディを切って、1/2・1/4 のモデルを作る。</p></li>
 </ul>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>電磁場解析の機能そのもの（境界条件・励振・電磁気の材料の設定、解析パッケージの書き出し、メッシュの作成、ソルバの実行、結果の表示）は、今の EMRM-CAD にはありません。今後の予定です。境界条件と材料の設定は、受け取る側のプログラムで行います。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>境界条件や材料の設定は、受け取る側のプログラムで行います。EMRM-CAD には解析の機能はありません（<a href="#later">今後のこと</a>）。</p></aside>
 <div class="table-wrap"><table>
   <caption>全体の流れ</caption>
   <thead><tr><th>手順</th><th>操作</th><th>節</th></tr></thead>
@@ -91,7 +94,7 @@
     <tr><th scope="row">1</th><td>真空・コイル・ヨークを、重ならない別のボディで作る</td><td><a href="#regions">領域をボディで作る</a></td></tr>
     <tr><th scope="row">2</th><td>ボディに領域名を付ける</td><td><a href="#names">ボディ名が領域名になる</a></td></tr>
     <tr><th scope="row">3</th><td>名前付き STEP をエクスポートする</td><td><a href="#export">名前付き STEP を書き出す</a></td></tr>
-    <tr><th scope="row">4</th><td>Cav3D Studio で開く</td><td><a href="#handoff">Cav3D Studio に渡す</a></td></tr>
+    <tr><th scope="row">4</th><td>解析ソフトで開く</td><td><a href="#handoff">解析ソフトに渡す</a></td></tr>
     <tr><th scope="row">任意</th><td>寸法違いを一括で出す／対称モデルにする</td><td><a href="#config">構成で一括して出す</a>・<a href="#symmetry">対称モデル</a></td></tr>
   </tbody>
 </table></div>
@@ -100,10 +103,13 @@
 <p>解析では、材料の違う部分を<strong>領域</strong>に分けます。EMRM-CAD では、1 つの領域を 1 つのボディにします。真空（空気）の領域も、形のあるボディとして作ります。例として、ヨーク（板）の上に、コイル（輪）を含む真空の箱を作ります。</p>
 <figure id="fig-16_model_section"><a class="zoom" href="images/16_model_section.png"><img src="images/16_model_section.png" alt="例のモデルを断面図で見たところ。下がヨーク（橙）、上が真空（青）、真空の中の 2 つの長方形がコイル（緑）の断面です。" width="700" height="645" loading="lazy"></a><figcaption><span class="figno">図 16-1</span> 例のモデルを断面図で見たところ。下がヨーク（橙）、上が真空（青）、真空の中の 2 つの長方形がコイル（緑）の断面です。</figcaption></figure>
 <ol class="steps">
-  <li><p>ヨークを作ります。XY 平面に、原点が中心の 100 × 60 の長方形を描き、<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>をクリックします。<span class="ui">［方向］</span>を<span class="ui">［反転方向］</span>にして、<span class="ui">［距離 A］</span>に <code>10 mm</code> と入力します。最初の押し出しなので、<span class="ui">［ブール演算］</span>は<span class="ui">［新規ソリッド］</span>です。</p></li>
-  <li><p>真空の箱を作ります。もう一度<span class="ui">［押し出し］</span>を始め、同じ長方形を選びます。<span class="ui">［方向］</span>は<span class="ui">［既定］</span>、<span class="ui">［距離 A］</span>は <code>40 mm</code> にします。<span class="ui">［ブール演算］</span>は<span class="ui">［新規ソリッド］</span>にします。</p></li>
-  <li><p>コイルを作ります。XY 平面に、原点が中心の円（半径 10 と 20）を描き、<span class="ui">［距離 A］</span> <code>20 mm</code> で押し出します（<span class="ui">［新規ソリッド］</span>）。このとき、コイルは真空の箱と重なっています。</p></li>
-  <li><p>重なりを取り除きます。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［結合］</span></span>をクリックし、<span class="ui">［ベース ボディ］</span>に真空のボディ、<span class="ui">［ツール ボディ］</span>にコイルのボディを選びます。<span class="ui">［演算］</span>を<span class="ui">［カット］</span>にして、<span class="ui">［ツール ボディを保持］</span>にチェックを入れ、<span class="ui">［OK］</span>で確定します。真空のボディからコイルの形がくり抜かれ、コイルのボディは残ります。</p></li>
+  <li><p>ヨークを作ります。ブラウザの<span class="ui">［原点］</span>を開いて<span class="ui">［XY 平面（上面）］</span>をクリックし、<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［スケッチ］</span>パネル → <span class="ui">［スケッチ］</span></span>をクリックします。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます"><span class="ui">［2 点長方形］</span>の▼</span> → <span class="ui">［2 点中心長方形］</span></span>を選び、原点をクリックします。幅に <code>100</code> と打って <kbd>Tab</kbd>、高さに <code>60</code> と打って <kbd>Enter</kbd> を押します。<kbd>Esc</kbd> でツールを終え、<span class="ui">［2D スケッチを終了］</span>をクリックします。</p></li>
+  <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［押し出し］</span></span>をクリックします。<span class="ui">［方向］</span>を<span class="ui">［反転方向］</span>にして、<span class="ui">［距離 A］</span>に <code>10</code> と打ち、<span class="ui">［OK］</span>を押します。原点の下に 10 mm の板ができます。</p></li>
+  <li><p>コイルを作ります。もう一度<span class="ui">［XY 平面（上面）］</span>にスケッチを始め、<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［作成］</span>パネル → <span class="ui">［中心点円］</span><span title="ボタンには、▼の中で最後に使ったコマンドの名前が出ます">（▼の付いたボタン）</span></span>で原点をクリックして、<span class="ui">［直径］</span>に <code>20</code> と打って <kbd>Enter</kbd> を押します。同じようにして直径 <code>40</code> の円も描き、スケッチを終えます。</p></li>
+  <li><p><span class="ui">［押し出し］</span>を始め、ビューで 2 つの円の間の<strong>輪の部分</strong>をクリックします。<span class="ui">［距離 A］</span>を <code>20</code> にし、<span class="ui">［ブール演算］</span>を<span class="ui">［新規ソリッド］</span>に替えて、<span class="ui">［OK］</span>を押します。</p></li>
+  <li><p>真空の箱を作ります。<span class="ui">［押し出し］</span>を始め、ブラウザの<span class="ui">［スケッチ1］</span>をクリックします（スケッチ1 は隠れているので、ビューでは選べません）。<span class="ui">［距離 A］</span>を <code>40</code> にします。<span class="ui">［ブール演算］</span>は<span class="ui">［結合］</span>になっているので、<span class="ui">［新規ソリッド］</span>に替えて<span class="ui">［OK］</span>を押します。このとき、真空の箱はコイルと重なっています。</p></li>
+  <li><p>重なりを取り除きます。<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［結合］</span></span>をクリックします。<span class="ui">［ベース ボディ］</span>にブラウザの真空のボディ、<span class="ui">［ツール ボディ］</span>にコイルのボディを選びます。<span class="ui">［演算］</span>を<span class="ui">［カット］</span>にして、<span class="ui">［ツール ボディを保持］</span>にチェックを入れ、<span class="ui">［OK］</span>を押します。真空のボディがコイルの形にくり抜かれ、コイルのボディは残ります。</p></li>
 </ol>
 <p>押し出しや結合の操作は<a href="06_features_basic.html">第 6 章</a>と<a href="08_bodies.html">第 8 章</a>にあります。</p>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>領域が重なっていないことは、体積で確かめます。<span class="path">リボンの<span class="ui">［検査］</span>タブ → <span class="ui">［計測］</span>パネル → <span class="ui">［物理プロパティ］</span></span>の<span class="ui">［ボディ］</span>の表の<span class="ui">［体積］</span>の列に、ボディごとの体積が出ます。例のモデルは、ヨーク 60 000 mm³、真空 221 150 mm³、コイル 18 849.6 mm³ で、合計は 300 000 mm³ です（ダイアログの<span class="ui">［体積］</span>の欄）。外形の 100 × 60 × 50 mm と一致します。重なりがあると、合計が外形より大きくなります。このダイアログは開いたまま、ブラウザとビューを操作できます。</p></aside>
@@ -128,7 +134,7 @@
   </tbody>
 </table></div>
 <p>番号は、名前を付けたボディにも振られるので、名前のないボディだけが飛び飛びの番号になります（<span class="ui doc">［Vacuum］</span>・<span class="ui doc">［Part1_2］</span>・<span class="ui doc">［Part1_3］</span> のように）。名前のないボディの番号は、一度エクスポートすると、ドキュメントに覚えられます。以後は、ボディを抑制・削除しても、残りのボディの番号は変わりません。エクスポートの前は、ボディが増減すると番号が振り直されます。領域名にしたいボディには、すべて名前を付けます。</p>
-<p>受け取る側（Cav3D Studio）は、領域名を<strong>英数字と <code>_</code>・<code>.</code>・<code>-</code> だけ、64 文字まで</strong>にそろえます。日本語・空白・<code>/</code> などを含む名前は、受け取る側で別の名前に変わります。エクスポートのダイアログが警告するので、英数字の名前にします。</p>
+<p>領域名に使える文字は、解析ソフトによって違います。<strong>英数字と <code>_</code>・<code>.</code>・<code>-</code> だけ、64 文字まで</strong>の名前にしておくと、安心して渡せます。日本語・空白・<code>/</code> などを含む名前は、受け取る側で別の名前に変わることがあります。そのような名前は、エクスポートのダイアログが警告します。</p>
 
 <h2 id="export"><span class="secno">16.4</span> 名前付き STEP を書き出す</h2>
 <ol class="steps">
@@ -139,7 +145,7 @@
   <li><p>表の下に警告がないことを確かめて、<span class="ui">［エクスポート］</span>を押します。</p></li>
 </ol>
 <p>警告は、表の下に色付きの文で出ます。次の図は、受け取る側で名前が変わる場合（<span class="ui doc">［Coil 1］</span> は空白があるので <span class="ui doc">［Coil_1］</span> になります）と、同じ名前の 2 つのボディが 1 つの領域になってしまう場合（<span class="ui doc">［Vacuum］</span>）です。</p>
-<figure id="fig-16_export_warnings"><a class="zoom" href="images/16_export_warnings.png"><img src="images/16_export_warnings.png" alt="名前の警告。表の［Cav3D Studio での領域名］の列に、受け取る側での名前が出ます。" width="523" height="772" loading="lazy"></a><figcaption><span class="figno">図 16-4</span> 名前の警告。表の<span class="ui">［Cav3D Studio での領域名］</span>の列に、受け取る側での名前が出ます。</figcaption></figure>
+<figure id="fig-16_export_warnings"><a class="zoom" href="images/16_export_warnings.png"><img src="images/16_export_warnings.png" alt="名前の警告。表の［解析ソフトでの領域名］の列に、使える文字だけに直した名前が出ます。" width="523" height="772" loading="lazy"></a><figcaption><span class="figno">図 16-4</span> 名前の警告。表の<span class="ui">［解析ソフトでの領域名］</span>の列に、使える文字だけに直した名前が出ます。</figcaption></figure>
 <ul>
   <li><p>名前が重なっているときは、ボディの名前を変えます。同じ名前の複数のボディは、受け取る側で 1 つの領域になり、材料の違う部分が混ざります。</p></li>
   <li><p>書き出されるのは、チェックを付けたボディだけです。ヨークを除くなどの範囲指定は、チェックの付け外しで行います。ボディの色も STEP に書かれます。</p></li>
@@ -151,11 +157,11 @@
   <p>題材を開きます。ブラウザの<span class="ui">［ソリッド ボディ］</span>に、<span class="ui doc">［Cavity］</span>・<span class="ui doc">［Core］</span>・<span class="ui doc">［Coil］</span> の 3 つがあります。<span class="ui">［エクスポート］</span>を開いて、<span class="ui">［名前付き STEP（部品名 = 領域名）］</span>の表に同じ名前が並ぶことを確かめます。<span class="ui doc">［Coil］</span> のチェックを外すと、表から消えます。ボディの名前を <code>真空</code> に変えると、警告が出ます。</p>
 </aside>
 
-<h2 id="handoff"><span class="secno">16.5</span> Cav3D Studio に渡す</h2>
-<p>書き出した STEP は、Cav3D Studio で開きます。受け取る側の操作は、Cav3D Studio の説明を見てください。EMRM-CAD 側で確かめることは次のとおりです。</p>
+<h2 id="handoff"><span class="secno">16.5</span> 解析ソフトに渡す</h2>
+<p>書き出した STEP は、お使いの解析ソフトで開きます。開き方は、そのソフトの説明を見てください。EMRM-CAD 側で確かめることは次のとおりです。</p>
 <ol class="steps">
   <li><p>STEP を書き出す前に、<a href="#export">名前付き STEP の表</a>に警告がないことを確かめます。</p></li>
-  <li><p>Cav3D Studio で STEP を開くと、ボディの名前が領域名の初期値になります。名前を見て、領域ごとに材料と境界条件を設定します。</p></li>
+  <li><p>解析ソフトで STEP を開き、ボディの名前が領域名になっていることを確かめます。名前を見て、領域ごとに材料と境界条件を設定します。</p></li>
   <li><p>形を変えたいときは、EMRM-CAD でパラメータを変え、同じ名前で書き出し直します。ボディの名前を変えなければ、領域の対応は同じです。</p></li>
 </ol>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>書き出しは、ボディが増えても減っても、現在のボディの名前をそのまま使います。領域名を後から変えると、受け取る側で設定した材料との対応が崩れます。名前は最初に決めておきます。</p></aside>
@@ -171,7 +177,10 @@
   <li><p><span class="ui">［エクスポート］</span>を押します。構成ごとのファイルと、書いた内容の記録（<code>export_manifest.json</code>）が、同じフォルダに書かれます。</p></li>
 </ol>
 <h3 id="config-cli">コマンドラインで書き出す</h3>
-<p>EMRM-CAD を起動せずに、<code>python -m mcad convert</code> で、ドキュメントを変えずに書き出せます。パラメータを一時的に変える <code>--set</code>、構成を選ぶ <code>--config</code>・<code>--all-configs</code> があります（コマンドラインの全体は<a href="18_automation.html#cli">第 18 章</a>）。</p>
+<p>ウィンドウを開かずに、コマンドラインの <code>convert</code> で書き出せます。ドキュメントは変わりません。</p>
+<p>配布版では、PowerShell で <code>EMRM-CAD.exe</code> のあるフォルダへ移り、次のように打ちます。</p>
+<pre><code>.\EMRM-CAD.exe convert C:\work\plate.mcad C:\work\out\plate.step --all-configs</code></pre>
+<p>開発版では <code>.\EMRM-CAD.exe</code> の代わりに <code>python -m mcad</code> と打ちます。パラメータを一時的に変える <code>--set</code>、構成を選ぶ <code>--config</code>・<code>--all-configs</code> があります（全体は<a href="18_automation.html#cli">コマンドライン</a>）。</p>
 <pre><code>python -m mcad convert plate.mcad out\plate.step --set W=150mm
 python -m mcad convert plate.mcad out\plate.step --config Long
 python -m mcad convert plate.mcad out\plate.step --all-configs</code></pre>
@@ -194,8 +203,8 @@ result: OK</code></pre>
 <ol class="steps">
   <li><p>対称面を決めます。原点の YZ・XZ・XY 平面のどれかなら、そのまま使えます。別の位置なら、作業平面を作ります（<a href="05_work_features.html">第 5 章</a>）。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［分割］</span></span>をクリックします。<span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にします。</p></li>
-  <li><p><span class="ui">［分割ツール］</span>の欄で、ブラウザの<span class="ui">［原点］</span>の平面（ここでは<span class="ui">［YZ 平面（右側面）］</span>）をクリックします。<span class="ui">［ソリッド］</span>は空のままにします。すべてのボディが対象です。対称面をまたぐボディだけを選んでもかまいません。</p>
-    <figure id="fig-16_split_form"><a class="zoom" href="images/16_split_form.png"><img src="images/16_split_form.png" alt="分割のフォーム。［ソリッドをトリム］は、平面の片側を捨てます。" width="360" height="290" loading="lazy"></a><figcaption><span class="figno">図 16-6</span> 分割のフォーム。<span class="ui">［ソリッドをトリム］</span>は、平面の片側を捨てます。</figcaption></figure></li>
+  <li><p><span class="ui">［分割ツール］</span>の欄で、ブラウザの<span class="ui">［原点］</span>の平面（ここでは<span class="ui">［YZ 平面（右側面）］</span>）をクリックします。<span class="ui">［ソリッド］</span>は空のままにします。すべてのソリッドが対象です。対称面をまたぐソリッドは切られ、捨てる側に全部があるソリッドは消えます。</p>
+    <figure id="fig-16_split_form"><a class="zoom" href="images/16_split_form.png"><img src="images/16_split_form.png" alt="分割のフォーム。［ソリッドをトリム］は、平面の片側を捨てます。" width="360" height="320" loading="lazy"></a><figcaption><span class="figno">図 16-6</span> 分割のフォーム。<span class="ui">［ソリッドをトリム］</span>は、平面の片側を捨てます。</figcaption></figure></li>
   <li><p>ビューのプレビューで残る側を確かめます。反対側が残るときは、<span class="ui">［反転］</span>にチェックを入れます。<span class="ui">［OK］</span>で確定します。</p>
     <figure id="fig-16_half_model"><a class="zoom" href="images/16_half_model.png"><img src="images/16_half_model.png" alt="YZ 平面で半分にしたモデル。ヨーク・真空・コイルが同じ面で切られ、ボディの名前は変わりません。" width="700" height="645" loading="lazy"></a><figcaption><span class="figno">図 16-7</span> YZ 平面で半分にしたモデル。ヨーク・真空・コイルが同じ面で切られ、ボディの名前は変わりません。</figcaption></figure></li>
 </ol>
@@ -209,7 +218,8 @@ result: OK</code></pre>
     <tr><th scope="row"><span class="ui">［XY 平面（上面）］</span></th><td>Z が小さい側（Z ≤ 0）</td></tr>
   </tbody>
 </table></div>
-<p>1/4 モデルは、もう 1 つ<span class="ui">［分割］</span>を足して、別の対称面で切ります。切ったボディは、名前をそのまま持つので、名前付き STEP でも同じ領域名で書き出されます。</p>
+<p>1/4 モデルは、もう 1 つ<span class="ui">［分割］</span>を足して、別の対称面で切ります。上下に分かれた磁極やコイルのように、2 つ目の平面が切らないソリッドも、捨てる側にあれば消えます。残ったボディは、名前をそのまま持つので、名前付き STEP でも同じ領域名で書き出されます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>分割に<span class="ui">［警告］</span>が出て、捨てる側のソリッドが残っていると知らされることがあります。そのときは、分割を編集して<span class="ui">［捨てる側のソリッドも削除］</span>にチェックを入れてから、書き出します。</p></aside>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>切った面に「対称面」の境界条件を付ける機能は、今の EMRM-CAD にはありません。受け取る側のプログラムで、切った面に対称（電気壁・磁気壁）の条件を付けます。</p></aside>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/split_bodies.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
   <p>題材の<span class="ui">［分割1］</span>をダブルクリックし、<span class="ui">［方法］</span>を<span class="ui">［ソリッドをトリム］</span>にします。ビューのプレビューで、<span class="ui doc">［Cavity］</span> の片側だけが残ります（この題材の<span class="ui">［分割1］</span>は、<span class="ui doc">［Cavity］</span> だけが対象です）。<span class="ui">［反転］</span>にチェックを入れると、残る側が逆になります。確定すると、後ろの<span class="ui">［ボディを移動1］</span>は、動かす<span class="ui doc">［Core］</span>がなくなってエラーになります。試したら <kbd>Ctrl</kbd>+<kbd>Z</kbd> で戻します。</p>
@@ -226,8 +236,8 @@ result: OK</code></pre>
 <p>今の EMRM-CAD で解析に備えるには、領域をボディに分けて、名前を付け、名前付き STEP で書き出します。</p>
 
 </article>
-<nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="15_dimensions.html"><span class="dir">前の章</span>第 15 章 寸法と注記</a><a class="next" rel="next" href="17_customize.html"><span class="dir">次の章</span>第 17 章 カスタマイズ</a></nav>
-<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.1 ・ <a href="#main">このページの先頭へ</a></p></footer>
+<nav class="pager" aria-label="前後のページ"><a class="prev" rel="prev" href="15_dimensions.html"><span class="dir">前の章</span>第 15 章 寸法と注記</a><a class="next" rel="next" href="17_customize.html"><span class="dir">次の章</span>第 17 章 カスタマイズ</a></nav>
+<footer class="footer"><p>EMRM-CAD ユーザーマニュアル（日本語）・EMRM-CAD 0.2.2 ・ <a href="#main">このページの先頭へ</a></p></footer>
 </main>
 </div>
 </body>
